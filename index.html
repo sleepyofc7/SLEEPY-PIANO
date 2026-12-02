@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Piano QWERTY</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f3f1fa;--fg:#1d1633;--card:#fff;--mut:#6b6485;--ac:#7c4dff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14101f;--fg:#ece8fa;--card:#1f1a30;--mut:#9a93b5;--ac:#a98bff}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+header{padding:16px 18px 8px}
+h1{margin:0;font-size:1.4rem}
+p.s{margin:4px 0 0;color:var(--mut);font-size:.9rem}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:8px 18px}
+button,select{background:var(--card);color:var(--fg);border:1px solid var(--mut);border-radius:8px;padding:7px 12px;font-size:.9rem;cursor:pointer}
+button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+label{font-size:.85rem;color:var(--mut);display:flex;gap:6px;align-items:center}
+#msg{padding:0 18px;min-height:22px;font-size:.9rem;color:var(--ac)}
+.scroll{overflow-x:auto;margin:6px 0 0;padding:0 8px}
+#inner{position:relative;min-width:1100px;width:100%}
+canvas{display:block;width:100%;height:260px;background:var(--card);border-radius:10px 10px 0 0}
+#piano{position:relative;height:190px;display:flex;background:#000;padding:0 0 4px}
+.w{flex:1;background:linear-gradient(#fff,#e9e6f2);border:1px solid #888;border-top:0;border-radius:0 0 5px 5px;position:relative;cursor:pointer;display:flex;align-items:flex-end;justify-content:center;padding-bottom:8px;color:#555;font-size:.75rem;font-weight:600;transition:transform .06s}
+.b{position:absolute;top:0;width:2.2%;height:62%;background:linear-gradient(#333,#000);border-radius:0 0 4px 4px;z-index:2;cursor:pointer;display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px;color:#ddd;font-size:.65rem;font-weight:600;transition:transform .06s}
+.w.p{background:linear-gradient(#cdb8ff,#a98bff);transform:translateY(3px)}
+.b.p{background:linear-gradient(#7c4dff,#4a1fd0);transform:translateY(3px)}
+.sel{outline:3px solid #ff9800;outline-offset:-3px}
+.cust .w,.cust .b{box-shadow:inset 0 0 0 2px rgba(255,152,0,.5)}
+small{display:block;padding:8px 18px 20px;color:var(--mut)}
+</style>
+</head>
+<body>
+<header><h1>🎹 Piano QWERTY</h1><p class="s">Toque com o teclado do computador. Letras = notas naturais; <b>Shift + letra</b> = sustenido (tecla preta).</p></header>
+<div class="bar">
+<button id="cb">Personalizar teclas</button>
+<button id="rb">Restaurar padrão</button>
+<label>Som <select id="wv"><option value="piano">Piano</option><option value="sine">Seno</option><option value="square">Quadrada</option><option value="sawtooth">Serra</option></select></label>
+<label>Volume <input id="vol" type="range" min="0" max="1" step="0.01" value="0.7"></label>
+<label>Transpor <select id="tr"></select></label>
+</div>
+<div id="msg"></div>
+<div class="scroll"><div id="inner"><canvas id="cv"></canvas><div id="piano"></div></div></div>
+<small>Modo personalizar: clique numa tecla do piano, depois aperte a tecla do teclado que quer usar (Shift conta). Backspace limpa a tecla. Esc cancela. Suas escolhas ficam salvas neste navegador.</small>
+<script>
+const WH="1234567890qwertyuiopasdfghjklzxcvbnm",OFF=[0,2,4,5,7,9,11],BL=[0,1,3,4,5];
+const piano=document.getElementById("piano"),cv=document.getElementById("cv"),g2=cv.getContext("2d"),inner=document.getElementById("inner"),msg=document.getElementById("msg");
+const keys={},defaults={};let binds={},custom=false,sel=null,trans=0;
+function store(){try{localStorage.setItem("pianoBinds",JSON.stringify(binds))}catch(e){}}
+function load(){try{const s=JSON.parse(localStorage.getItem("pianoBinds"));if(s&&typeof s==="object")return s}catch(e){}return null}
+for(let i=0;i<36;i++){
+  const m=36+12*Math.floor(i/7)+OFF[i%7];
+  const w=document.createElement("div");w.className="w";piano.appendChild(w);
+  keys[m]={el:w,black:false};defaults[m]=WH[i];
+  if(i<35&&BL.includes(i%7)){
+    const b=document.createElement("div");b.className="b";b.style.left=((i+1)/36*100-1.1)+"%";
+    piano.appendChild(b);keys[m+1]={el:b,black:true};defaults[m+1]="S+"+WH[i];
+  }
+}
+binds=load()||{...defaults};
+function lab(id){return !id?"":id.startsWith("S+")?"⇧"+id.slice(2).toUpperCase():id.toUpperCase()}
+function render(){for(const m in keys)keys[m].el.textContent=lab(binds[m])}
+render();
+const tr=document.getElementById("tr");
+for(let s=-12;s<=12;s++){const o=document.createElement("option");o.value=s;o.textContent=(s>0?"+":"")+s;if(s==0)o.selected=true;tr.appendChild(o)}
+tr.onchange=()=>trans=+tr.value;
+function idOf(e){const c=e.code;let k=c.startsWith("Key")?c.slice(3).toLowerCase():c.startsWith("Digit")?c.slice(5):null;if(!k)return null;return e.shiftKey?"S+"+k:k}
+let ctx,master;
+function audio(){if(!ctx){ctx=new (window.AudioContext||window.webkitAudioContext)();master=ctx.createGain();master.connect(ctx.destination)}if(ctx.state==="suspended")ctx.resume();master.gain.value=document.getElementById("vol").value*0.35}
+function voice(m){
+  audio();const t=ctx.currentTime,f=440*Math.pow(2,(m+trans-69)/12),type=document.getElementById("wv").value;
+  const g=ctx.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(1,t+.008);g.gain.setTargetAtTime(.25,t+.01,.9);g.connect(master);
+  const os=[];const add=(ty,fr,gain)=>{const o=ctx.createOscillator(),og=ctx.createGain();o.type=ty;o.frequency.value=fr;og.gain.value=gain;o.connect(og);og.connect(g);o.start(t);os.push(o)};
+  if(type==="piano"){add("triangle",f,.7);add("sine",f*2,.25);add("sine",f*3,.1)}else add(type,f,type==="sine"?.8:.35);
+  return{g,os}
+}
+function stop(v){const t=ctx.currentTime;v.g.gain.cancelScheduledValues(t);v.g.gain.setValueAtTime(v.g.gain.value,t);v.g.gain.setTargetAtTime(0,t,.1);v.os.forEach(o=>o.stop(t+.7))}
+const bars=[];
+function down(m,src){
+  const k=keys[m];if(!k)return null;k.el.classList.add("p");
+  const x=k.el.offsetLeft,w=k.el.offsetWidth,v=voice(m);
+  const bar={x:x+2,w:w-4,t0:performance.now(),t1:null,h:(m%12)*30+260,black:k.black};bars.push(bar);
+  return{m,v,bar}
+}
+function up(a){if(!a)return;keys[a.m].el.classList.remove("p");stop(a.v);a.bar.t1=performance.now()}
+const held={};
+addEventListener("keydown",e=>{
+  if(e.target.tagName==="SELECT"||e.target.tagName==="INPUT")return;
+  if(e.key==="Escape"){sel=null;sync();return}
+  const id=idOf(e);if(!id)return;
+  if(custom&&sel!==null){e.preventDefault();for(const m in binds)if(binds[m]===id)delete binds[m];binds[sel]=id;store();render();msg.textContent="Tecla "+lab(id)+" ligada à nota escolhida.";sel=null;sync();return}
+  if(custom&&e.key==="Backspace"){return}
+  if(e.repeat||e.ctrlKey||e.metaKey||e.altKey)return;
+  const m=Object.keys(binds).find(k=>binds[k]===id);if(m===undefined||held[e.code])return;
+  e.preventDefault();held[e.code]=down(+m)
+});
+addEventListener("keyup",e=>{if(held[e.code]){up(held[e.code]);delete held[e.code]}});
+addEventListener("blur",()=>{for(const c in held){up(held[c]);delete held[c]}});
+function sync(){for(const m in keys)keys[m].el.classList.toggle("sel",+m===sel);piano.classList.toggle("cust",custom)}
+for(const m in keys){
+  const el=keys[m].el;let a=null;
+  el.addEventListener("pointerdown",ev=>{ev.preventDefault();if(custom){sel=+m;msg.textContent="Agora aperte a tecla do teclado (Backspace para limpar).";sync();return}a=down(+m)});
+  const end=()=>{if(a){up(a);a=null}};el.addEventListener("pointerup",end);el.addEventListener("pointerleave",end);
+}
+addEventListener("keydown",e=>{if(custom&&sel!==null&&e.key==="Backspace"){delete binds[sel];store();render();msg.textContent="Tecla removida dessa nota.";sel=null;sync()}});
+document.getElementById("cb").onclick=function(){custom=!custom;sel=null;this.classList.toggle("on",custom);msg.textContent=custom?"Modo personalizar ligado: clique numa tecla do piano.":"";sync()};
+document.getElementById("rb").onclick=()=>{binds={...defaults};store();render();msg.textContent="Teclas restauradas."};
+function size(){cv.width=inner.clientWidth;cv.height=260}
+addEventListener("resize",size);size();
+const SP=0.18;
+(function loop(){
+  const H=cv.height,now=performance.now();g2.clearRect(0,0,cv.width,H);
+  for(let i=bars.length-1;i>=0;i--){
+    const b=bars[i],top=H-(now-b.t0)*SP,bot=b.t1?H-(now-b.t1)*SP:H;
+    if(bot<-10){bars.splice(i,1);continue}
+    const al=Math.max(0,Math.min(1,top/H+.35));
+    g2.globalAlpha=al;g2.fillStyle=b.black?"#ff6ec7":"#7c4dff";
+    g2.beginPath();g2.roundRect(b.x,Math.max(top,0),b.w,Math.max(bot-Math.max(top,0),2),4);g2.fill()
+  }
+  g2.globalAlpha=1;requestAnimationFrame(loop)
+})();
+</script>
+</body>
+</html>

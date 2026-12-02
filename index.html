@@ -5,119 +5,174 @@
 <title>Piano QWERTY</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
-:root{--bg:#f3f1fa;--fg:#1d1633;--card:#fff;--mut:#6b6485;--ac:#7c4dff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14101f;--fg:#ece8fa;--card:#1f1a30;--mut:#9a93b5;--ac:#a98bff}}
+:root{--bg:#f3f1fa;--fg:#1d1633;--card:#fff;--mut:#6b6485;--ac:#7c4dff;--stage:#e9e4f8;--lane:rgba(0,0,0,.06);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d0a16;--fg:#ece8fa;--card:#1d1830;--mut:#9a93b5;--ac:#a98bff;--stage:#120d20;--lane:rgba(255,255,255,.045)}}
+:root[data-theme="dark"]{--bg:#0d0a16;--fg:#ece8fa;--card:#1d1830;--mut:#9a93b5;--ac:#a98bff;--stage:#120d20;--lane:rgba(255,255,255,.045)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
-header{padding:16px 18px 8px}
-h1{margin:0;font-size:1.4rem}
-p.s{margin:4px 0 0;color:var(--mut);font-size:.9rem}
-.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:8px 18px}
-button,select{background:var(--card);color:var(--fg);border:1px solid var(--mut);border-radius:8px;padding:7px 12px;font-size:.9rem;cursor:pointer}
-button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
-label{font-size:.85rem;color:var(--mut);display:flex;gap:6px;align-items:center}
-#msg{padding:0 18px;min-height:22px;font-size:.9rem;color:var(--ac)}
-.scroll{overflow-x:auto;margin:6px 0 0;padding:0 8px}
-#inner{position:relative;min-width:1100px;width:100%}
-canvas{display:block;width:100%;height:260px;background:var(--card);border-radius:10px 10px 0 0}
-#piano{position:relative;height:190px;display:flex;background:#000;padding:0 0 4px}
-.w{flex:1;background:linear-gradient(#fff,#e9e6f2);border:1px solid #888;border-top:0;border-radius:0 0 5px 5px;position:relative;cursor:pointer;display:flex;align-items:flex-end;justify-content:center;padding-bottom:8px;color:#555;font-size:.75rem;font-weight:600;transition:transform .06s}
-.b{position:absolute;top:0;width:2.2%;height:62%;background:linear-gradient(#333,#000);border-radius:0 0 4px 4px;z-index:2;cursor:pointer;display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px;color:#ddd;font-size:.65rem;font-weight:600;transition:transform .06s}
-.w.p{background:linear-gradient(#cdb8ff,#a98bff);transform:translateY(3px)}
-.b.p{background:linear-gradient(#7c4dff,#4a1fd0);transform:translateY(3px)}
+html,body{height:100%;margin:0}
+body{display:flex;flex-direction:column;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden}
+header{flex:none;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:8px 14px}
+.t{font-size:1.05rem}
+label{font-size:.82rem;color:var(--mut);display:flex;gap:6px;align-items:center}
+button,select{background:var(--card);color:var(--fg);border:1px solid var(--mut);border-radius:8px;padding:6px 11px;font-size:.85rem;cursor:pointer}
+.pill{font-size:.78rem;padding:5px 11px;border-radius:20px;border:1px solid var(--mut);color:var(--mut)}
+.pill.on{background:var(--ac);border-color:var(--ac);color:#fff}
+#panel{position:fixed;right:10px;top:calc(56px + env(safe-area-inset-top,0px));width:275px;max-height:58vh;overflow:auto;background:var(--card);border:1px solid var(--mut);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:9px;z-index:20;box-shadow:0 8px 28px rgba(0,0,0,.3)}
+#panel[hidden]{display:none}
+#panel label{justify-content:space-between}
+#panel h3{margin:4px 0 0;font-size:.9rem}
+#panel p{margin:0;font-size:.75rem;color:var(--mut)}
+#msg{position:fixed;top:calc(58px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);background:var(--ac);color:#fff;padding:6px 14px;border-radius:20px;font-size:.82rem;z-index:30;display:none}
+#stage{flex:1;min-height:0;overflow-x:auto;overflow-y:hidden}
+#inner{min-width:1100px;height:100%;display:flex;flex-direction:column}
+#cv{flex:1;min-height:0;width:100%;display:block;background:repeating-linear-gradient(90deg,var(--lane) 0 1px,transparent 1px calc(100%/36)),var(--stage)}
+#piano{flex:none;position:relative;display:flex;height:clamp(150px,26vh,240px);padding:8px 0 6px;background:linear-gradient(#2a1d4a,#0e0b18);border-top:3px solid #4b3a7a;box-shadow:0 -6px 18px rgba(0,0,0,.35)}
+.w{flex:1;margin:0 1px;background:linear-gradient(180deg,#f4f3f8,#fff 35%,#f0eef6 85%,#d9d6e6);border-radius:0 0 8px 8px;box-shadow:inset 0 -5px 6px rgba(0,0,0,.1),0 3px 4px rgba(0,0,0,.45);cursor:pointer;display:flex;align-items:flex-end;justify-content:center;padding-bottom:9px;color:#6a6482;font:600 .7rem system-ui,sans-serif;transform-origin:top;transition:transform .05s,box-shadow .05s;user-select:none;touch-action:none}
+.w.p{transform:translateY(2px) scaleY(.99);background:linear-gradient(180deg,#fff,var(--kc));box-shadow:inset 0 -4px 6px rgba(0,0,0,.12),0 0 18px var(--kc)}
+.b{position:absolute;top:8px;width:2.3%;height:60%;z-index:2;background:linear-gradient(180deg,#34343e,#0a0a0e 80%,#1c1c24);border-radius:0 0 6px 6px;box-shadow:0 5px 7px rgba(0,0,0,.6),inset 0 -5px 5px rgba(255,255,255,.1),inset 1px 0 1px rgba(255,255,255,.12);cursor:pointer;display:flex;align-items:flex-end;justify-content:center;padding-bottom:7px;color:#bbb;font:600 .6rem system-ui,sans-serif;transform-origin:top;transition:transform .05s,box-shadow .05s;user-select:none;touch-action:none}
+.b.p{transform:translateY(2px) scaleY(.985);background:linear-gradient(180deg,#34343e,var(--kc));box-shadow:0 0 16px var(--kc),inset 0 -4px 5px rgba(255,255,255,.2)}
 .sel{outline:3px solid #ff9800;outline-offset:-3px}
-.cust .w,.cust .b{box-shadow:inset 0 0 0 2px rgba(255,152,0,.5)}
-small{display:block;padding:8px 18px 20px;color:var(--mut)}
 </style>
 </head>
 <body>
-<header><h1>🎹 Piano QWERTY</h1><p class="s">Toque com o teclado do computador. Letras = notas naturais; <b>Shift + letra</b> = sustenido (tecla preta).</p></header>
-<div class="bar">
-<button id="cb">Personalizar teclas</button>
-<button id="rb">Restaurar padrão</button>
-<label>Som <select id="wv"><option value="piano">Piano</option><option value="sine">Seno</option><option value="square">Quadrada</option><option value="sawtooth">Serra</option></select></label>
-<label>Volume <input id="vol" type="range" min="0" max="1" step="0.01" value="0.7"></label>
-<label>Transpor <select id="tr"></select></label>
-</div>
+<header>
+<b class="t">🎹 Piano QWERTY</b>
+<label>Instrumento <select data-k="inst"><option value="jazz">Piano Jazz</option><option value="bright">Piano Brilhante</option><option value="rhodes">Piano Elétrico</option><option value="synth">Sintetizador</option></select></label>
+<label>Volume <input type="range" data-k="vol" min="0" max="1" step=".01"></label>
+<label><input type="checkbox" data-k="sus"> Sustain sempre ligado</label>
+<span id="sp" class="pill">Sustain · segure ESPAÇO para inverter</span>
+<button id="gb">⚙ Personalizar</button>
+</header>
+<aside id="panel" hidden>
+<h3>Notas que sobem</h3>
+<label>Cores <select data-k="mode"><option value="rainbow">Arco-íris por nota</option><option value="single">Cor única</option><option value="two">Naturais e sustenidos</option></select></label>
+<label>Cor 1 <input type="color" data-k="c1"></label>
+<label>Cor 2 (sustenidos) <input type="color" data-k="c2"></label>
+<label>Arredondado <input type="range" data-k="rad" min="0" max="20"></label>
+<label>Largura <input type="range" data-k="wid" min="30" max="100"></label>
+<label>Velocidade <input type="range" data-k="spd" min="1" max="10"></label>
+<label>Brilho <input type="range" data-k="glow" min="0" max="30"></label>
+<label><input type="checkbox" data-k="fade"> Desvanecer ao subir</label>
+<h3>Teclado</h3>
+<label><input type="checkbox" data-k="lab"> Mostrar letras nas teclas</label>
+<label>Transpor <select data-k="tr" id="tr"></select></label>
+<button id="cb">Remapear teclas</button>
+<button id="rb">Restaurar teclas padrão</button>
+<p>Remapear: clique numa tecla do piano e aperte a tecla do computador que deve tocá-la (Backspace limpa).</p>
+</aside>
 <div id="msg"></div>
-<div class="scroll"><div id="inner"><canvas id="cv"></canvas><div id="piano"></div></div></div>
-<small>Modo personalizar: clique numa tecla do piano, depois aperte a tecla do teclado que quer usar (Shift conta). Backspace limpa a tecla. Esc cancela. Suas escolhas ficam salvas neste navegador.</small>
+<div id="stage"><div id="inner"><canvas id="cv"></canvas><div id="piano"></div></div></div>
 <script>
 const WH="1234567890qwertyuiopasdfghjklzxcvbnm",OFF=[0,2,4,5,7,9,11],BL=[0,1,3,4,5];
-const piano=document.getElementById("piano"),cv=document.getElementById("cv"),g2=cv.getContext("2d"),inner=document.getElementById("inner"),msg=document.getElementById("msg");
-const keys={},defaults={};let binds={},custom=false,sel=null,trans=0;
-function store(){try{localStorage.setItem("pianoBinds",JSON.stringify(binds))}catch(e){}}
-function load(){try{const s=JSON.parse(localStorage.getItem("pianoBinds"));if(s&&typeof s==="object")return s}catch(e){}return null}
+const $=id=>document.getElementById(id),piano=$("piano"),cv=$("cv"),g2=cv.getContext("2d"),msg=$("msg"),sp=$("sp");
+const DEF={inst:"jazz",vol:.7,sus:false,mode:"rainbow",c1:"#8b5cf6",c2:"#ff6ec7",rad:8,wid:80,spd:5,glow:14,fade:true,lab:true,tr:0};
+let S={...DEF},binds={},custom=false,sel=null,spaceHeld=false;
+try{Object.assign(S,JSON.parse(localStorage.getItem("pianoCfg")))}catch(e){}
+const save=()=>{try{localStorage.setItem("pianoCfg",JSON.stringify(S));localStorage.setItem("pianoBinds",JSON.stringify(binds))}catch(e){}};
+const keys={},defaults={};
 for(let i=0;i<36;i++){
-  const m=36+12*Math.floor(i/7)+OFF[i%7];
-  const w=document.createElement("div");w.className="w";piano.appendChild(w);
+  const m=36+12*Math.floor(i/7)+OFF[i%7],w=document.createElement("div");w.className="w";piano.appendChild(w);
   keys[m]={el:w,black:false};defaults[m]=WH[i];
-  if(i<35&&BL.includes(i%7)){
-    const b=document.createElement("div");b.className="b";b.style.left=((i+1)/36*100-1.1)+"%";
-    piano.appendChild(b);keys[m+1]={el:b,black:true};defaults[m+1]="S+"+WH[i];
-  }
+  if(i<35&&BL.includes(i%7)){const b=document.createElement("div");b.className="b";b.style.left=((i+1)/36*100-1.15)+"%";piano.appendChild(b);keys[m+1]={el:b,black:true};defaults[m+1]="S+"+WH[i]}
 }
-binds=load()||{...defaults};
-function lab(id){return !id?"":id.startsWith("S+")?"⇧"+id.slice(2).toUpperCase():id.toUpperCase()}
-function render(){for(const m in keys)keys[m].el.textContent=lab(binds[m])}
-render();
-const tr=document.getElementById("tr");
-for(let s=-12;s<=12;s++){const o=document.createElement("option");o.value=s;o.textContent=(s>0?"+":"")+s;if(s==0)o.selected=true;tr.appendChild(o)}
-tr.onchange=()=>trans=+tr.value;
-function idOf(e){const c=e.code;let k=c.startsWith("Key")?c.slice(3).toLowerCase():c.startsWith("Digit")?c.slice(5):null;if(!k)return null;return e.shiftKey?"S+"+k:k}
-let ctx,master;
-function audio(){if(!ctx){ctx=new (window.AudioContext||window.webkitAudioContext)();master=ctx.createGain();master.connect(ctx.destination)}if(ctx.state==="suspended")ctx.resume();master.gain.value=document.getElementById("vol").value*0.35}
+try{binds=JSON.parse(localStorage.getItem("pianoBinds"))||{...defaults}}catch(e){binds={...defaults}}
+const lab=id=>!id?"":id.startsWith("S+")?"⇧"+id.slice(2).toUpperCase():id.toUpperCase();
+const render=()=>{for(const m in keys)keys[m].el.textContent=S.lab?lab(binds[m]):""};
+const toast=(t,keep)=>{msg.textContent=t;msg.style.display="block";clearTimeout(toast.h);if(!keep)toast.h=setTimeout(()=>msg.style.display="none",2200)};
+const tr=$("tr");for(let s=-12;s<=12;s++){const o=document.createElement("option");o.value=s;o.textContent=(s>0?"+":"")+s;tr.appendChild(o)}
+const eff=()=>S.sus!==spaceHeld,pend=new Set();
+function updS(){const e=eff();sp.classList.toggle("on",e);if(!e){pend.forEach(a=>stop(a.v));pend.clear()}}
+document.querySelectorAll("[data-k]").forEach(el=>{
+  const k=el.dataset.k;if(el.type==="checkbox")el.checked=S[k];else el.value=S[k];
+  el.addEventListener("input",()=>{S[k]=el.type==="checkbox"?el.checked:(el.type==="range"||k==="tr")?+el.value:el.value;save();if(k==="lab")render();if(k==="sus")updS()});
+});
+addEventListener("change",e=>e.target.blur());
+render();updS();
+/* ---- áudio ---- */
+const INST={
+  jazz:{p:[[1,1,1],[2,.5,.8],[3,.22,.6],[4,.1,.5],[5,.05,.4],[6,.025,.3]],cut:5,nz:.08,rel:.22},
+  bright:{p:[[1,1,1],[2,.8,.9],[3,.6,.8],[4,.45,.7],[5,.3,.6],[6,.2,.5],[7,.12,.4],[8,.08,.3]],cut:14,nz:.15,rel:.2},
+  rhodes:{p:[[1,1,1],[2,.3,.7],[4,.12,.3],[7,.15,.12]],cut:8,nz:.02,rel:.3},
+  synth:{p:[[1,.6,1]],cut:4,nz:0,rel:.15,type:"sawtooth"}
+};
+let ctx,master,noise;
+function audio(){
+  if(!ctx){ctx=new (window.AudioContext||window.webkitAudioContext)();const c=ctx.createDynamicsCompressor();master=ctx.createGain();master.connect(c);c.connect(ctx.destination);
+    noise=ctx.createBuffer(1,ctx.sampleRate*.06,ctx.sampleRate);const d=noise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length)}
+  if(ctx.state==="suspended")ctx.resume();master.gain.value=S.vol*.55;
+}
 function voice(m){
-  audio();const t=ctx.currentTime,f=440*Math.pow(2,(m+trans-69)/12),type=document.getElementById("wv").value;
-  const g=ctx.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(1,t+.008);g.gain.setTargetAtTime(.25,t+.01,.9);g.connect(master);
-  const os=[];const add=(ty,fr,gain)=>{const o=ctx.createOscillator(),og=ctx.createGain();o.type=ty;o.frequency.value=fr;og.gain.value=gain;o.connect(og);og.connect(g);o.start(t);os.push(o)};
-  if(type==="piano"){add("triangle",f,.7);add("sine",f*2,.25);add("sine",f*3,.1)}else add(type,f,type==="sine"?.8:.35);
-  return{g,os}
+  audio();const I=INST[S.inst],t=ctx.currentTime,f=440*Math.pow(2,(m+S.tr-69)/12);
+  const out=ctx.createGain(),lp=ctx.createBiquadFilter();lp.type="lowpass";lp.frequency.value=Math.min(f*I.cut,16000);lp.Q.value=.3;
+  out.gain.setValueAtTime(0,t);out.gain.linearRampToValueAtTime(1,t+.004);out.connect(lp);lp.connect(master);
+  const sum=I.p.reduce((s,x)=>s+x[1],0),base=2.8*Math.pow(261/f,.45),os=[];
+  I.p.forEach(([r,a,dm])=>{
+    const fr=f*r*Math.sqrt(1+.0004*r*r);if(fr>18000)return;
+    const o=ctx.createOscillator(),pg=ctx.createGain(),lv=a/sum*.7,tau=base*dm;
+    o.type=I.type||"sine";o.frequency.value=fr;
+    pg.gain.setValueAtTime(lv,t);pg.gain.setTargetAtTime(lv*.35,t+.004,tau*.12);pg.gain.setTargetAtTime(0,t+.6,tau);
+    o.connect(pg);pg.connect(out);o.start(t);o.stop(t+20);os.push(o);
+  });
+  if(I.nz){const s=ctx.createBufferSource(),bp=ctx.createBiquadFilter(),ng=ctx.createGain();s.buffer=noise;bp.type="bandpass";bp.frequency.value=Math.min(f*3,6000);ng.gain.value=I.nz;s.connect(bp);bp.connect(ng);ng.connect(out);s.start(t)}
+  return{out,os,rel:I.rel};
 }
-function stop(v){const t=ctx.currentTime;v.g.gain.cancelScheduledValues(t);v.g.gain.setValueAtTime(v.g.gain.value,t);v.g.gain.setTargetAtTime(0,t,.1);v.os.forEach(o=>o.stop(t+.7))}
+function stop(v){
+  const t=ctx.currentTime;v.out.gain.cancelScheduledValues(t);v.out.gain.setValueAtTime(v.out.gain.value,t);v.out.gain.setTargetAtTime(0,t,v.rel/3);
+  v.os.forEach(o=>{try{o.stop(t+v.rel*3+.1)}catch(e){}});
+}
+/* ---- notas ---- */
 const bars=[];
-function down(m,src){
-  const k=keys[m];if(!k)return null;k.el.classList.add("p");
-  const x=k.el.offsetLeft,w=k.el.offsetWidth,v=voice(m);
-  const bar={x:x+2,w:w-4,t0:performance.now(),t1:null,h:(m%12)*30+260,black:k.black};bars.push(bar);
-  return{m,v,bar}
+const color=m=>S.mode==="rainbow"?"hsl("+(m%12)*30+",85%,60%)":S.mode==="two"&&keys[m].black?S.c2:S.c1;
+function down(m){
+  const k=keys[m];if(!k)return null;const col=color(m);
+  k.el.style.setProperty("--kc",col);k.el.classList.add("p");
+  const a={m,v:voice(m),bar:{x:k.el.offsetLeft,w:k.el.offsetWidth,t0:performance.now(),t1:null,col,spd:.05+S.spd*.03}};
+  a.v.os[0].onended=()=>pend.delete(a);bars.push(a.bar);return a;
 }
-function up(a){if(!a)return;keys[a.m].el.classList.remove("p");stop(a.v);a.bar.t1=performance.now()}
+function up(a){
+  if(!a)return;keys[a.m].el.classList.remove("p");a.bar.t1=performance.now();
+  if(eff())pend.add(a);else stop(a.v);
+}
+/* ---- teclado ---- */
+const idOf=e=>{const c=e.code,k=c.startsWith("Key")?c.slice(3).toLowerCase():c.startsWith("Digit")?c.slice(5):null;return k?(e.shiftKey?"S+"+k:k):null};
 const held={};
 addEventListener("keydown",e=>{
-  if(e.target.tagName==="SELECT"||e.target.tagName==="INPUT")return;
+  if(e.code==="Space"){e.preventDefault();if(!e.repeat){spaceHeld=true;updS()}return}
   if(e.key==="Escape"){sel=null;sync();return}
+  if(custom&&sel!==null&&e.key==="Backspace"){delete binds[sel];save();render();toast("Tecla removida dessa nota.");sel=null;sync();return}
   const id=idOf(e);if(!id)return;
-  if(custom&&sel!==null){e.preventDefault();for(const m in binds)if(binds[m]===id)delete binds[m];binds[sel]=id;store();render();msg.textContent="Tecla "+lab(id)+" ligada à nota escolhida.";sel=null;sync();return}
-  if(custom&&e.key==="Backspace"){return}
-  if(e.repeat||e.ctrlKey||e.metaKey||e.altKey)return;
-  const m=Object.keys(binds).find(k=>binds[k]===id);if(m===undefined||held[e.code])return;
-  e.preventDefault();held[e.code]=down(+m)
+  if(custom&&sel!==null){e.preventDefault();for(const m in binds)if(binds[m]===id)delete binds[m];binds[sel]=id;save();render();toast("Pronto: "+lab(id)+" agora toca essa nota.");sel=null;sync();return}
+  if(e.repeat||e.ctrlKey||e.metaKey||e.altKey||held[e.code])return;
+  const m=Object.keys(binds).find(k=>binds[k]===id);if(m===undefined)return;
+  e.preventDefault();held[e.code]=down(+m);
 });
-addEventListener("keyup",e=>{if(held[e.code]){up(held[e.code]);delete held[e.code]}});
-addEventListener("blur",()=>{for(const c in held){up(held[c]);delete held[c]}});
-function sync(){for(const m in keys)keys[m].el.classList.toggle("sel",+m===sel);piano.classList.toggle("cust",custom)}
+addEventListener("keyup",e=>{
+  if(e.code==="Space"){e.preventDefault();spaceHeld=false;updS();return}
+  if(held[e.code]){up(held[e.code]);delete held[e.code]}
+});
+addEventListener("blur",()=>{spaceHeld=false;for(const c in held){up(held[c]);delete held[c]}updS()});
+function sync(){for(const m in keys)keys[m].el.classList.toggle("sel",+m===sel)}
 for(const m in keys){
   const el=keys[m].el;let a=null;
-  el.addEventListener("pointerdown",ev=>{ev.preventDefault();if(custom){sel=+m;msg.textContent="Agora aperte a tecla do teclado (Backspace para limpar).";sync();return}a=down(+m)});
+  el.addEventListener("pointerdown",ev=>{ev.preventDefault();if(custom){sel=+m;toast("Agora aperte a tecla do computador (Backspace limpa).",true);sync();return}a=down(+m)});
   const end=()=>{if(a){up(a);a=null}};el.addEventListener("pointerup",end);el.addEventListener("pointerleave",end);
 }
-addEventListener("keydown",e=>{if(custom&&sel!==null&&e.key==="Backspace"){delete binds[sel];store();render();msg.textContent="Tecla removida dessa nota.";sel=null;sync()}});
-document.getElementById("cb").onclick=function(){custom=!custom;sel=null;this.classList.toggle("on",custom);msg.textContent=custom?"Modo personalizar ligado: clique numa tecla do piano.":"";sync()};
-document.getElementById("rb").onclick=()=>{binds={...defaults};store();render();msg.textContent="Teclas restauradas."};
-function size(){cv.width=inner.clientWidth;cv.height=260}
-addEventListener("resize",size);size();
-const SP=0.18;
+$("gb").onclick=()=>$("panel").hidden=!$("panel").hidden;
+$("cb").onclick=function(){custom=!custom;sel=null;sync();this.textContent=custom?"Sair do remapeamento":"Remapear teclas";if(custom){$("panel").hidden=true;toast("Clique numa tecla do piano para remapear.",true)}else msg.style.display="none"};
+$("rb").onclick=()=>{binds={...defaults};save();render();toast("Teclas restauradas.")};
+/* ---- desenho ---- */
+new ResizeObserver(()=>{const d=devicePixelRatio||1;cv.width=cv.clientWidth*d;cv.height=cv.clientHeight*d;g2.setTransform(d,0,0,d,0,0)}).observe(cv);
 (function loop(){
-  const H=cv.height,now=performance.now();g2.clearRect(0,0,cv.width,H);
+  const H=cv.clientHeight,now=performance.now();g2.clearRect(0,0,cv.clientWidth,H);
   for(let i=bars.length-1;i>=0;i--){
-    const b=bars[i],top=H-(now-b.t0)*SP,bot=b.t1?H-(now-b.t1)*SP:H;
-    if(bot<-10){bars.splice(i,1);continue}
-    const al=Math.max(0,Math.min(1,top/H+.35));
-    g2.globalAlpha=al;g2.fillStyle=b.black?"#ff6ec7":"#7c4dff";
-    g2.beginPath();g2.roundRect(b.x,Math.max(top,0),b.w,Math.max(bot-Math.max(top,0),2),4);g2.fill()
+    const b=bars[i],top=H-(now-b.t0)*b.spd,bot=b.t1?H-(now-b.t1)*b.spd:H;
+    if(bot<-20){bars.splice(i,1);continue}
+    const w=b.w*S.wid/100,x=b.x+(b.w-w)/2,y=Math.max(top,0),h=Math.max(bot-y,3);
+    g2.globalAlpha=S.fade?Math.max(0,Math.min(1,bot/H+.15)):1;
+    g2.fillStyle=b.col;g2.shadowColor=b.col;g2.shadowBlur=S.glow;
+    g2.beginPath();g2.roundRect(x,y,w,h,S.rad);g2.fill();
   }
-  g2.globalAlpha=1;requestAnimationFrame(loop)
+  g2.globalAlpha=1;g2.shadowBlur=0;requestAnimationFrame(loop);
 })();
 </script>
 </body>

@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<title>Piano QWERTY By Sleepy</title>
+<title>Piano QWERTY</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
 :root{--bg:#f3f1fa;--fg:#1d1633;--card:#fff;--mut:#6b6485;--ac:#7c4dff;--stage:#e9e4f8;--lane:rgba(0,0,0,.06);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -29,10 +29,10 @@ button,select{background:var(--card);color:var(--fg);border:1px solid var(--mut)
 #stage{flex:1;min-height:0;overflow-x:auto;overflow-y:hidden}
 #inner{min-width:1100px;height:100%;display:flex;flex-direction:column}
 #cv{flex:1;min-height:0;width:100%;display:block;background:repeating-linear-gradient(90deg,var(--lane) 0 1px,transparent 1px calc(100%/var(--nk,36)))}
-#piano{flex:none;position:relative;display:flex;height:clamp(150px,26vh,240px);padding:8px 0 6px;background:linear-gradient(#2a1d4a,#0e0b18);border-top:3px solid #4b3a7a;box-shadow:0 -6px 18px rgba(0,0,0,.35)}
+#piano{flex:none;position:relative;display:flex;height:clamp(150px,26vh,240px);padding:0 0 4px;background:#0b0912;border-top:var(--pbt,0px) solid var(--pbc,#4b3a7a)}
 .w{flex:1;margin:0 calc(var(--kg,2px)/2);background:linear-gradient(180deg,color-mix(in srgb,var(--wc,#fff) 94%,#000),var(--wc,#fff) 35%,color-mix(in srgb,var(--wc,#fff) 93%,#000) 85%,color-mix(in srgb,var(--wc,#fff) 82%,#000));border-radius:0 0 var(--wr,8px) var(--wr,8px);box-shadow:inset 0 -5px 6px rgba(0,0,0,.1),0 3px 4px rgba(0,0,0,.45);cursor:pointer;display:flex;align-items:flex-end;justify-content:center;padding-bottom:9px;color:#6a6482;font:600 .7rem system-ui,sans-serif;transform-origin:top;transition:transform .05s,box-shadow .05s;user-select:none;touch-action:none}
 .w.p{transform:translateY(2px) scaleY(.99);background:linear-gradient(180deg,#fff,var(--kc));box-shadow:inset 0 -4px 6px rgba(0,0,0,.12),0 0 18px var(--kc)}
-.b{position:absolute;top:8px;width:var(--bw,2.3%);height:var(--bh,60%);z-index:2;background:linear-gradient(180deg,color-mix(in srgb,var(--bc,#0a0a0e) 85%,#fff),var(--bc,#0a0a0e) 80%,color-mix(in srgb,var(--bc,#0a0a0e) 88%,#fff));border-radius:0 0 var(--br,6px) var(--br,6px);box-shadow:0 5px 7px rgba(0,0,0,.6),inset 0 -5px 5px rgba(255,255,255,.1),inset 1px 0 1px rgba(255,255,255,.12);cursor:pointer;display:flex;align-items:flex-end;justify-content:center;padding-bottom:7px;color:#bbb;font:600 .6rem system-ui,sans-serif;transform-origin:top;transition:transform .05s,box-shadow .05s;user-select:none;touch-action:none}
+.b{position:absolute;top:0;width:var(--bw,2.3%);height:var(--bh,60%);z-index:2;background:linear-gradient(180deg,color-mix(in srgb,var(--bc,#0a0a0e) 85%,#fff),var(--bc,#0a0a0e) 80%,color-mix(in srgb,var(--bc,#0a0a0e) 88%,#fff));border-radius:0 0 var(--br,6px) var(--br,6px);box-shadow:0 5px 7px rgba(0,0,0,.6),inset 0 -5px 5px rgba(255,255,255,.1),inset 1px 0 1px rgba(255,255,255,.12);cursor:pointer;display:flex;align-items:flex-end;justify-content:center;padding-bottom:7px;color:#bbb;font:600 .6rem system-ui,sans-serif;transform-origin:top;transition:transform .05s,box-shadow .05s;user-select:none;touch-action:none}
 .b.p{transform:translateY(2px) scaleY(.985);background:linear-gradient(180deg,#34343e,var(--kc));box-shadow:0 0 16px var(--kc),inset 0 -4px 5px rgba(255,255,255,.2)}
 .sel{outline:3px solid #ff9800;outline-offset:-3px}
 #piano::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(to bottom,var(--gcol,#f22),transparent 80%);opacity:var(--gop,0)}
@@ -41,7 +41,7 @@ button,select{background:var(--card);color:var(--fg);border:1px solid var(--mut)
 <body>
 <div id="bg"></div><div id="sh"></div>
 <header>
-<b class="t">🎹 Piano QWERTY By Sleepy<small style="color:var(--mut)">v1.6</small></b>
+<b class="t">🎹 Piano QWERTY By Sleepy <small style="color:var(--mut)">v1.7</small></b>
 <label>Instrumento <select data-k="inst"><option value="grand">Piano de Cauda (amostras)</option><option value="jazz">Piano Jazz</option><option value="bright">Piano Brilhante</option><option value="rhodes">Piano Elétrico</option><option value="synth">Sintetizador</option></select></label>
 <label>Volume <input type="range" data-k="vol" min="0" max="1" step=".01"></label>
 <label>Transpor <select data-k="tr" id="tr"></select></label>
@@ -51,6 +51,7 @@ button,select{background:var(--card);color:var(--fg);border:1px solid var(--mut)
 <button id="hb">🎬 Modo vídeo</button>
 </header>
 <aside id="panel" hidden>
+<button id="pv">✨ Aplicar estilo do vídeo</button>
 <h3>Reprodutor de MIDI</h3>
 <button id="mo">Abrir arquivo MIDI</button>
 <div style="display:flex;gap:6px"><button id="mp">▶ Tocar</button><button id="ms">⏹ Parar</button></div>
@@ -66,21 +67,22 @@ button,select{background:var(--card);color:var(--fg);border:1px solid var(--mut)
 <label>Velocidade <input type="range" data-k="spd" min="1" max="10"></label>
 <label>Brilho <input type="range" data-k="glow" min="0" max="30"></label>
 <label><input type="checkbox" data-k="fade"> Desvanecer ao subir</label>
-<label>Estilo <select data-k="nst"><option value="solid">Sólido</option><option value="grad">Gradiente</option><option value="neon">Neon</option><option value="img">Imagem</option><option value="glass">Vidro</option><option value="outline">Contorno</option><option value="laser">Laser</option><option value="seg">Segmentado</option><option value="comet">Cometa</option></select></label>
+<label>Estilo <select data-k="nst"><option value="solid">Sólido</option><option value="grad">Gradiente</option><option value="neon">Neon</option><option value="img">Imagem</option><option value="glass">Vidro</option><option value="outline">Contorno</option><option value="laser">Laser</option><option value="seg">Segmentado</option><option value="comet">Cometa</option><option value="volt">Elétrico (vídeo)</option></select></label>
 <button id="ni">Imagem das notas (do PC)</button>
 <label>Imagem <select data-k="nim"><option value="head">Só na ponta (uma vez)</option><option value="stretch">Esticada na nota</option><option value="cover">Cobrir sem distorcer</option><option value="tile">Repetir</option></select></label>
 <label><input type="checkbox" data-k="part"> Partículas</label>
-<label>Tipo <select data-k="pst"><option value="sparks">Faíscas</option><option value="stars">Estrelas</option><option value="confetti">Confete</option><option value="bubbles">Bolhas</option><option value="embers">Brasas</option></select></label>
+<label>Tipo <select data-k="pst"><option value="sparks">Faíscas</option><option value="stars">Estrelas</option><option value="confetti">Confete</option><option value="bubbles">Bolhas</option><option value="embers">Brasas</option><option value="trail">Rastro de faíscas (vídeo)</option></select></label>
 <label>Quantidade <input type="range" data-k="pq" min="1" max="10"></label>
 <label>Tamanho <input type="range" data-k="ps" min="1" max="10"></label>
 <h3>Efeito nas teclas</h3>
-<label>Efeito <select data-k="fx"><option value="wave">Onda (chama)</option><option value="line">Linha de luz</option><option value="plasma">Plasma elétrico</option><option value="beam">Feixes de luz</option><option value="bolt">Raios</option><option value="ring">Ondas de choque</option><option value="aurora">Aurora</option><option value="none">Nenhum</option></select></label>
+<label>Efeito <select data-k="fx"><option value="wave">Onda (chama)</option><option value="line">Linha de luz</option><option value="plasma">Plasma elétrico</option><option value="beam">Feixes de luz</option><option value="mist">Névoa (vídeo)</option><option value="bolt">Raios</option><option value="ring">Ondas de choque</option><option value="aurora">Aurora</option><option value="none">Nenhum</option></select></label>
 <label>Cor <input type="color" data-k="gc"></label>
 <label>Altura <input type="range" data-k="gh" min="20" max="320"></label>
 <label>Intensidade <input type="range" data-k="gi" min="0" max="100"></label>
 <label>Ondulação <input type="range" data-k="gw" min="0" max="100"></label>
 <label><input type="checkbox" data-k="gr"> Reage às notas tocadas</label>
 <label>Tinta nas teclas <input type="range" data-k="gt" min="0" max="100"></label>
+<label>Linha na borda <input type="range" data-k="edge" min="0" max="100"></label>
 <h3>Teclas do piano</h3>
 <label>Arredondar brancas <input type="range" data-k="wr" min="0" max="30"></label>
 <label>Arredondar pretas <input type="range" data-k="br" min="0" max="20"></label>
@@ -89,6 +91,8 @@ button,select{background:var(--card);color:var(--fg);border:1px solid var(--mut)
 <label>Espaço entre teclas <input type="range" data-k="kg" min="0" max="8"></label>
 <label>Cor das brancas <input type="color" data-k="wc"></label>
 <label>Cor das pretas <input type="color" data-k="bc"></label>
+<label>Barra no topo <input type="range" data-k="pbt" min="0" max="10"></label>
+<label>Cor da barra <input type="color" data-k="pbc"></label>
 <h3>Fundo</h3>
 <label>Tipo <select data-k="bgm"><option value="theme">Padrão</option><option value="solid">Cor sólida</option><option value="image">Imagem</option></select></label>
 <label>Cor <input type="color" data-k="bgc"></label>
@@ -119,7 +123,7 @@ button,select{background:var(--card);color:var(--fg);border:1px solid var(--mut)
 <script>
 const WH="1234567890qwertyuiopasdfghjklzxcvbnm",OFF=[0,2,4,5,7,9,11],BL=[0,1,3,4,5];
 const $=id=>document.getElementById(id),piano=$("piano"),cv=$("cv"),g2=cv.getContext("2d"),msg=$("msg"),sp=$("sp");
-const DEF={inst:"jazz",vol:.7,sus:false,mode:"rainbow",c1:"#8b5cf6",c2:"#ff6ec7",rad:8,wid:80,spd:5,glow:14,fade:true,lab:true,tr:0,nst:"grad",part:true,bgm:"theme",bgc:"#0d0a16",dim:35,blur:0,rev:30,pre:0,gc:"#ff2a2a",gh:110,gi:70,gw:55,gr:true,gt:35,fx:"wave",dur:0,v:2,pst:"sparks",pq:5,ps:4,k88:false,a88:true,mv:true,lines:true,nim:"head",wr:8,br:6,bw:2.3,bh:60,kg:2,wc:"#ffffff",bc:"#0a0a0e"};
+const DEF={inst:"jazz",vol:.7,sus:false,mode:"rainbow",c1:"#8b5cf6",c2:"#ff6ec7",rad:8,wid:80,spd:5,glow:14,fade:true,lab:true,tr:0,nst:"grad",part:true,bgm:"theme",bgc:"#0d0a16",dim:35,blur:0,rev:30,pre:0,gc:"#ff2a2a",gh:110,gi:70,gw:55,gr:true,gt:35,fx:"wave",dur:0,v:2,pst:"sparks",pq:5,ps:4,k88:false,a88:true,mv:true,lines:true,edge:70,pbt:0,pbc:"#4b3a7a",nim:"head",wr:8,br:6,bw:2.3,bh:60,kg:2,wc:"#ffffff",bc:"#0a0a0e"};
 let bgImg=null,noteImg=null;
 let S={...DEF},binds={},custom=false,sel=null,spaceHeld=false;
 try{const sv=JSON.parse(localStorage.getItem("pianoCfg"));Object.assign(S,sv);if(sv&&!sv.v)S.dur=0}catch(e){}
@@ -186,7 +190,7 @@ const color=m=>S.mode==="rainbow"?"hsl("+(m%12)*30+",85%,60%)":S.mode==="two"&&k
 function down(m,vi){VI=vi||100;
   const k=keys[m];if(!k)return null;const col=color(m);
   k.el.style.setProperty("--kc",col);k.el.classList.add("p");
-  const a={m,v:voice(m),bar:{x:k.el.offsetLeft,w:k.el.offsetWidth,t0:performance.now(),t1:null,col,vel:Math.min(1,VI/100),spd:.05+S.spd*.03}};
+  const a={m,v:voice(m),bar:{x:k.el.offsetLeft,w:k.el.offsetWidth,t0:performance.now(),t1:null,col,seed:Math.random(),vel:Math.min(1,VI/100),spd:.05+S.spd*.03}};
   a.v.os[0].onended=()=>{pend.delete(a);const i=live.indexOf(a);if(i>=0)live.splice(i,1)};for(let i=live.length-1;i>=0;i--)if(live[i].m===m){pend.delete(live[i]);stop(live[i].v);live.splice(i,1)}
   live.push(a);while(live.length>1&&live.reduce((s,x)=>s+x.v.os.length,0)>(S.inst==="grand"?80:240)){const o=live.shift();pend.delete(o);stop(o.v)}
   if(S.fx==="bolt")bolt(a.bar);else if(S.fx==="ring")fxs.push({k:"r",x:a.bar.x+a.bar.w/2,c:col,t0:performance.now()});
@@ -233,11 +237,12 @@ new ResizeObserver(()=>{const d=devicePixelRatio||1;cv.width=cv.clientWidth*d;cv
   if(S.fx==="aurora"){const W=cv.clientWidth,ts=now/1500;g2.globalAlpha=S.gi/100*.6;for(let x=0;x<=W;x+=10){const h=H*(.45+.2*Math.sin(x*.008+ts)+.12*Math.sin(x*.021-ts*1.6)),hu=(x*.18+now*.01)%360,g=g2.createLinearGradient(0,H-h,0,H);g.addColorStop(0,"hsla("+hu+",90%,60%,0)");g.addColorStop(.7,"hsla("+hu+",90%,60%,.28)");g.addColorStop(1,"hsla("+hu+",90%,60%,0)");g2.fillStyle=g;g2.fillRect(x,H-h,11,h)}g2.globalAlpha=1}
   const hb=bars.filter(b=>!b.t1);
   if(S.fx==="beam"){g2.globalAlpha=S.gi/100*.75;for(const b of bars){const ag=b.t1?(now-b.t1)/380:0;if(ag>=1)continue;const g=g2.createLinearGradient(0,H,0,H-S.gh*2.4);g.addColorStop(0,rgba(b.col,1-ag));g.addColorStop(1,rgba(b.col,0));g2.fillStyle=g;g2.fillRect(b.x-b.w*.3,H-S.gh*2.4,b.w*1.6,S.gh*2.4)}g2.globalAlpha=1}
-  if(S.fx==="wave"||S.fx==="line"||S.fx==="plasma"){const W=cv.clientWidth,ln=S.fx==="line",hh=ln?S.gh*.3:S.gh,wv=ln?S.gw/400:S.gw/100,ts=now/700,st=8,tp=[];g2.globalAlpha=S.gi/100;
+  if(S.fx==="wave"||S.fx==="line"||S.fx==="plasma"||S.fx==="mist"){const W=cv.clientWidth,ln=S.fx==="line",mi=S.fx==="mist",hh=ln?S.gh*.3:mi?S.gh*.5:S.gh,wv=ln?S.gw/400:mi?S.gw/70:S.gw/100,ts=now/700,st=6,tp=[];g2.globalAlpha=S.gi/100;
     for(let x=0;x<=W;x+=st){let e=0;if(S.gr)for(const b of hb){const d=(x-(b.x+b.w/2))/(b.w*2.2);e+=Math.exp(-d*d)}
-      const n=Math.sin(x*.021+ts*1.7)*.5+Math.sin(x*.057-ts*2.3)*.3+Math.sin(x*.013+ts*.9)*.4+Math.sin(x*.19+ts*5)*.12,h=Math.max(.04,.55+n*.45*wv+Math.min(e,1.6)*.9)*hh,g=g2.createLinearGradient(0,H-h,0,H);
-      g.addColorStop(0,S.gc+"00");g.addColorStop(1,S.gc);g2.fillStyle=g;g2.fillRect(x,H-h,st+1,h);tp.push([x,H-h])}
-    g2.shadowColor=S.gc;g2.shadowBlur=ln?26:18;g2.strokeStyle=ln?"rgba(255,255,255,.9)":S.gc;g2.lineWidth=ln?3:2;g2.beginPath();g2.moveTo(0,H-1);g2.lineTo(W,H-1);g2.stroke();
+      const n=Math.sin(x*.021+ts*1.7)*.5+Math.sin(x*.057-ts*2.3)*.3+Math.sin(x*.013+ts*.9)*.4+Math.sin(x*.19+ts*5)*.12,h=Math.max(.04,.55+n*.45*wv+Math.min(e,1.6)*.9)*hh;
+      tp.push([x,H-h])}
+    g2.fillStyle=S.gc;for(let j=0;j<10;j++){const s=1-j*.095;g2.globalAlpha=S.gi/100*.14;g2.beginPath();g2.moveTo(0,H);tp.forEach(p=>g2.lineTo(p[0],H-(H-p[1])*s));g2.lineTo(W,H);g2.fill()}g2.globalAlpha=S.gi/100;
+    g2.shadowColor=S.gc;g2.shadowBlur=ln?26:18;g2.strokeStyle=ln?"rgba(255,255,255,.9)":S.gc;g2.lineWidth=ln?3:2;g2.globalAlpha=S.gi/100*S.edge/100;g2.beginPath();g2.moveTo(0,H-1);g2.lineTo(W,H-1);g2.stroke();g2.globalAlpha=S.gi/100;
     if(S.fx==="plasma"){g2.strokeStyle="rgba(255,255,255,.85)";g2.shadowBlur=10;g2.lineWidth=1.3;g2.beginPath();tp.forEach((p,j)=>{const yy=p[1]+(Math.random()-.5)*14;j?g2.lineTo(p[0],yy):g2.moveTo(p[0],yy)});g2.stroke()}
     g2.shadowBlur=0;g2.globalAlpha=1}
   for(let i=bars.length-1;i>=0;i--){
@@ -248,6 +253,9 @@ new ResizeObserver(()=>{const d=devicePixelRatio||1;cv.width=cv.clientWidth*d;cv
     g2.fillStyle=b.col;g2.shadowColor=b.col;g2.shadowBlur=S.nst==="neon"?Math.max(S.glow,16):S.glow;
     g2.beginPath();g2.roundRect(x,y,w,h,S.rad);
     if(S.nst==="neon"){const al=g2.globalAlpha;g2.globalAlpha=al*.3;g2.fill();g2.globalAlpha=al;g2.strokeStyle=b.col;g2.lineWidth=2;g2.stroke()}
+    else if(S.nst==="volt"){g2.shadowBlur=Math.max(S.glow,20);g2.strokeStyle="#fff";g2.lineWidth=2;g2.stroke();g2.shadowBlur=0;const al=g2.globalAlpha;g2.globalAlpha=al*.1;g2.fill();g2.globalAlpha=al*.85;g2.strokeStyle=b.col;g2.lineWidth=1.3;g2.beginPath();
+      for(let k=0;k<2;k++){let vx=x+w*(.25+.5*((b.seed*(k+1.7))%1)),vy=y+4;g2.moveTo(vx,vy);while(vy<y+h-5){vy+=7+(now*.013+vy*3.1+k*5)%7;vx+=Math.sin(vy*.8+now*.015+k)*w*.2;vx=Math.max(x+3,Math.min(x+w-3,vx));g2.lineTo(vx,Math.min(vy,y+h-4))}}
+      g2.stroke()}
     else if(S.nst==="glass"){const al=g2.globalAlpha;g2.globalAlpha=al*.35;g2.fill();g2.globalAlpha=al;g2.shadowBlur=0;g2.strokeStyle="rgba(255,255,255,.85)";g2.lineWidth=1.5;g2.stroke();g2.fillStyle="rgba(255,255,255,.22)";g2.beginPath();g2.roundRect(x+w*.12,y+2,w*.2,Math.max(h-4,1),S.rad);g2.fill()}
     else if(S.nst==="outline"){g2.strokeStyle=b.col;g2.lineWidth=2.5;g2.stroke();const al=g2.globalAlpha;g2.globalAlpha=al*.12;g2.fill();g2.globalAlpha=al}
     else if(S.nst==="laser"){const al=g2.globalAlpha;g2.globalAlpha=al*.4;g2.fill();g2.globalAlpha=al;g2.shadowBlur=Math.max(S.glow,22);g2.beginPath();g2.roundRect(x+w*.3,y,w*.4,h,99);g2.fillStyle="#fff";g2.fill()}
@@ -266,8 +274,10 @@ new ResizeObserver(()=>{const d=devicePixelRatio||1;cv.width=cv.clientWidth*d;cv
     if(f.k==="b"){g2.lineJoin="round";g2.shadowColor=S.gc;g2.shadowBlur=24;g2.strokeStyle=S.gc;g2.lineWidth=5;g2.beginPath();f.pts.forEach((p,j)=>j?g2.lineTo(p[0],p[1]):g2.moveTo(p[0],p[1]));g2.stroke();g2.strokeStyle="#fff";g2.lineWidth=2;g2.stroke()}
     else{g2.strokeStyle=f.c;g2.shadowColor=f.c;g2.shadowBlur=16;g2.lineWidth=3;g2.beginPath();g2.ellipse(f.x,H,10+a*170,4+a*60,0,0,6.3);g2.stroke()}}
   g2.globalAlpha=1;g2.shadowBlur=0;
-  for(let i=parts.length-1;i>=0;i--){const p=parts[i];p.vy+=p.g;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;p.l-=p.dl;if(p.l<=0||p.y>H+30){parts.splice(i,1);continue}g2.globalAlpha=Math.min(1,p.l*1.6);const pc=p.k==="confetti"?p.h:p.k==="embers"?"hsl("+(12+p.l*34)+",100%,"+(45+p.l*20)+"%)":p.c;g2.fillStyle=pc;g2.strokeStyle=pc;g2.shadowColor=pc;g2.shadowBlur=p.k==="confetti"?0:10;g2.beginPath();
+  for(let i=parts.length-1;i>=0;i--){const p=parts[i];p.vy+=p.g;p.vx*=p.fr;p.vy*=p.fr;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;p.l-=p.dl;if(p.l<=0||p.y>H+30){parts.splice(i,1);continue}g2.globalAlpha=Math.min(1,p.l*1.6);const pc=p.k==="confetti"?p.h:p.k==="embers"?"hsl("+(12+p.l*34)+",100%,"+(45+p.l*20)+"%)":p.c;g2.fillStyle=pc;g2.strokeStyle=pc;g2.shadowColor=pc;g2.shadowBlur=p.k==="confetti"?0:10;g2.beginPath();
     if(p.k==="stars"){for(let j=0;j<8;j++){const an=j*.7854+p.r,rd=j%2?p.s*.8:p.s*2.6;g2.lineTo(p.x+Math.cos(an)*rd,p.y+Math.sin(an)*rd)}g2.closePath();g2.fill()}
+    else if(p.k==="dot"){g2.arc(p.x,p.y,Math.max(.9,p.s*.35),0,6.3);g2.fill()}
+    else if(p.k==="streak"){g2.globalAlpha=p.l*.22;g2.lineWidth=p.s*2;g2.moveTo(p.x,p.y);g2.lineTo(p.x-60,p.y+60);g2.stroke()}
     else if(p.k==="bubbles"){g2.arc(p.x,p.y,p.s*2.5,0,6.3);g2.lineWidth=1.5;g2.stroke()}
     else if(p.k==="confetti"){g2.save();g2.translate(p.x,p.y);g2.rotate(p.r);g2.fillRect(-p.s,-p.s*.6,p.s*2,p.s*1.2);g2.restore()}
     else{g2.arc(p.x,p.y,p.s*(.6+p.l*.8),0,6.3);g2.fill()}}
@@ -276,7 +286,7 @@ new ResizeObserver(()=>{const d=devicePixelRatio||1;cv.width=cv.clientWidth*d;cv
 /* ---- fundo, imagens e amostras ---- */
 function mk(src,cb){const i=new Image();i.onload=()=>cb(i);i.src=src}
 function applyRev(){if(wet)wet.gain.value=S.rev/100*1.4}
-function applyBg(){cv.style.backgroundImage=S.lines?"":"none";for(const[k,v]of Object.entries({wr:S.wr+"px",br:S.br+"px",bw:(S.bw*36/nW)+"%",bh:S.bh+"%",kg:S.kg+"px",wc:S.wc,bc:S.bc}))piano.style.setProperty("--"+k,v);piano.style.setProperty("--gcol",S.gc);piano.style.setProperty("--gop",S.fx!=="none"?S.gt/100*.75:0);const bg=$("bg");bg.style.setProperty("--blur",S.blur+"px");$("sh").style.setProperty("--dim",S.dim/100);bg.style.background=S.bgm==="solid"?S.bgc:S.bgm==="image"&&bgImg?'center/cover url("'+bgImg+'")':"var(--stage)"}
+function applyBg(){cv.style.backgroundImage=S.lines?"":"none";for(const[k,v]of Object.entries({wr:S.wr+"px",br:S.br+"px",bw:(S.bw*36/nW)+"%",bh:S.bh+"%",kg:S.kg+"px",pbt:S.pbt+"px",pbc:S.pbc,wc:S.wc,bc:S.bc}))piano.style.setProperty("--"+k,v);piano.style.setProperty("--gcol",S.gc);piano.style.setProperty("--gop",S.fx!=="none"?S.gt/100*.75:0);const bg=$("bg");bg.style.setProperty("--blur",S.blur+"px");$("sh").style.setProperty("--dim",S.dim/100);bg.style.background=S.bgm==="solid"?S.bgc:S.bgm==="image"&&bgImg?'center/cover url("'+bgImg+'")':"var(--stage)"}
 const setK=(k,v)=>{S[k]=v;document.querySelector('[data-k='+k+']').value=v;save()};
 function pick(cb,max,type){const f=$("fl");f.onchange=()=>{const file=f.files[0];f.value="";if(!file)return;const u=URL.createObjectURL(file);mk(u,i=>{const r=Math.min(1,max/Math.max(i.width,i.height)),c=document.createElement("canvas");c.width=i.width*r;c.height=i.height*r;c.getContext("2d").drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);cb(c.toDataURL(type,.85))})};f.click()}
 $("bi").onclick=()=>pick(d=>{bgImg=d;setK("bgm","image");applyBg();try{localStorage.setItem("pianoBgImg",d)}catch(e){toast("Imagem aplicada (grande demais para salvar).")}},1920,"image/jpeg");
@@ -350,7 +360,7 @@ setInterval(()=>{if(!mplay)return;mpos=(performance.now()-mt0)*spd()/1000;
   if(mi>=mid.length&&!Object.keys(act).length){mStop();mpos=0;mi=0}},10);
 var rc={},cc=null;function rgba(c,a){let n=rc[c];if(n===undefined){cc=cc||document.createElement("canvas").getContext("2d");cc.fillStyle=c;n=rc[c]=parseInt(cc.fillStyle.slice(1),16)}return"rgba("+(n>>16)+","+(n>>8&255)+","+(n&255)+","+a+")"}
 var nW=36,VI=100;const vg=()=>Math.min(1.4,Math.pow(VI/100,1.4));
-function emit(b,n,burst){if(parts.length>700)return;const st=S.pst,sz=S.ps;for(let i=0;i<n;i++){const a=Math.PI*(1+Math.random()),sp=2+Math.random()*5;parts.push({x:b.x+Math.random()*b.w,y:cv.clientHeight,vx:burst?Math.cos(a)*sp:(Math.random()-.5)*.8,vy:burst?Math.sin(a)*sp:-.6-Math.random()*2,l:1,dl:.011+Math.random()*.014,c:b.col,h:"hsl("+(Math.random()*360|0)+",90%,60%)",s:(.6+Math.random())*sz,r:Math.random()*6.3,vr:(Math.random()-.5)*.3,k:st,g:st==="confetti"?.12:st==="embers"?-.02:st==="bubbles"?-.03:burst?.06:0})}}
+function emit(b,n,burst){if(parts.length>700)return;if(S.pst==="trail"){trail(b,n,burst);return}const st=S.pst,sz=S.ps;for(let i=0;i<n;i++){const a=Math.PI*(1+Math.random()),sp=2+Math.random()*5;parts.push({x:b.x+Math.random()*b.w,y:cv.clientHeight,vx:burst?Math.cos(a)*sp:(Math.random()-.5)*.8,vy:burst?Math.sin(a)*sp:-.6-Math.random()*2,l:1,dl:.011+Math.random()*.014,c:b.col,h:"hsl("+(Math.random()*360|0)+",90%,60%)",s:(.6+Math.random())*sz,r:Math.random()*6.3,vr:(Math.random()-.5)*.3,k:st,fr:1,g:st==="confetti"?.12:st==="embers"?-.02:st==="bubbles"?-.03:burst?.06:0})}}
 function build(){
   const lo=S.k88?21:36,hi=S.k88?108:96,wh=[],BK=[1,3,6,8,10];
   for(const m in keys)delete keys[m];for(const m in defaults)delete defaults[m];
@@ -370,6 +380,9 @@ function build(){
   cv.style.setProperty("--nk",nW);$("inner").style.minWidth=Math.max(1100,nW*30)+"px";
   render();applyBg();sync();
 }
+function trail(b,n,burst){const sz=S.ps,H=cv.clientHeight,cx=b.x+b.w/2,cnt=burst?n*2:n;for(let i=0;i<cnt;i++){const a=-Math.PI/2+(Math.random()-.5)*(burst?2.2:.9),sp=burst?3+Math.random()*7:1+Math.random()*2.5;parts.push({x:cx+(Math.random()-.5)*b.w,y:H,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,l:1,dl:.007+Math.random()*.01,c:"#fff",h:"#fff",s:sz,r:0,vr:0,k:"dot",g:.04,fr:.965})}
+  if(burst||Math.random()<.15)parts.push({x:cx,y:H,vx:1.4,vy:-1.4,l:1,dl:.018,c:"#fff",h:"#fff",s:sz,r:0,vr:0,k:"streak",g:0,fr:1})}
+$("pv").onclick=()=>{Object.assign(S,{fx:"mist",gc:"#ffffff",gi:85,gh:120,gw:60,edge:100,gt:0,nst:"volt",pst:"trail",part:true,pq:5,ps:4,bgm:"solid",bgc:"#000000",dim:0,blur:0,lines:false,glow:18,fade:false,rad:14,wid:70});save();document.querySelectorAll("[data-k]").forEach(el=>{const k=el.dataset.k;if(el.type==="checkbox")el.checked=S[k];else el.value=S[k]});applyBg();toast("Estilo do vídeo aplicado.")};
 const samp={},NN={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
 async function loadSamp(txt){
   audio();const re=/"([A-G][b#]?)(\d)":\s*"data:audio\/[a-z0-9]+;base64,([^"]+)"/g;let m,n=0;const jobs=[];

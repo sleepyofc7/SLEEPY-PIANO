@@ -41,7 +41,7 @@ button,select{background:var(--card);color:var(--fg);border:1px solid var(--mut)
 <body>
 <div id="bg"></div><div id="sh"></div>
 <header>
-<b class="t">🎹 Piano QWERTY By Sleepy <small style="color:var(--mut)">v1.7</small></b>
+<b class="t">🎹 Piano QWERTY By Sleepy<small style="color:var(--mut)">v2.0</small></b>
 <label>Instrumento <select data-k="inst"><option value="grand">Piano de Cauda (amostras)</option><option value="jazz">Piano Jazz</option><option value="bright">Piano Brilhante</option><option value="rhodes">Piano Elétrico</option><option value="synth">Sintetizador</option></select></label>
 <label>Volume <input type="range" data-k="vol" min="0" max="1" step=".01"></label>
 <label>Transpor <select data-k="tr" id="tr"></select></label>
@@ -51,12 +51,14 @@ button,select{background:var(--card);color:var(--fg);border:1px solid var(--mut)
 <button id="hb">🎬 Modo vídeo</button>
 </header>
 <aside id="panel" hidden>
-<button id="pv">✨ Aplicar estilo do vídeo</button>
+<button id="pv">✨ Visual cinematográfico</button>
 <h3>Reprodutor de MIDI</h3>
 <button id="mo">Abrir arquivo MIDI</button>
 <div style="display:flex;gap:6px"><button id="mp">▶ Tocar</button><button id="ms">⏹ Parar</button></div>
 <label>Velocidade <select id="msp"><option value="0.5">0,5×</option><option value="0.75">0,75×</option><option value="1" selected>1×</option><option value="1.5">1,5×</option><option value="2">2×</option></select></label>
 <label><input type="range" id="mseek" min="0" max="1000" value="0" style="flex:1;min-width:0"><span id="mt">0:00</span></label>
+<label><input type="checkbox" data-k="fall"> Notas caem do céu (MIDI)</label>
+<label>Espera inicial (s) <input type="range" data-k="leadt" min="0" max="6" step=".5"></label>
 <p>Dica: Enter toca/pausa o MIDI.</p>
 <h3>Notas que sobem</h3>
 <label>Cores <select data-k="mode"><option value="rainbow">Arco-íris por nota</option><option value="single">Cor única</option><option value="two">Naturais e sustenidos</option></select></label>
@@ -67,15 +69,18 @@ button,select{background:var(--card);color:var(--fg);border:1px solid var(--mut)
 <label>Velocidade <input type="range" data-k="spd" min="1" max="10"></label>
 <label>Brilho <input type="range" data-k="glow" min="0" max="30"></label>
 <label><input type="checkbox" data-k="fade"> Desvanecer ao subir</label>
-<label>Estilo <select data-k="nst"><option value="solid">Sólido</option><option value="grad">Gradiente</option><option value="neon">Neon</option><option value="img">Imagem</option><option value="glass">Vidro</option><option value="outline">Contorno</option><option value="laser">Laser</option><option value="seg">Segmentado</option><option value="comet">Cometa</option><option value="volt">Elétrico (vídeo)</option></select></label>
+<label><input type="checkbox" data-k="imp"> Brilho no impacto</label>
+<label>Ao sumir <select data-k="van"><option value="none">Nada</option><option value="burst">Explosão de faíscas</option><option value="stars">Estrelas</option><option value="dust">Poeira de luz</option><option value="ring">Onda de choque</option><option value="flash">Clarão</option><option value="fireworks">Fogos de artifício</option><option value="confetti">Confete</option><option value="bubbles">Bolhas</option><option value="bolt">Raio</option><option value="flare">Brilho de estrela</option></select></label>
+<label>Altura do efeito <input type="range" data-k="vpos" min="0" max="90"></label>
+<label>Estilo <select data-k="nst"><option value="solid">Sólido</option><option value="grad">Gradiente</option><option value="neon">Neon</option><option value="img">Imagem</option><option value="glass">Vidro</option><option value="outline">Contorno</option><option value="laser">Laser</option><option value="seg">Segmentado</option><option value="comet">Cometa</option><option value="volt">Elétrico</option></select></label>
 <button id="ni">Imagem das notas (do PC)</button>
 <label>Imagem <select data-k="nim"><option value="head">Só na ponta (uma vez)</option><option value="stretch">Esticada na nota</option><option value="cover">Cobrir sem distorcer</option><option value="tile">Repetir</option></select></label>
 <label><input type="checkbox" data-k="part"> Partículas</label>
-<label>Tipo <select data-k="pst"><option value="sparks">Faíscas</option><option value="stars">Estrelas</option><option value="confetti">Confete</option><option value="bubbles">Bolhas</option><option value="embers">Brasas</option><option value="trail">Rastro de faíscas (vídeo)</option></select></label>
+<label>Tipo <select data-k="pst"><option value="sparks">Faíscas</option><option value="stars">Estrelas</option><option value="confetti">Confete</option><option value="bubbles">Bolhas</option><option value="embers">Brasas</option><option value="trail">Rastro de faíscas</option></select></label>
 <label>Quantidade <input type="range" data-k="pq" min="1" max="10"></label>
 <label>Tamanho <input type="range" data-k="ps" min="1" max="10"></label>
 <h3>Efeito nas teclas</h3>
-<label>Efeito <select data-k="fx"><option value="wave">Onda (chama)</option><option value="line">Linha de luz</option><option value="plasma">Plasma elétrico</option><option value="beam">Feixes de luz</option><option value="mist">Névoa (vídeo)</option><option value="bolt">Raios</option><option value="ring">Ondas de choque</option><option value="aurora">Aurora</option><option value="none">Nenhum</option></select></label>
+<label>Efeito <select data-k="fx"><option value="wave">Onda (chama)</option><option value="line">Linha de luz</option><option value="plasma">Plasma elétrico</option><option value="beam">Feixes de luz</option><option value="mist">Névoa</option><option value="bolt">Raios</option><option value="ring">Ondas de choque</option><option value="aurora">Aurora</option><option value="none">Nenhum</option></select></label>
 <label>Cor <input type="color" data-k="gc"></label>
 <label>Altura <input type="range" data-k="gh" min="20" max="320"></label>
 <label>Intensidade <input type="range" data-k="gi" min="0" max="100"></label>
@@ -123,7 +128,7 @@ button,select{background:var(--card);color:var(--fg);border:1px solid var(--mut)
 <script>
 const WH="1234567890qwertyuiopasdfghjklzxcvbnm",OFF=[0,2,4,5,7,9,11],BL=[0,1,3,4,5];
 const $=id=>document.getElementById(id),piano=$("piano"),cv=$("cv"),g2=cv.getContext("2d"),msg=$("msg"),sp=$("sp");
-const DEF={inst:"jazz",vol:.7,sus:false,mode:"rainbow",c1:"#8b5cf6",c2:"#ff6ec7",rad:8,wid:80,spd:5,glow:14,fade:true,lab:true,tr:0,nst:"grad",part:true,bgm:"theme",bgc:"#0d0a16",dim:35,blur:0,rev:30,pre:0,gc:"#ff2a2a",gh:110,gi:70,gw:55,gr:true,gt:35,fx:"wave",dur:0,v:2,pst:"sparks",pq:5,ps:4,k88:false,a88:true,mv:true,lines:true,edge:70,pbt:0,pbc:"#4b3a7a",nim:"head",wr:8,br:6,bw:2.3,bh:60,kg:2,wc:"#ffffff",bc:"#0a0a0e"};
+const DEF={inst:"jazz",vol:.7,sus:false,mode:"rainbow",c1:"#8b5cf6",c2:"#ff6ec7",rad:8,wid:80,spd:5,glow:14,fade:true,lab:true,tr:0,nst:"grad",part:true,bgm:"theme",bgc:"#0d0a16",dim:35,blur:0,rev:30,pre:0,gc:"#ff2a2a",gh:110,gi:70,gw:55,gr:true,gt:35,fx:"wave",dur:0,v:2,pst:"sparks",pq:5,ps:4,k88:false,a88:true,mv:true,lines:true,edge:70,van:"none",vpos:0,fall:false,imp:true,leadt:1,pbt:0,pbc:"#4b3a7a",nim:"head",wr:8,br:6,bw:2.3,bh:60,kg:2,wc:"#ffffff",bc:"#0a0a0e"};
 let bgImg=null,noteImg=null;
 let S={...DEF},binds={},custom=false,sel=null,spaceHeld=false;
 try{const sv=JSON.parse(localStorage.getItem("pianoCfg"));Object.assign(S,sv);if(sv&&!sv.v)S.dur=0}catch(e){}
@@ -144,7 +149,7 @@ let mped=false;const pedCh={},eff=()=>S.sus!==spaceHeld||mped,pend=new Set();
 function updS(){const e=eff();sp.classList.toggle("on",e);if(!e){pend.forEach(a=>stop(a.v));pend.clear()}}
 document.querySelectorAll("[data-k]").forEach(el=>{
   const k=el.dataset.k;if(el.type==="checkbox")el.checked=S[k];else el.value=S[k];
-  el.addEventListener("input",()=>{S[k]=el.type==="checkbox"?el.checked:(el.type==="range"||k==="tr")?+el.value:el.value;save();if(k==="lab")render();if(k==="k88")build();if(k==="sus")updS();applyBg();applyRev()});
+  el.addEventListener("input",()=>{S[k]=el.type==="checkbox"?el.checked:(el.type==="range"||k==="tr")?+el.value:el.value;save();if(k==="lab")render();if(k==="k88")build();if(k==="fall")fallReset();if(k==="sus")updS();applyBg();applyRev()});
 });
 addEventListener("change",e=>e.target.blur());
 render();updS();
@@ -195,7 +200,7 @@ function down(m,vi){VI=vi||100;
   live.push(a);while(live.length>1&&live.reduce((s,x)=>s+x.v.os.length,0)>(S.inst==="grand"?80:240)){const o=live.shift();pend.delete(o);stop(o.v)}
   if(S.fx==="bolt")bolt(a.bar);else if(S.fx==="ring")fxs.push({k:"r",x:a.bar.x+a.bar.w/2,c:col,t0:performance.now()});
   if(S.part)emit(a.bar,S.pq*5,true);
-  bars.push(a.bar);return a;
+  if(!NB)bars.push(a.bar);return a;
 }
 function up(a){
   if(!a)return;keys[a.m].el.classList.remove("p");a.bar.t1=performance.now();
@@ -233,10 +238,11 @@ $("rb").onclick=()=>{binds={...defaults};save();render();toast("Teclas restaurad
 /* ---- desenho ---- */
 new ResizeObserver(()=>{const d=devicePixelRatio||1;cv.width=cv.clientWidth*d;cv.height=cv.clientHeight*d;g2.setTransform(d,0,0,d,0,0)}).observe(cv);
 (function loop(){
-  const H=cv.clientHeight,now=performance.now();g2.clearRect(0,0,cv.clientWidth,H);
+  const H=cv.clientHeight,now=performance.now();TS=songT()||0;g2.clearRect(0,0,cv.clientWidth,H);
+  if(S.fall&&mnotes.length&&(mplay||mpos!==0)){const K=(.05+S.spd*.03)*1000,LA=H/K+.25;while(fi<mnotes.length&&mnotes[fi].ts-TS<LA){const q=mnotes[fi++];if(q.te<=TS)continue;let n=q.n;const lo=S.k88?21:36,hi=S.k88?108:96;while(n<lo)n+=12;while(n>hi)n-=12;const kk=keys[n];if(kk)bars.push({x:kk.el.offsetLeft,w:kk.el.offsetWidth,fall:1,ts:q.ts,te:q.te,col:color(n),seed:Math.random(),vel:Math.min(1,(q.v||100)/100),spd:K/1000})}}
   if(S.fx==="aurora"){const W=cv.clientWidth,ts=now/1500;g2.globalAlpha=S.gi/100*.6;for(let x=0;x<=W;x+=10){const h=H*(.45+.2*Math.sin(x*.008+ts)+.12*Math.sin(x*.021-ts*1.6)),hu=(x*.18+now*.01)%360,g=g2.createLinearGradient(0,H-h,0,H);g.addColorStop(0,"hsla("+hu+",90%,60%,0)");g.addColorStop(.7,"hsla("+hu+",90%,60%,.28)");g.addColorStop(1,"hsla("+hu+",90%,60%,0)");g2.fillStyle=g;g2.fillRect(x,H-h,11,h)}g2.globalAlpha=1}
-  const hb=bars.filter(b=>!b.t1);
-  if(S.fx==="beam"){g2.globalAlpha=S.gi/100*.75;for(const b of bars){const ag=b.t1?(now-b.t1)/380:0;if(ag>=1)continue;const g=g2.createLinearGradient(0,H,0,H-S.gh*2.4);g.addColorStop(0,rgba(b.col,1-ag));g.addColorStop(1,rgba(b.col,0));g2.fillStyle=g;g2.fillRect(b.x-b.w*.3,H-S.gh*2.4,b.w*1.6,S.gh*2.4)}g2.globalAlpha=1}
+  const hb=bars.filter(b=>b.fall?(TS>=b.ts&&TS<b.te):!b.t1);
+  if(S.fx==="beam"){g2.globalAlpha=S.gi/100*.75;for(const b of bars){if(b.fall&&!(TS>=b.ts&&TS<b.te))continue;const ag=b.t1?(now-b.t1)/380:0;if(ag>=1)continue;const g=g2.createLinearGradient(0,H,0,H-S.gh*2.4);g.addColorStop(0,rgba(b.col,1-ag));g.addColorStop(1,rgba(b.col,0));g2.fillStyle=g;g2.fillRect(b.x-b.w*.3,H-S.gh*2.4,b.w*1.6,S.gh*2.4)}g2.globalAlpha=1}
   if(S.fx==="wave"||S.fx==="line"||S.fx==="plasma"||S.fx==="mist"){const W=cv.clientWidth,ln=S.fx==="line",mi=S.fx==="mist",hh=ln?S.gh*.3:mi?S.gh*.5:S.gh,wv=ln?S.gw/400:mi?S.gw/70:S.gw/100,ts=now/700,st=6,tp=[];g2.globalAlpha=S.gi/100;
     for(let x=0;x<=W;x+=st){let e=0;if(S.gr)for(const b of hb){const d=(x-(b.x+b.w/2))/(b.w*2.2);e+=Math.exp(-d*d)}
       const n=Math.sin(x*.021+ts*1.7)*.5+Math.sin(x*.057-ts*2.3)*.3+Math.sin(x*.013+ts*.9)*.4+Math.sin(x*.19+ts*5)*.12,h=Math.max(.04,.55+n*.45*wv+Math.min(e,1.6)*.9)*hh;
@@ -246,15 +252,16 @@ new ResizeObserver(()=>{const d=devicePixelRatio||1;cv.width=cv.clientWidth*d;cv
     if(S.fx==="plasma"){g2.strokeStyle="rgba(255,255,255,.85)";g2.shadowBlur=10;g2.lineWidth=1.3;g2.beginPath();tp.forEach((p,j)=>{const yy=p[1]+(Math.random()-.5)*14;j?g2.lineTo(p[0],yy):g2.moveTo(p[0],yy)});g2.stroke()}
     g2.shadowBlur=0;g2.globalAlpha=1}
   for(let i=bars.length-1;i>=0;i--){
-    const b=bars[i],top=H-(now-b.t0)*b.spd,bot=b.t1?H-(now-b.t1)*b.spd:H;
-    if(bot<-20){bars.splice(i,1);continue}
-    const w=b.w*S.wid/100,x=b.x+(b.w-w)/2,y=Math.max(top,0),h=Math.max(bot-y,3);
+    const b=bars[i],vy=(S.van==="none"||b.fall)?0:H*S.vpos/100,top=b.fall?H-(b.te-TS)*b.spd*1000:H-(now-b.t0)*b.spd,bot=b.fall?Math.min(H,H-(b.ts-TS)*b.spd*1000):b.t1?H-(now-b.t1)*b.spd:H;
+    if(top<=vy&&!b.vd&&!b.fall){b.vd=1;vanish(b,vy)}if(b.fall?top>=H:bot<-20){bars.splice(i,1);continue}if(bot<=vy)continue;
+    const w=b.w*S.wid/100,x=b.x+(b.w-w)/2,y=Math.max(top,vy),h=Math.max(bot-y,3);
     g2.globalAlpha=(S.fade?Math.max(0,Math.min(1,bot/H+.15)):1)*(.35+.65*b.vel);
     g2.fillStyle=b.col;g2.shadowColor=b.col;g2.shadowBlur=S.nst==="neon"?Math.max(S.glow,16):S.glow;
     g2.beginPath();g2.roundRect(x,y,w,h,S.rad);
     if(S.nst==="neon"){const al=g2.globalAlpha;g2.globalAlpha=al*.3;g2.fill();g2.globalAlpha=al;g2.strokeStyle=b.col;g2.lineWidth=2;g2.stroke()}
-    else if(S.nst==="volt"){g2.shadowBlur=Math.max(S.glow,20);g2.strokeStyle="#fff";g2.lineWidth=2;g2.stroke();g2.shadowBlur=0;const al=g2.globalAlpha;g2.globalAlpha=al*.1;g2.fill();g2.globalAlpha=al*.85;g2.strokeStyle=b.col;g2.lineWidth=1.3;g2.beginPath();
-      for(let k=0;k<2;k++){let vx=x+w*(.25+.5*((b.seed*(k+1.7))%1)),vy=y+4;g2.moveTo(vx,vy);while(vy<y+h-5){vy+=7+(now*.013+vy*3.1+k*5)%7;vx+=Math.sin(vy*.8+now*.015+k)*w*.2;vx=Math.max(x+3,Math.min(x+w-3,vx));g2.lineTo(vx,Math.min(vy,y+h-4))}}
+    else if(S.nst==="volt"){g2.shadowBlur=Math.max(S.glow,20);g2.strokeStyle="#fff";g2.lineWidth=2;g2.stroke();g2.shadowBlur=0;const al=g2.globalAlpha;g2.globalAlpha=al*.55;const ig=g2.createLinearGradient(0,y,0,y+h);ig.addColorStop(0,rgba(b.col,.35));ig.addColorStop(1,rgba(b.col,.06));g2.fillStyle=ig;g2.fill();g2.globalAlpha=al*.9;g2.strokeStyle="#fff";g2.lineWidth=1;g2.beginPath();
+      for(let k=0;k<2;k++){const ex=k?x+w-2:x+2;let vy=y+3;g2.moveTo(ex,vy);while(vy<y+h-4){vy+=6+Math.random()*7;g2.lineTo(ex+(Math.random()-.5)*w*.34,Math.min(vy,y+h-3))}}
+      g2.stroke();const sy=y+((now*.18+b.seed*h)%Math.max(h,1));g2.shadowColor=b.col;g2.shadowBlur=14;g2.fillStyle="#fff";g2.globalAlpha=al;g2.beginPath();g2.arc(x+w/2,sy,Math.min(3,w*.12)+1,0,6.3);g2.fill();
       g2.stroke()}
     else if(S.nst==="glass"){const al=g2.globalAlpha;g2.globalAlpha=al*.35;g2.fill();g2.globalAlpha=al;g2.shadowBlur=0;g2.strokeStyle="rgba(255,255,255,.85)";g2.lineWidth=1.5;g2.stroke();g2.fillStyle="rgba(255,255,255,.22)";g2.beginPath();g2.roundRect(x+w*.12,y+2,w*.2,Math.max(h-4,1),S.rad);g2.fill()}
     else if(S.nst==="outline"){g2.strokeStyle=b.col;g2.lineWidth=2.5;g2.stroke();const al=g2.globalAlpha;g2.globalAlpha=al*.12;g2.fill();g2.globalAlpha=al}
@@ -268,16 +275,19 @@ new ResizeObserver(()=>{const d=devicePixelRatio||1;cv.width=cv.clientWidth*d;cv
       else{g2.globalAlpha=al*.6;g2.fillStyle=b.col;g2.fillRect(x,y,w,h);g2.globalAlpha=al;g2.drawImage(noteImg,x,y,w,Math.min(w,h))}
       g2.restore()}
     else{g2.fill();if(S.nst==="grad"){g2.shadowBlur=0;const gr=g2.createLinearGradient(0,y,0,y+h);gr.addColorStop(0,"rgba(255,255,255,.75)");gr.addColorStop(.6,"rgba(255,255,255,0)");g2.fillStyle=gr;g2.fill()}}
-    if(S.part&&!b.t1&&Math.random()<S.pq*.06)emit(b,1,false);
+    if(S.part&&!b.t1&&!b.fall&&Math.random()<S.pq*.06)emit(b,1,false);
+    if(S.imp&&(b.fall?(TS>=b.ts&&TS<b.te):!b.t1)){const cx=b.x+b.w/2,gr=g2.createRadialGradient(cx,H,0,cx,H,34+b.w);gr.addColorStop(0,"rgba(255,255,255,.9)");gr.addColorStop(.3,rgba(b.col,.55));gr.addColorStop(1,rgba(b.col,0));g2.globalCompositeOperation="lighter";g2.globalAlpha=.9*(.5+.5*b.vel);g2.shadowBlur=0;g2.fillStyle=gr;g2.fillRect(cx-60-b.w,H-70,120+2*b.w,70);g2.globalCompositeOperation="source-over"}
   }
   for(let i=fxs.length-1;i>=0;i--){const f=fxs[i],a=(now-f.t0)/(f.k==="b"?260:700);if(a>=1){fxs.splice(i,1);continue}g2.globalAlpha=1-a;
-    if(f.k==="b"){g2.lineJoin="round";g2.shadowColor=S.gc;g2.shadowBlur=24;g2.strokeStyle=S.gc;g2.lineWidth=5;g2.beginPath();f.pts.forEach((p,j)=>j?g2.lineTo(p[0],p[1]):g2.moveTo(p[0],p[1]));g2.stroke();g2.strokeStyle="#fff";g2.lineWidth=2;g2.stroke()}
-    else{g2.strokeStyle=f.c;g2.shadowColor=f.c;g2.shadowBlur=16;g2.lineWidth=3;g2.beginPath();g2.ellipse(f.x,H,10+a*170,4+a*60,0,0,6.3);g2.stroke()}}
+    if(f.k==="b"){g2.lineJoin="round";const bc=f.c||S.gc;g2.shadowColor=bc;g2.shadowBlur=24;g2.strokeStyle=bc;g2.lineWidth=5;g2.beginPath();f.pts.forEach((p,j)=>j?g2.lineTo(p[0],p[1]):g2.moveTo(p[0],p[1]));g2.stroke();g2.strokeStyle="#fff";g2.lineWidth=2;g2.stroke()}
+    else if(f.k==="s"){const r=70*(a<.3?a/.3:1-(a-.3)/.7)+4;g2.fillStyle="#fff";g2.shadowColor=f.c;g2.shadowBlur=24;g2.beginPath();for(let j=0;j<8;j++){const an=j*.7854,rd=j%2?r*.22:r;g2.lineTo(f.x+Math.cos(an)*rd,f.y+Math.sin(an)*rd)}g2.closePath();g2.fill()}
+    else if(f.k==="f"){const fy=f.y||0,gr=g2.createRadialGradient(f.x,fy,0,f.x,fy,60+a*50);gr.addColorStop(0,"#fff");gr.addColorStop(.35,rgba(f.c,.6));gr.addColorStop(1,rgba(f.c,0));g2.fillStyle=gr;g2.fillRect(f.x-120,fy-70,240,140)}
+    else{g2.strokeStyle=f.c;g2.shadowColor=f.c;g2.shadowBlur=16;g2.lineWidth=3;g2.beginPath();g2.ellipse(f.x,f.y??H,10+a*170,4+a*60,0,0,6.3);g2.stroke()}}
   g2.globalAlpha=1;g2.shadowBlur=0;
   for(let i=parts.length-1;i>=0;i--){const p=parts[i];p.vy+=p.g;p.vx*=p.fr;p.vy*=p.fr;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;p.l-=p.dl;if(p.l<=0||p.y>H+30){parts.splice(i,1);continue}g2.globalAlpha=Math.min(1,p.l*1.6);const pc=p.k==="confetti"?p.h:p.k==="embers"?"hsl("+(12+p.l*34)+",100%,"+(45+p.l*20)+"%)":p.c;g2.fillStyle=pc;g2.strokeStyle=pc;g2.shadowColor=pc;g2.shadowBlur=p.k==="confetti"?0:10;g2.beginPath();
     if(p.k==="stars"){for(let j=0;j<8;j++){const an=j*.7854+p.r,rd=j%2?p.s*.8:p.s*2.6;g2.lineTo(p.x+Math.cos(an)*rd,p.y+Math.sin(an)*rd)}g2.closePath();g2.fill()}
     else if(p.k==="dot"){g2.arc(p.x,p.y,Math.max(.9,p.s*.35),0,6.3);g2.fill()}
-    else if(p.k==="streak"){g2.globalAlpha=p.l*.22;g2.lineWidth=p.s*2;g2.moveTo(p.x,p.y);g2.lineTo(p.x-60,p.y+60);g2.stroke()}
+    else if(p.k==="streak"){const L=80+p.s*6,dx=.707,ex=p.x-L*dx,ey=p.y+L*dx,hw=p.s*.7,g=g2.createLinearGradient(p.x,p.y,ex,ey);g.addColorStop(0,"rgba(255,255,255,.55)");g.addColorStop(1,"rgba(255,255,255,0)");g2.shadowBlur=14;g2.fillStyle=g;g2.beginPath();g2.moveTo(p.x+hw*dx,p.y+hw*dx);g2.lineTo(p.x-hw*dx,p.y-hw*dx);g2.lineTo(ex,ey);g2.closePath();g2.fill();g2.beginPath();g2.arc(p.x,p.y,hw*1.1,0,6.3);g2.fillStyle="#fff";g2.fill()}
     else if(p.k==="bubbles"){g2.arc(p.x,p.y,p.s*2.5,0,6.3);g2.lineWidth=1.5;g2.stroke()}
     else if(p.k==="confetti"){g2.save();g2.translate(p.x,p.y);g2.rotate(p.r);g2.fillRect(-p.s,-p.s*.6,p.s*2,p.s*1.2);g2.restore()}
     else{g2.arc(p.x,p.y,p.s*(.6+p.l*.8),0,6.3);g2.fill()}}
@@ -345,19 +355,19 @@ function parseMidi(buf){
   let acc=0,i=0,lt=0,us=500000;
   for(const e of ev){while(i<tp.length&&tp[i][0]<=e.tick){acc+=(tp[i][0]-lt)*us/1e6/div;lt=tp[i][0];us=tp[i][1];i++}e.t=acc+(e.tick-lt)*us/1e6/div}
   return ev}
-let mid=null,mpos=0,mplay=false,mi=0,mt0=0;const act={},spd=()=>+$("msp").value,fmt=s=>Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0");
+var mid=null,mpos=0,mplay=false,mi=0,mt0=0,fi=0,mnotes=[],TS=0,NB=false;const act={},spd=()=>+$("msp").value,fmt=s=>Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0");
 function mRel(){for(const k in act){up(act[k]);delete act[k]}for(const k in pedCh)delete pedCh[k];mped=false;updS()}
 function mStop(){mplay=false;mRel();$("mp").textContent="▶ Tocar"}
-function mToggle(){if(!mid){toast("Abra um arquivo MIDI primeiro.");return}if(mplay){mplay=false;mRel();$("mp").textContent="▶ Tocar"}else{audio();mt0=performance.now()-mpos*1000/spd();mplay=true;$("mp").textContent="⏸ Pausar"}}
-$("mo").onclick=()=>{const f=$("fm");f.onchange=async()=>{const file=f.files[0];f.value="";if(!file)return;try{const m=parseMidi(await file.arrayBuffer());if(!m.length)throw 0;mStop();mid=m;mpos=0;mi=0;const nr=m.filter(e=>e.n!==undefined),mn=nr.reduce((a,e)=>Math.min(a,e.n),127),mx=nr.reduce((a,e)=>Math.max(a,e.n),0);if(S.a88&&!S.k88&&(mn<36||mx>96)){S.k88=true;document.querySelector('[data-k=k88]').checked=true;save();build();toast("O MIDI usa notas fora das 61 teclas: modo 88 teclas ativado.")}else toast("MIDI carregado: "+file.name)}catch(e){toast("Arquivo MIDI inválido.")}};f.click()};
-$("mp").onclick=mToggle;$("ms").onclick=()=>{mStop();mpos=0;mi=0;$("mseek").value=0;$("mt").textContent="0:00"};
+function mToggle(){if(!mid){toast("Abra um arquivo MIDI primeiro.");return}if(mplay){mplay=false;mRel();$("mp").textContent="▶ Tocar"}else{audio();if(mpos===0){const K=(.05+S.spd*.03)*1000,t0=mnotes.length?mnotes[0].ts:0;mpos=Math.min(0,S.fall?t0-cv.clientHeight/K:0)-S.leadt;mi=0;fallReset()}mt0=performance.now()-mpos*1000/spd();mplay=true;$("mp").textContent="⏸ Pausar"}}
+$("mo").onclick=()=>{const f=$("fm");f.onchange=async()=>{const file=f.files[0];f.value="";if(!file)return;try{const m=parseMidi(await file.arrayBuffer());if(!m.length)throw 0;mStop();mid=m;mnotes=mkNotes(m);mpos=0;mi=0;fallReset();const nr=m.filter(e=>e.n!==undefined),mn=nr.reduce((a,e)=>Math.min(a,e.n),127),mx=nr.reduce((a,e)=>Math.max(a,e.n),0);if(S.a88&&!S.k88&&(mn<36||mx>96)){S.k88=true;document.querySelector('[data-k=k88]').checked=true;save();build();toast("O MIDI usa notas fora das 61 teclas: modo 88 teclas ativado.")}else toast("MIDI carregado: "+file.name)}catch(e){toast("Arquivo MIDI inválido.")}};f.click()};
+$("mp").onclick=mToggle;$("ms").onclick=()=>{mStop();mpos=0;mi=0;fallReset();$("mseek").value=0;$("mt").textContent="0:00"};
 $("msp").onchange=()=>{if(mplay)mt0=performance.now()-mpos*1000/spd()};
-$("mseek").oninput=()=>{if(!mid)return;mRel();mpos=$("mseek").value/1000*(mid[mid.length-1].t||1);mi=mid.findIndex(e=>e.t>=mpos);if(mi<0)mi=mid.length;if(mplay)mt0=performance.now()-mpos*1000/spd()};
+$("mseek").oninput=()=>{if(!mid)return;mRel();mpos=$("mseek").value/1000*(mid[mid.length-1].t||1);mi=mid.findIndex(e=>e.t>=mpos);if(mi<0)mi=mid.length;fallReset();if(mplay)mt0=performance.now()-mpos*1000/spd()};
 setInterval(()=>{if(!mplay)return;mpos=(performance.now()-mt0)*spd()/1000;
   while(mi<mid.length&&mid[mi].t<=mpos){const e=mid[mi++];if(e.ped!==undefined){pedCh[e.ch]=e.ped;mped=Object.values(pedCh).some(Boolean);updS();continue}let n=e.n;const lo=S.k88?21:36,hi=S.k88?108:96;while(n<lo)n+=12;while(n>hi)n-=12;const k=e.ch+"_"+n;
-    if(e.on){if(act[k])up(act[k]);act[k]=down(n,S.mv?e.v:100)}else if(act[k]){up(act[k]);delete act[k]}}
-  const dur=mid[mid.length-1].t||1;$("mseek").value=Math.min(1000,mpos/dur*1000);$("mt").textContent=fmt(mpos)+"/"+fmt(dur);
-  if(mi>=mid.length&&!Object.keys(act).length){mStop();mpos=0;mi=0}},10);
+    if(e.on){if(act[k])up(act[k]);NB=S.fall;act[k]=down(n,S.mv?e.v:100);NB=false}else if(act[k]){up(act[k]);delete act[k]}}
+  const dur=mid[mid.length-1].t||1;$("mseek").value=Math.max(0,Math.min(1000,mpos/dur*1000));$("mt").textContent=fmt(Math.max(0,mpos))+"/"+fmt(dur);
+  if(mi>=mid.length&&!Object.keys(act).length){mStop();mpos=0;mi=0;fallReset()}},10);
 var rc={},cc=null;function rgba(c,a){let n=rc[c];if(n===undefined){cc=cc||document.createElement("canvas").getContext("2d");cc.fillStyle=c;n=rc[c]=parseInt(cc.fillStyle.slice(1),16)}return"rgba("+(n>>16)+","+(n>>8&255)+","+(n&255)+","+a+")"}
 var nW=36,VI=100;const vg=()=>Math.min(1.4,Math.pow(VI/100,1.4));
 function emit(b,n,burst){if(parts.length>700)return;if(S.pst==="trail"){trail(b,n,burst);return}const st=S.pst,sz=S.ps;for(let i=0;i<n;i++){const a=Math.PI*(1+Math.random()),sp=2+Math.random()*5;parts.push({x:b.x+Math.random()*b.w,y:cv.clientHeight,vx:burst?Math.cos(a)*sp:(Math.random()-.5)*.8,vy:burst?Math.sin(a)*sp:-.6-Math.random()*2,l:1,dl:.011+Math.random()*.014,c:b.col,h:"hsl("+(Math.random()*360|0)+",90%,60%)",s:(.6+Math.random())*sz,r:Math.random()*6.3,vr:(Math.random()-.5)*.3,k:st,fr:1,g:st==="confetti"?.12:st==="embers"?-.02:st==="bubbles"?-.03:burst?.06:0})}}
@@ -377,12 +387,23 @@ function build(){
   [21,23,24,26,28,29,31,33,35].forEach((m,i)=>{const k="asdfghjkl"[i];D(m,"C+"+k);if(keys[m+1]&&keys[m+1].black)D(m+1,"CS+"+k)});
   [98,100,101,103,105,107,108].forEach((m,i)=>{const k="zxcvbmp"[i];D(m,"C+"+k);if(keys[m+1]&&keys[m+1].black)D(m+1,"CS+"+k)});
   for(const m in defaults)if(binds[m]===undefined&&!Object.values(binds).includes(defaults[m]))binds[m]=defaults[m];
-  cv.style.setProperty("--nk",nW);$("inner").style.minWidth=Math.max(1100,nW*30)+"px";
+  cv.style.setProperty("--nk",nW);$("inner").style.minWidth=Math.max(1100,nW*30)+"px";fallReset();
   render();applyBg();sync();
 }
 function trail(b,n,burst){const sz=S.ps,H=cv.clientHeight,cx=b.x+b.w/2,cnt=burst?n*2:n;for(let i=0;i<cnt;i++){const a=-Math.PI/2+(Math.random()-.5)*(burst?2.2:.9),sp=burst?3+Math.random()*7:1+Math.random()*2.5;parts.push({x:cx+(Math.random()-.5)*b.w,y:H,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,l:1,dl:.007+Math.random()*.01,c:"#fff",h:"#fff",s:sz,r:0,vr:0,k:"dot",g:.04,fr:.965})}
-  if(burst||Math.random()<.15)parts.push({x:cx,y:H,vx:1.4,vy:-1.4,l:1,dl:.018,c:"#fff",h:"#fff",s:sz,r:0,vr:0,k:"streak",g:0,fr:1})}
-$("pv").onclick=()=>{Object.assign(S,{fx:"mist",gc:"#ffffff",gi:85,gh:120,gw:60,edge:100,gt:0,nst:"volt",pst:"trail",part:true,pq:5,ps:4,bgm:"solid",bgc:"#000000",dim:0,blur:0,lines:false,glow:18,fade:false,rad:14,wid:70});save();document.querySelectorAll("[data-k]").forEach(el=>{const k=el.dataset.k;if(el.type==="checkbox")el.checked=S[k];else el.value=S[k]});applyBg();toast("Estilo do vídeo aplicado.")};
+  if(burst||Math.random()<.3)for(let i=0;i<(burst?10:2);i++)parts.push({x:cx+(Math.random()-.5)*b.w*1.6,y:H-Math.random()*30,vx:(Math.random()-.5)*.7,vy:-.15-Math.random()*.6,l:1,dl:.005+Math.random()*.006,c:"#fff",h:"#fff",s:.5,r:0,vr:0,k:"dot",g:0,fr:.99})}
+$("pv").onclick=()=>{Object.assign(S,{fx:"mist",gc:"#ffffff",gi:85,gh:120,gw:60,edge:100,gt:0,nst:"volt",pst:"trail",part:true,pq:5,ps:4,bgm:"solid",bgc:"#000000",dim:0,blur:0,lines:false,glow:18,fade:false,rad:14,wid:70});save();document.querySelectorAll("[data-k]").forEach(el=>{const k=el.dataset.k;if(el.type==="checkbox")el.checked=S[k];else el.value=S[k]});applyBg();toast("Visual cinematográfico aplicado.")};
+function vanish(b,vy){const t=S.van;if(t==="none")return;const cx=b.x+b.w/2,n=6+S.pq*2+(t==="fireworks"?14:0),now=performance.now();
+  if(t==="ring")fxs.push({k:"r",x:cx,y:vy,c:b.col,t0:now});
+  else if(t==="flash")fxs.push({k:"f",x:cx,y:vy,c:b.col,t0:now});
+  else if(t==="flare")fxs.push({k:"s",x:cx,y:vy+6,c:b.col,t0:now});
+  else if(t==="bolt")boltTop(cx,vy,b.col);
+  else for(let i=0;i<n;i++){const fw=t==="fireworks",a=Math.random()*(fw?6.283:Math.PI),d=t==="dust",sp=d?.4+Math.random()*1.2:fw?2+Math.random()*5:1.5+Math.random()*4.5;parts.push({x:cx+(Math.random()-.5)*b.w,y:vy+(fw?26:3),vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,l:1,dl:d?.007+Math.random()*.006:.014+Math.random()*.014,c:fw?"hsl("+(Math.random()*360|0)+",95%,62%)":b.col,h:"hsl("+(Math.random()*360|0)+",90%,60%)",s:(.6+Math.random())*S.ps*(d?.6:1),r:Math.random()*6.3,vr:(Math.random()-.5)*.3,k:t==="stars"?"stars":t==="confetti"?"confetti":t==="bubbles"?"bubbles":"sparks",fr:d?.985:fw?.955:.97,g:d?.01:t==="confetti"?.1:t==="bubbles"?.015:.05})}}
+function songT(){return mplay?(performance.now()-mt0)*(+$("msp").value)/1000:mpos}
+function fallReset(){for(let i=bars.length-1;i>=0;i--)if(bars[i].fall)bars.splice(i,1);fi=0}
+function mkNotes(ev){const o={},out=[],cl=(x,t)=>{x.te=Math.max(t,x.ts+.08);out.push(x)};for(const e of ev){if(e.n===undefined)continue;const k=e.ch+"_"+e.n;if(e.on){if(o[k])cl(o[k],e.t);o[k]={n:e.n,ts:e.t,te:0,v:e.v}}else if(o[k]){cl(o[k],e.t);delete o[k]}}
+  for(const k in o)cl(o[k],o[k].ts+.3);return out.sort((a,b)=>a.ts-b.ts)}
+function boltTop(x,vy,col){const H=cv.clientHeight,pts=[],end=vy+90+Math.random()*H*.25;let xx=x,y=vy;while(y<end){pts.push([xx,y]);y+=12+Math.random()*18;xx+=(Math.random()-.5)*34}pts.push([xx,y]);fxs.push({k:"b",pts,c:col,t0:performance.now()})}
 const samp={},NN={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
 async function loadSamp(txt){
   audio();const re=/"([A-G][b#]?)(\d)":\s*"data:audio\/[a-z0-9]+;base64,([^"]+)"/g;let m,n=0;const jobs=[];

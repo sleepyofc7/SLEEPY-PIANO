@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<title>Piano QWERTY</title>
+<title>Piano QWERTY By Sleepy</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
 :root{--bg:#f3f1fa;--fg:#1d1633;--card:#fff;--mut:#6b6485;--ac:#7c4dff;--stage:#e9e4f8;--lane:rgba(0,0,0,.06);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -15,15 +15,19 @@ header{flex:none;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;pad
 #bg{position:fixed;inset:-24px;z-index:-1;background:var(--stage);filter:blur(var(--blur,0px))}
 #sh{position:fixed;inset:0;z-index:-1;background:#000;opacity:var(--dim,0);pointer-events:none}
 body.hud header,body.hud #panel,body.hud #score{display:none!important}
-#score{flex:none;padding:8px 14px;background:color-mix(in srgb,var(--card) 85%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--mut)}
-#score .sr{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-bottom:6px}
-#sta{width:100%;background:var(--bg);color:var(--fg);border:1px solid var(--mut);border-radius:8px;padding:6px;font:13px ui-monospace,monospace;resize:both;max-width:100%;min-width:220px;min-height:48px}
-#sview{max-height:110px;overflow:auto;margin-top:6px;font:600 16px ui-monospace,monospace;line-height:1.9;white-space:pre-wrap}
+#score{position:fixed;top:calc(64px + env(safe-area-inset-top,0px));left:14px;z-index:25;width:fit-content;max-width:96vw;padding:8px 10px;background:color-mix(in srgb,var(--card) 93%,transparent);backdrop-filter:blur(10px);border:1px solid var(--mut);border-radius:12px;box-shadow:0 8px 28px rgba(0,0,0,.35)}
+#score.min #sta,#score.min #sview,#score.min #sres{display:none}
+#panel input[type=range]{width:84px}
+.st{padding:0 7px;font-weight:700}
+.pc{min-width:34px;text-align:right;font-size:.75rem}
+#score .sr{width:0;min-width:100%;cursor:move;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-bottom:6px}
+#sta{width:420px;display:block;background:var(--bg);color:var(--fg);border:1px solid var(--mut);border-radius:8px;padding:6px;font:13px ui-monospace,monospace;resize:both;max-width:92vw;min-width:220px;min-height:48px}
+#sview{width:0;min-width:100%;max-height:110px;overflow:auto;margin-top:6px;font:600 16px ui-monospace,monospace;line-height:1.9;white-space:pre-wrap}
 #sview .sn{padding:1px 3px;border-radius:5px;color:var(--mut)}
 #sview .cur{background:var(--ac);color:#fff}
 #sview .ok{background:#16a34a;color:#fff}
 #sview .bad{background:#dc2626;color:#fff}
-#sres{margin-top:6px;padding:8px 10px;border-radius:10px;background:var(--ac);color:#fff}
+#sres{width:0;min-width:100%;margin-top:6px;padding:8px 10px;border-radius:10px;background:var(--ac);color:#fff}
 .hint{outline:3px solid #4ade80;outline-offset:-3px}
 .t{font-size:1.05rem}
 label{font-size:.82rem;color:var(--mut);display:flex;gap:6px;align-items:center}
@@ -51,7 +55,7 @@ button,select{background:var(--card);color:var(--fg);border:1px solid var(--mut)
 <body>
 <div id="bg"></div><div id="sh"></div>
 <header>
-<b class="t">🎹 Piano QWERTY <small style="color:var(--mut)">v2.2</small></b>
+<b class="t">🎹 Piano QWERTY By Sleepy<small style="color:var(--mut)">v2.3</small></b>
 <label>Instrumento <select data-k="inst"><option value="grand">Piano de Cauda (amostras)</option><option value="jazz">Piano Jazz</option><option value="bright">Piano Brilhante</option><option value="rhodes">Piano Elétrico</option><option value="synth">Sintetizador</option></select></label>
 <label>Volume <input type="range" data-k="vol" min="0" max="1" step=".01"></label>
 <label>Transpor <select data-k="tr" id="tr"></select></label>
@@ -62,8 +66,8 @@ button,select{background:var(--card);color:var(--fg);border:1px solid var(--mut)
 <button id="hb">🎬 Modo vídeo</button>
 </header>
 <section id="score" hidden>
-<div class="sr"><b>🎼 Partitura</b><button id="sx">Treinar</button><button id="sr" title="Voltar ao começo do treino (Backspace)">⏮ Recomeçar</button><button id="sc">Limpar</button><label><input type="checkbox" data-k="hint"> Dica da próxima tecla</label><span id="sst"></span><button id="sq" title="Fechar">✕</button></div>
-<textarea id="sta" rows="3" spellcheck="false" placeholder="Cole aqui a partitura (estilo Virtual Piano). Ex.: [tu] i o | [yp] a s d"></textarea>
+<div class="sr"><b>🎼 Partitura</b><button id="sx">Treinar</button><button id="sr" title="Voltar ao começo do treino (Backspace)">⏮ Recomeçar</button><button id="sc">Limpar</button><label><input type="checkbox" data-k="hint"> Dica da próxima tecla</label><span id="sst"></span><button id="sm" title="Minimizar">▁</button><button id="sq" title="Fechar">✕</button></div>
+<textarea id="sta" rows="3" spellcheck="false" placeholder="Cole aqui a partitura (estilo Virtual Piano). Ex.: f D f D | [yp] a s d"></textarea>
 <div id="sview"></div>
 <div id="sres" hidden></div>
 </section>
@@ -138,9 +142,11 @@ button,select{background:var(--card);color:var(--fg);border:1px solid var(--mut)
 <button id="cb">Remapear teclas</button>
 <button id="rb">Restaurar teclas padrão</button>
 <button id="rz">Limpar dados salvos</button>
+<button id="ce">Exportar config</button>
+<button id="ci">Importar config</button>
 <p>Remapear: clique numa tecla do piano e aperte a tecla do computador que deve tocá-la (Backspace limpa).</p>
 </aside>
-<input type="file" id="fl" accept="image/*" hidden><input type="file" id="fs" accept=".sf2,.js" hidden><input type="file" id="fm" accept=".mid,.midi" hidden>
+<input type="file" id="fl" accept="image/*" hidden><input type="file" id="fs" accept=".sf2,.js" hidden><input type="file" id="fm" accept=".mid,.midi" hidden><input type="file" id="fc" accept=".json,application/json" hidden>
 <div id="msg"></div>
 <div id="stage"><div id="inner"><canvas id="cv"></canvas><div id="piano"></div></div></div>
 <script>
@@ -238,7 +244,7 @@ addEventListener("keydown",e=>{if(e.target.tagName==="TEXTAREA")return;
   if(custom&&sel!==null){e.preventDefault();for(const m in binds)if(binds[m]===id)delete binds[m];binds[sel]=id;save();render();toast("Pronto: "+lab(id)+" agora toca essa nota.");sel=null;sync();return}
   if(e.repeat||e.metaKey||e.altKey||held[e.code])return;
   const m=findM(id);if(m===undefined)return;
-  e.preventDefault();held[e.code]=down(+m);trainHit(+m);
+  e.preventDefault();held[e.code]=down(+m);trainHit(+m,e.shiftKey);
 });
 addEventListener("keyup",e=>{if(e.target.tagName==="TEXTAREA")return;
   if(e.code==="Space"){e.preventDefault();spaceHeld=false;updS();return}
@@ -251,7 +257,7 @@ for(const m in keys){
   el.addEventListener("pointerdown",ev=>{ev.preventDefault();if(custom){sel=+m;toast("Agora aperte a tecla do computador (Backspace limpa).",true);sync();return}a=down(+m)});
   const end=()=>{if(a){up(a);a=null}};el.addEventListener("pointerup",end);el.addEventListener("pointerleave",end);
 }
-$("gb").onclick=()=>$("panel").hidden=!$("panel").hidden;
+$("gb").onclick=()=>{$("panel").hidden=!$("panel").hidden;rgAll()};
 $("cb").onclick=function(){custom=!custom;sel=null;sync();this.textContent=custom?"Sair do remapeamento":"Remapear teclas";if(custom){$("panel").hidden=true;toast("Clique numa tecla do piano para remapear.",true)}else msg.style.display="none"};
 $("rb").onclick=()=>{binds={...defaults};save();render();toast("Teclas restauradas.")};
 /* ---- desenho ---- */
@@ -418,7 +424,7 @@ function build(){
 }
 function trail(b,n,burst){const sz=S.ps,H=cv.clientHeight,cx=b.x+b.w/2,cnt=burst?n*2:n;for(let i=0;i<cnt;i++){const a=-Math.PI/2+(Math.random()-.5)*(burst?2.2:.9),sp=burst?3+Math.random()*7:1+Math.random()*2.5;parts.push({x:cx+(Math.random()-.5)*b.w,y:H,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,l:1,dl:.007+Math.random()*.01,c:"#fff",h:"#fff",s:sz,r:0,vr:0,k:"dot",g:.04,fr:.965})}
   if(burst||Math.random()<.3)for(let i=0;i<(burst?10:2);i++)parts.push({x:cx+(Math.random()-.5)*b.w*1.6,y:H-Math.random()*30,vx:(Math.random()-.5)*.7,vy:-.15-Math.random()*.6,l:1,dl:.005+Math.random()*.006,c:"#fff",h:"#fff",s:.5,r:0,vr:0,k:"dot",g:0,fr:.99})}
-$("pv").onclick=()=>{Object.assign(S,{fx:"mist",gc:"#ffffff",gi:85,gh:120,gw:60,edge:100,gt:0,nst:"volt",pst:"trail",part:true,pq:5,ps:4,bgm:"solid",bgc:"#000000",dim:0,blur:0,lines:false,glow:18,fade:false,rad:14,wid:70});save();document.querySelectorAll("[data-k]").forEach(el=>{const k=el.dataset.k;if(el.type==="checkbox")el.checked=S[k];else el.value=S[k]});applyBg();toast("Visual cinematográfico aplicado.")};
+$("pv").onclick=()=>{Object.assign(S,{fx:"mist",gc:"#ffffff",gi:85,gh:120,gw:60,edge:100,gt:0,nst:"volt",pst:"trail",part:true,pq:5,ps:4,bgm:"solid",bgc:"#000000",dim:0,blur:0,lines:false,glow:18,fade:false,rad:14,wid:70});save();document.querySelectorAll("[data-k]").forEach(el=>{const k=el.dataset.k;if(el.type==="checkbox")el.checked=S[k];else el.value=S[k]});applyBg();rgAll();toast("Visual cinematográfico aplicado.")};
 function vanish(b,vy){const t=S.van;if(t==="none")return;const cx=b.x+b.w/2,n=6+S.pq*2+(t==="fireworks"?14:0),now=performance.now();
   if(t==="ring")fxs.push({k:"r",x:cx,y:vy,c:b.col,t0:now});
   else if(t==="flash")fxs.push({k:"f",x:cx,y:vy,c:b.col,t0:now});
@@ -436,17 +442,17 @@ const SYM={"!":"1","@":"2","#":"3","$":"4","%":"5","^":"6","&":"7","*":"8","(":"
 function noteId(c){if(/[a-z0-9]/.test(c))return c;if(/[A-Z]/.test(c))return"S+"+c.toLowerCase();if(SYM[c])return"S+"+SYM[c];return null}
 function parseScore(s){
   const view=[],steps=[];let i=0;
-  const addNote=c=>{const id=noteId(c);if(!id)return false;const m=findM(id);steps.push({ms:m===undefined?[]:[+m]});view.push({s:c,st:steps.length-1});return true};
+  const addNote=c=>{const id=noteId(c);if(!id)return false;const m=findM(id);steps.push({ms:m===undefined?[]:[+m],need:id.startsWith("S+")&&m!==undefined?new Set([+m]):null});view.push({s:c,st:steps.length-1});return true};
   while(i<s.length){const c=s[i];
     if(c==="\n"){view.push({s:"\n"});i++;continue}
     if(/\s/.test(c)){view.push({s:" "});i++;continue}
     if(c==="|"){view.push({s:" | "});i++;continue}
     if(c==="["){const j=s.indexOf("]",i);if(j>0){const inn=s.slice(i+1,j);
-      const sq=/\s/.test(inn.trim()),gm=[];for(const ch of inn){const id=noteId(ch);if(!id)continue;const mm=findM(id);if(mm!==undefined)gm.push(+mm)}
+      const sq=/\s/.test(inn.trim()),gm=[],gn=new Set();for(const ch of inn){const id=noteId(ch);if(!id)continue;const mm=findM(id);if(mm!==undefined){gm.push(+mm);if(id.startsWith("S+"))gn.add(+mm)}}
       
-        steps.push({ms:sq?gm:[...new Set(gm)],seq:sq});view.push({s:s.slice(i,j+1),st:steps.length-1});
+        steps.push({ms:sq?gm:[...new Set(gm)],seq:sq,need:gn});view.push({s:s.slice(i,j+1),st:steps.length-1});
       i=j+1;continue}}
-    if(c==="{"||c==="("){const cl=c==="{"?"}":")",j=s.indexOf(cl,i);if(j>0){const inn=s.slice(i+1,j);if(c==="{"||(/[a-zA-Z0-9]/.test(inn)&&!/[\[(]/.test(inn))){const gm=[];for(const ch of inn){const id=noteId(ch);if(!id)continue;const mm=findM(id);if(mm!==undefined)gm.push(+mm)}steps.push({ms:gm,seq:true});view.push({s:s.slice(i,j+1),st:steps.length-1});i=j+1;continue}}}
+    if(c==="{"||c==="("){const cl=c==="{"?"}":")",j=s.indexOf(cl,i);if(j>0){const inn=s.slice(i+1,j);if(c==="{"||(/[a-zA-Z0-9]/.test(inn)&&!/[\[(]/.test(inn))){const gm=[],gn=new Set();for(const ch of inn){const id=noteId(ch);if(!id)continue;const mm=findM(id);if(mm!==undefined){gm.push(+mm);if(id.startsWith("S+"))gn.add(+mm)}}steps.push({ms:gm,seq:true,need:gn});view.push({s:s.slice(i,j+1),st:steps.length-1});i=j+1;continue}}}
     if(c==="-"){view.push({s:"-"});i++;continue}
     if(!addNote(c))view.push({s:c});
     i++}
@@ -454,13 +460,19 @@ function parseScore(s){
 function scSet(){const t=$("sta").value;SC=parseScore(t);$("sview").innerHTML=SC.view.map(v=>v.st!==undefined?'<span class="sn" data-i="'+v.st+'">'+esc(v.s)+'</span>':esc(v.s)).join("");try{localStorage.setItem("pianoScore",t)}catch(e){}}
 function scMark(i,c){const el=$("sview").querySelector('[data-i="'+i+'"]');if(el)el.className="sn "+c}
 function hint(){for(const m in keys)keys[m].el.classList.remove("hint");if(tr.on&&S.hint){const st=SC.steps[tr.i];if(st)(st.seq?[st.ms[tr.got.length]]:st.ms.filter(x=>!tr.got.includes(x))).forEach(m=>keys[m]&&keys[m].el.classList.add("hint"))}}
-function trNext(){while(tr.i<SC.steps.length&&!SC.steps[tr.i].ms.length)tr.i++;if(tr.i>=SC.steps.length){trEnd();return}const el=$("sview").querySelector('[data-i="'+tr.i+'"]');if(el){el.classList.add("cur");el.scrollIntoView({block:"nearest",inline:"nearest"})}hint()}
+function trNext(){tr.t0=performance.now();tr.log=[];while(tr.i<SC.steps.length&&!SC.steps[tr.i].ms.length)tr.i++;if(tr.i>=SC.steps.length){trEnd();return}const el=$("sview").querySelector('[data-i="'+tr.i+'"]');if(el){el.classList.add("cur");el.scrollIntoView({block:"nearest",inline:"nearest"})}hint()}
 function trStart(){scSet();const n=SC.steps.reduce((a,x)=>a+x.ms.length,0);if(!n){toast("Cole uma partitura primeiro.");return}clearTimeout(tr.t);tr={on:true,i:0,ok:0,bad:0,got:[],t:null,n};$("sres").hidden=true;$("sx").textContent="Parar treino";$("sst").textContent="✔ 0  ✖ 0";trNext()}
 function trStop(){clearTimeout(tr.t);tr.t=null;tr.on=false;$("sx").textContent="Treinar";hint()}
 function trEval(ok,N){clearTimeout(tr.t);tr.t=null;scMark(tr.i,ok===N?"ok":"bad");tr.ok+=ok;tr.bad+=N-ok;tr.got=[];tr.i++;$("sst").textContent="✔ "+tr.ok+"  ✖ "+tr.bad;trNext()}
 function trEnd(){const n=tr.n,p=tr.ok/n,g=(p*10).toFixed(1).replace(".0",""),ms=p>=.95?"Perfeito! Você domina essa música! 🎹🔥":p>=.8?"Muito bom! Quase impecável, continue assim! 🌟":p>=.6?"Bom trabalho! Mais algumas repetições e fica ótimo! 💪":p>=.4?"Você está no caminho! Treine mais devagar e vai melhorar rápido. 🙂":"Todo pianista começa assim. Não desista, a prática leva à perfeição! ❤️";$("sres").hidden=false;$("sres").innerHTML="<b>Nota: "+g+" / 10</b> — acertos "+tr.ok+" de "+n+" · erros "+tr.bad+"<br>"+ms;trStop()}
-function trainHit(m){if(!tr.on)return;const st=SC.steps[tr.i];if(!st)return;
-  tr.got.push(m);const N=st.ms.length;if(tr.got.length<N){hint();return}let ok=0;if(st.seq){for(let k=0;k<N;k++)if(tr.got[k]===st.ms[k])ok++}else ok=new Set(tr.got.filter(x=>st.ms.includes(x))).size;trEval(ok,N)}
+function trainHit(m,sh){if(!tr.on)return;const st=SC.steps[tr.i];if(!st)return;
+  if(sh!==undefined&&st.need&&st.need.has(m)&&!sh)m=-1;
+  const N=st.ms.length;
+  if(N===1){trEval(st.ms[0]===m?1:0,1);return}
+  if(!st.seq){const now=performance.now();tr.log.push({m,t:now});const hs=new Set(tr.log.filter(x=>now-x.t<=250).map(x=>x.m));for(const c in held){const a=held[c];if(a&&a.bar.t0>=tr.t0)hs.add(a.m)}
+    const ex=new Set(st.ms);let hit=0,xt=0;hs.forEach(x=>ex.has(x)?hit++:xt++);
+    if(hit===ex.size&&xt===0)trEval(N,N);else if(hit>0&&xt>0)trEval(hit,N);else hint();return}
+  tr.got.push(m);if(tr.got.length<N){hint();return}let ok=0;for(let k=0;k<N;k++)if(tr.got[k]===st.ms[k])ok++;trEval(ok,N)}
   
   
   
@@ -474,6 +486,19 @@ $("rz").onclick=()=>{for(const k of["pianoCfg","pianoBinds","pianoBgImg","pianoN
 addEventListener("click",e=>{if(e.target.tagName==="BUTTON")e.target.blur()});
 addEventListener("error",e=>toast("Erro: "+e.message+" — se persistir, use Limpar dados salvos no painel."));
 try{$("sta").value=localStorage.getItem("pianoScore")||""}catch(e){}scSet();
+(()=>{const el=$("score"),bar=el.querySelector(".sr");let d=null;
+  try{const p=JSON.parse(localStorage.getItem("pianoScorePos"));if(p){el.style.left=p.x+"px";el.style.top=p.y+"px"}}catch(e){}
+  bar.addEventListener("pointerdown",e=>{if(e.target.closest("button,label,input"))return;const r=el.getBoundingClientRect();d={dx:e.clientX-r.left,dy:e.clientY-r.top};bar.setPointerCapture(e.pointerId)});
+  bar.addEventListener("pointermove",e=>{if(!d)return;el.style.left=Math.max(0,Math.min(innerWidth-80,e.clientX-d.dx))+"px";el.style.top=Math.max(0,Math.min(innerHeight-40,e.clientY-d.dy))+"px"});
+  bar.addEventListener("pointerup",()=>{if(!d)return;d=null;try{localStorage.setItem("pianoScorePos",JSON.stringify({x:parseInt(el.style.left),y:parseInt(el.style.top)}))}catch(e){}})})();
+$("sm").onclick=()=>$("score").classList.toggle("min");
+$("ce").onclick=()=>{const o={app:"piano-qwerty",S,binds};try{o.bgImg=localStorage.getItem("pianoBgImg");o.noteImg=localStorage.getItem("pianoNoteImg")}catch(e){}const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(o)],{type:"application/json"}));a.download="piano-config.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);toast("Config exportada.")};
+$("ci").onclick=()=>{const f=$("fc");f.onchange=async()=>{const file=f.files[0];f.value="";if(!file)return;try{const o=JSON.parse(await file.text());if(!o||o.app!=="piano-qwerty"||typeof o.S!=="object")throw 0;localStorage.setItem("pianoCfg",JSON.stringify(o.S));if(o.binds&&typeof o.binds==="object")localStorage.setItem("pianoBinds",JSON.stringify(o.binds));for(const[k,v]of[["pianoBgImg",o.bgImg],["pianoNoteImg",o.noteImg]])if(v)localStorage.setItem(k,v);else localStorage.removeItem(k);location.reload()}catch(e){toast("Arquivo de config inválido.")}};f.click()};
+const rgs=[];function rgAll(){rgs.forEach(f=>f())}
+document.querySelectorAll("#panel input[type=range][data-k]").forEach(r=>{const mn=+r.min||0,mx=+r.max||100,sp=+r.step||1,pc=document.createElement("span");pc.className="pc";
+  const mkb=(t,dr)=>{const b=document.createElement("button");b.textContent=t;b.className="st";b.title=(dr<0?"-":"+")+"1%";b.onclick=e=>{e.preventDefault();let v=+r.value+dr*Math.max(sp,(mx-mn)/100);v=Math.round((v-mn)/sp)*sp+mn;r.value=Math.max(mn,Math.min(mx,+v.toFixed(4)));r.dispatchEvent(new Event("input"))};return b};
+  const upd=()=>{pc.textContent=Math.round((r.value-mn)/(mx-mn)*100)+"%"};r.addEventListener("input",upd);rgs.push(upd);upd();
+  r.after(mkb("−",-1),pc,mkb("+",1))});
 const samp={},NN={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
 async function loadSamp(txt){
   audio();const re=/"([A-G][b#]?)(\d)":\s*"data:audio\/[a-z0-9]+;base64,([^"]+)"/g;let m,n=0;const jobs=[];

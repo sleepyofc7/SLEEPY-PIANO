@@ -8,11 +8,18 @@
      (qualquer outra categoria que você escrever também aparece sozinha)
    • "artista": o autor/banda, usado na busca por autor.
    • "partitura": a sheet no formato do Virtual Piano, entre crases (`).
+   • "transposicao" e "fundo": OPCIONAIS, usados só quando a opção
+     "Sheets Imersivo" estiver ligada nas configurações do site:
+        transposicao: -2           -> muda a transposição ao abrir a música
+        fundo: "fundos/unravel.jpg" -> troca o fundo (caminho de uma imagem
+                                       do seu site, ou uma cor: "#101030")
    ============================================================ */
 SHEET({
   nome: "Title Theme (The Legend of Zelda)",                         // opcional (se omitir, usa o nome do arquivo)
   artista: "Koji Kondo",   // opcional
   categorias: ["Jogos", "Intermediário"],  // opcional, quantas quiser
+  transposicao: 0,                      // opcional (Sheets Imersivo)
+  fundo: "fundos/Title Theme (The Legend of Zelda).jpg",           // opcional (Sheets Imersivo)
 
   // Troque o texto abaixo pela partitura de verdade (este é só um modelo da sintaxe):
   partitura: `

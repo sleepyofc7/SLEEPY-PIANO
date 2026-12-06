@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<title>Piano QWERTY By Sleepy</title>
+<title>Piano QWERTY by Sleepy </title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
 :root{--bg:#f3f1fa;--fg:#1d1633;--card:#fff;--mut:#6b6485;--ac:#7c4dff;--stage:#e9e4f8;--lane:rgba(0,0,0,.06);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -21,7 +21,7 @@ input[type=number]{background:var(--card);color:var(--fg);border:1px solid var(-
 .pre button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
 html,body{height:100%;margin:0}
 body{display:flex;flex-direction:column;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden}
-header{flex:none;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:8px 14px;background:color-mix(in srgb,var(--card) 72%,transparent);backdrop-filter:blur(8px)}
+header{flex:none;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;padding:4px 12px;background:color-mix(in srgb,var(--card) 72%,transparent);backdrop-filter:blur(8px)}
 #bg{position:fixed;inset:-24px;z-index:-1;background:var(--stage);filter:blur(var(--blur,0px))}
 #sh{position:fixed;inset:0;z-index:-1;background:#000;opacity:var(--dim,0);pointer-events:none}
 body.hud header,body.hud #panel,body.hud #score,body.hud #metro,body.hud #sheets{display:none!important}
@@ -68,7 +68,19 @@ body.hud header,body.hud #panel,body.hud #score,body.hud #metro,body.hud #sheets
 .t{font-size:1.05rem}
 label{font-size:.82rem;color:var(--mut);display:flex;gap:6px;align-items:center}
 button,select{background:var(--card);color:var(--fg);border:1px solid var(--mut);border-radius:8px;padding:6px 11px;font-size:.85rem;cursor:pointer}
-.pill{font-size:.78rem;padding:5px 11px;border-radius:20px;border:1px solid var(--mut);color:var(--mut)}
+.pill{font-size:.9rem;padding:0 8px;line-height:1.5;border-radius:20px;border:1px solid var(--mut);color:var(--mut)}
+header .t{font-size:1.25rem;cursor:default}
+header label{gap:4px;font-size:1rem}
+header select{max-width:150px;padding:4px 6px}
+header input[type=range]{width:90px}
+header button{padding:4px 9px;font-size:1rem}
+[data-tip]{position:relative}
+[data-tip]:hover::after{content:attr(data-tip);position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);background:rgba(0,0,0,.88);color:#fff;padding:3px 9px;border-radius:6px;font:400 .75rem system-ui,sans-serif;white-space:nowrap;z-index:60;pointer-events:none}
+header>:first-child[data-tip]:hover::after{left:0;transform:none}
+#metro h3,#sheets .h,#score .sr{touch-action:none}
+#metro h3,#sheets .h{cursor:move}
+#sfp{position:fixed;left:12px;bottom:12px;z-index:35;background:var(--card);color:var(--fg);border:1px solid var(--mut);border-radius:20px;padding:4px 12px;font-size:.8rem}
+#sfp[hidden]{display:none}
 .pill.on{background:var(--ac);border-color:var(--ac);color:#fff}
 #panel{position:fixed;right:10px;top:calc(56px + env(safe-area-inset-top,0px));width:275px;max-height:58vh;overflow:auto;background:var(--card);border:1px solid var(--mut);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:9px;z-index:20;box-shadow:0 8px 28px rgba(0,0,0,.3)}
 #panel[hidden]{display:none}
@@ -91,17 +103,17 @@ button,select{background:var(--card);color:var(--fg);border:1px solid var(--mut)
 <body>
 <div id="bg"></div><div id="sh"></div>
 <header>
-<b class="t">🎹 Piano QWERTY By Sleepy <small style="color:var(--mut)">v2.5</small></b>
-<label>Instrumento <select data-k="inst"><option value="grand">Piano de Cauda (amostras)</option><option value="jazz">Piano Jazz</option><option value="bright">Piano Brilhante</option><option value="rhodes">Piano Elétrico</option><option value="synth">Sintetizador</option></select></label>
-<label>Volume <input type="range" data-k="vol" min="0" max="1" step=".01"></label>
-<button id="mbt" title="Ligar/desligar o metrônomo">🥁 100 BPM</button><button id="mbo" title="Opções do metrônomo">▾</button>
-<label>Transpor <select data-k="tr" id="tr"></select></label>
-<label><input type="checkbox" data-k="sus"> Sustain sempre ligado</label>
-<span id="sp" class="pill">Sustain · segure ESPAÇO para inverter</span>
-<button id="gb">⚙ Personalizar</button>
-<button id="shb">📚 Sheets</button>
-<button id="sb">🎼 Partitura</button>
-<button id="hb">🎬 Modo vídeo</button>
+<span class="t" data-tip="Piano QWERTY v2.6">🎹</span>
+<label data-tip="Instrumento">🎶 <select data-k="inst"><option value="grand">SoundFont (amostras)</option><option value="jazz">Piano Jazz</option><option value="bright">Piano Brilhante</option><option value="rhodes">Piano Elétrico</option><option value="synth">Sintetizador</option></select></label>
+<label data-tip="Volume (← →)">🔊 <input type="range" data-k="vol" min="0" max="1" step=".01"></label>
+<label data-tip="Transposição (↑ ↓)">↕ <select data-k="tr" id="tr"></select></label>
+<label data-tip="Sustain sempre ligado (ESPAÇO inverte)"><input type="checkbox" data-k="sus"> 🦶</label>
+<span id="sp" class="pill" data-tip="Sustain ativo">●</span>
+<button id="mbt" data-tip="Metrônomo (liga/desliga)">🥁</button><button id="mbo" data-tip="Opções do metrônomo">▾</button>
+<button id="gb" data-tip="Personalizar">⚙</button>
+<button id="shb" data-tip="Sheets (músicas)">📚</button>
+<button id="sb" data-tip="Partitura e treino">🎼</button>
+<button id="hb" data-tip="Modo vídeo (Tab)">🎬</button>
 </header>
 <section id="score" hidden>
 <div class="sr"><b>🎼 Partitura</b><span id="sname"></span><button id="sx">Treinar</button><button id="sr" title="Voltar ao começo do treino (Backspace)">⏮ Recomeçar</button><button id="sc">Limpar</button><label><input type="checkbox" data-k="hint"> Dica da próxima tecla</label><span id="sst"></span><button id="sm" title="Minimizar">▁</button><button id="sq" title="Fechar">✕</button></div>
@@ -110,7 +122,6 @@ button,select{background:var(--card);color:var(--fg);border:1px solid var(--mut)
 <div id="sres" hidden></div>
 </section>
 <aside id="panel" hidden>
-<button id="pv">✨ Visual cinematográfico</button>
 <h3>Reprodutor de MIDI</h3>
 <button id="mo">Abrir arquivo MIDI</button>
 <div style="display:flex;gap:6px"><button id="mp">▶ Tocar</button><button id="ms">⏹ Parar</button></div>
@@ -172,11 +183,20 @@ button,select{background:var(--card);color:var(--fg);border:1px solid var(--mut)
 <label>Espaço <select data-k="rvs"><option value="cab">Cabine</option><option value="sala">Sala</option><option value="s1">Salão 1</option><option value="s2">Salão 2</option><option value="cat">Catedral</option><option value="arena">Arena</option></select></label>
 <label>Decaimento <input type="range" data-k="rvd" min="0" max="100"></label>
 <label>Pré-atraso (ms) <input type="range" data-k="rvp" min="0" max="200"></label>
+<label>SoundFont <select id="sfsel"></select></label>
+<div id="sfst" style="font-size:.75rem;color:var(--mut)"></div>
+<label><input type="checkbox" data-k="sfauto"> Baixar o padrão automaticamente</label>
 <button id="si">Importar SoundFont (.sf2 / .js)</button>
 <label>Preset <select id="pre"></select></label>
 <label>Duração máx. das notas <select data-k="dur"><option value="4">4 s</option><option value="8">8 s</option><option value="12">12 s</option><option value="0">Sem limite</option></select></label>
 <p>SoundFont pesado? Use uma duração menor: notas longas gastam muito processador.</p>
 <p>Som real: importe um SoundFont (.sf2) ou um .js do MIDI.js. Fica salvo no navegador.</p>
+<h3>Sheets</h3>
+<label><input type="checkbox" data-k="imm"> Sheets Imersivo</label>
+<p>Ao escolher uma música, muda o fundo e a transposição se a sheet pedir.</p>
+<h3>Cliques</h3>
+<label><input type="checkbox" data-k="cmute"> Mutar sons de clique</label>
+<label>Volume do clique <input type="range" data-k="cvol" min="0" max="100"></label>
 <h3>Teclado</h3>
 <label><input type="checkbox" data-k="k88"> 88 teclas (notas Ctrl)</label>
 <label><input type="checkbox" data-k="a88"> 88 automático com MIDI</label>
@@ -199,6 +219,7 @@ button,select{background:var(--card);color:var(--fg);border:1px solid var(--mut)
 </aside>
 <div id="cf" hidden><div><p id="cfm"></p><button id="cfy">Substituir</button> <button id="cfn">Cancelar</button></div></div>
 <div id="osd" hidden><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="38" fill="rgba(12,14,20,.92)"/><path id="oat" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="6" stroke-linecap="round"/><path id="oa" fill="none" stroke-width="6" stroke-linecap="round"/></svg><div id="oi"></div><div id="ov"></div></div>
+<div id="sfp" hidden></div>
 <aside id="metro" hidden>
 <h3>Metrônomo</h3>
 <label>BPM <span style="display:flex;gap:4px"><button id="mbm" class="st">−</button><input type="number" data-k="bpm" min="20" max="300"><button id="mbp" class="st">+</button></span></label>
@@ -214,7 +235,7 @@ button,select{background:var(--card);color:var(--fg);border:1px solid var(--mut)
 <script>
 const WH="1234567890qwertyuiopasdfghjklzxcvbnm",OFF=[0,2,4,5,7,9,11],BL=[0,1,3,4,5];
 const $=id=>document.getElementById(id),piano=$("piano"),cv=$("cv"),g2=cv.getContext("2d"),msg=$("msg"),sp=$("sp");
-const DEF={inst:"jazz",vol:.7,sus:false,mode:"rainbow",c1:"#8b5cf6",c2:"#ff6ec7",rad:8,wid:80,spd:5,glow:14,fade:true,lab:true,tr:0,nst:"grad",part:true,bgm:"theme",bgc:"#0d0a16",dim:35,blur:0,rev:30,pre:0,gc:"#ff2a2a",gh:110,gi:70,gw:55,gr:true,gt:35,fx:"wave",dur:0,v:2,pst:"sparks",pq:5,ps:4,k88:false,a88:true,mv:true,lines:true,edge:70,van:"none",vpos:0,fall:false,imp:true,leadt:1,hint:true,bpm:100,ts:4,msnd:"click",mvol:70,macc:true,rvt:"hera",rvs:"s2",rvd:70,rvp:20,pbt:0,pbc:"#4b3a7a",nim:"head",wr:8,br:6,bw:2.3,bh:60,kg:2,wc:"#ffffff",bc:"#0a0a0e"};
+const DEF={inst:"grand",vol:.7,sus:false,mode:"rainbow",c1:"#8b5cf6",c2:"#ff6ec7",rad:8,wid:80,spd:5,glow:14,fade:true,lab:true,tr:0,nst:"grad",part:true,bgm:"theme",bgc:"#0d0a16",dim:35,blur:0,rev:30,pre:0,gc:"#ff2a2a",gh:110,gi:70,gw:55,gr:true,gt:35,fx:"wave",dur:0,v:2,pst:"sparks",pq:5,ps:4,k88:false,a88:true,mv:true,lines:true,edge:70,van:"none",vpos:0,fall:false,imp:true,leadt:1,hint:true,bpm:100,ts:4,msnd:"click",mvol:70,macc:true,sfauto:true,cmute:false,cvol:60,imm:false,rvt:"hera",rvs:"s2",rvd:70,rvp:20,pbt:0,pbc:"#4b3a7a",nim:"head",wr:8,br:6,bw:2.3,bh:60,kg:2,wc:"#ffffff",bc:"#0a0a0e"};
 let bgImg=null,noteImg=null;
 let S={...DEF},binds={},custom=false,sel=null,spaceHeld=false;
 try{const sv=JSON.parse(localStorage.getItem("pianoCfg"));Object.assign(S,sv);if(sv&&!sv.v)S.dur=0}catch(e){}
@@ -405,7 +426,7 @@ function parseSF2(buf){
   const walk=(p,e)=>{while(p<e){const id=str(p,4),sz=dv.getUint32(p+4,true);if(id==="LIST")walk(p+12,p+8+sz);else ch[id]=[p+8,sz];p+=8+sz+(sz&1)}};
   walk(12,buf.byteLength);
   const rec=(k,n)=>{const a=[];for(let i=0;i+n<=ch[k][1];i+=n)a.push(ch[k][0]+i);return a};
-  return{dv,str,ph:rec("phdr",38),pb:rec("pbag",4),pg:rec("pgen",4),ins:rec("inst",22),ib:rec("ibag",4),ig:rec("igen",4),sh:rec("shdr",46),pcm:new Int16Array(buf.slice(ch.smpl[0],ch.smpl[0]+(ch.smpl[1]&~1)))}
+  return{dv,str,ph:rec("phdr",38),pb:rec("pbag",4),pg:rec("pgen",4),ins:rec("inst",22),ib:rec("ibag",4),ig:rec("igen",4),sh:rec("shdr",46),pcm:ch.smpl[0]%2?new Int16Array(buf.slice(ch.smpl[0],ch.smpl[0]+(ch.smpl[1]&~1))):new Int16Array(buf,ch.smpl[0],ch.smpl[1]>>1)}
 }
 function zones(bags,gens,a,b){const{dv}=sf,z=[];for(let i=a;i<b;i++){const g={},s=dv.getUint16(bags[i],true),e=dv.getUint16(bags[i+1],true);for(let j=s;j<e;j++){const o=gens[j],op=dv.getUint16(o,true);g[op]=op===43||op===44?[dv.getUint8(o+2),dv.getUint8(o+3)]:dv.getInt16(o+2,true)}z.push(g)}return z}
 function useSF(){
@@ -413,7 +434,7 @@ function useSF(){
   const pz=zones(pb,pg,bg(ph[p]+24),bg(ph[p+1]+24)),out=[],pg0=pz[0]&&pz[0][41]===undefined?pz[0]:{};
   for(const z of pz){if(z[41]===undefined)continue;const pk=z[43]||pg0[43]||[0,127],iz=zones(ib,ig,bg(ins[z[41]]+20),bg(ins[z[41]+1]+20)),g0=iz[0]&&iz[0][53]===undefined?iz[0]:{};
     for(const y of iz){if(y[53]===undefined)continue;const g={...g0,...y},k=g[43]||[0,127];out.push({lo:Math.max(k[0],pk[0]),hi:Math.min(k[1],pk[1]),vr:g[44]||[0,127],g})}}
-  sfz=out;sfc={};out.forEach(z=>sfBuf(z.g[53]));return out.length}
+  sfz=out;sfc={};return out.length}
 function sfBuf(si){
   if(sfc[si])return sfc[si];const{dv,sh,pcm}=sf,o=sh[si],s=dv.getUint32(o+20,true),e=dv.getUint32(o+24,true),rate=dv.getUint32(o+36,true)||44100,b=ctx.createBuffer(1,Math.max(e-s,2),rate),d=b.getChannelData(0);
   for(let i=0;i<e-s;i++)d[i]=pcm[s+i]/32768;
@@ -542,15 +563,15 @@ function trainHit(m,sh){if(!tr.on)return;const st=SC.steps[tr.i];if(!st)return;
   
   
   
-$("sta").oninput=()=>{if(!tr.on)scSet()};
+$("sta").oninput=()=>{if(!$("sta").value.trim()){$("sname").textContent="";$("sname").title="";try{localStorage.removeItem("pianoScoreName")}catch(e){}}if(!tr.on)scSet()};
 $("sx").onclick=()=>tr.on?trStop():trStart();$("sr").onclick=()=>trStart();
-$("sc").onclick=()=>{trStop();$("sta").value="";scSet();$("sres").hidden=true;$("sst").textContent=""};
+$("sc").onclick=()=>{trStop();$("sta").value="";$("sname").textContent="";$("sname").title="";try{localStorage.removeItem("pianoScoreName")}catch(e){}scSet();$("sres").hidden=true;$("sst").textContent=""};
 $("sq").onclick=()=>{$("score").hidden=true};
 $("sb").onclick=()=>{$("score").hidden=!$("score").hidden};
 $("rz").onclick=()=>{for(const k of["pianoCfg","pianoBinds","pianoBgImg","pianoNoteImg","pianoScore"])try{localStorage.removeItem(k)}catch(e){}try{indexedDB.deleteDatabase("piano")}catch(e){}location.reload()};
 addEventListener("click",e=>{if(e.target.tagName==="BUTTON")e.target.blur()});
 addEventListener("error",e=>toast("Erro: "+e.message+" — se persistir, use Limpar dados salvos no painel."));
-try{$("sta").value=localStorage.getItem("pianoScore")||""}catch(e){}scSet();
+try{$("sta").value=localStorage.getItem("pianoScore")||"";$("sname").textContent=$("sta").value.trim()?(localStorage.getItem("pianoScoreName")||""):""}catch(e){}scSet();
 (()=>{const el=$("score"),bar=el.querySelector(".sr");let d=null;
   try{const p=JSON.parse(localStorage.getItem("pianoScorePos"));if(p){el.style.left=p.x+"px";el.style.top=p.y+"px"}}catch(e){}
   if(!el.style.top)el.style.top=(document.querySelector("header").getBoundingClientRect().bottom+8)+"px";
@@ -574,7 +595,7 @@ function rvBuild(){if(!ctx||!rvC)return;const ty=RVT[S.rvt]||RVT.hera,sz=RVS[S.r
     [.011,.019,.029,.041,.057].forEach((e,k)=>{const ix=(e*sz*sr)|0;if(ix<n)d[ix]+=(ch?-1:1)*(.9-k*.14)*(Math.random()<.5?1:-1)*.6})}
   rvC.buffer=b;rvP.delayTime.value=S.rvp/1000}
 document.querySelectorAll("#rvpre button").forEach(b=>b.onclick=()=>{Object.assign(S,RVPRE[b.dataset.rv]);save();document.querySelectorAll("[data-k]").forEach(el=>{const k=el.dataset.k;if(el.type==="checkbox")el.checked=S[k];else el.value=S[k]});document.querySelectorAll("#rvpre button").forEach(x=>x.classList.toggle("on",x===b));rvBuild();applyRev();rgAll()});
-const mtLbl=()=>{S.bpm=Math.max(20,Math.min(300,Math.round(+S.bpm)||100));$("mbt").textContent="🥁 "+S.bpm+" BPM"};
+const mtLbl=()=>{S.bpm=Math.max(20,Math.min(300,Math.round(+S.bpm)||100));$("mbt").dataset.tip="Metrônomo — "+S.bpm+" BPM (liga/desliga)"};
 function setBpm(v){S.bpm=v;mtLbl();document.querySelector("[data-k=bpm]").value=S.bpm;save()}
 function mtClick(t,acc){const v=Math.max(.0001,S.mvol/100*(acc?1:.65)),g=ctx.createGain(),sn=S.msnd;g.gain.value=v;g.connect(ctx.destination);
   const osc=(ty,f0,f1,d,vv)=>{const o=ctx.createOscillator(),og=ctx.createGain();o.type=ty;o.frequency.setValueAtTime(f0,t);if(f1)o.frequency.exponentialRampToValueAtTime(f1,t+d*.5);og.gain.setValueAtTime(vv,t);og.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(og);og.connect(g);o.start(t);o.stop(t+d+.02)};
@@ -585,7 +606,7 @@ function mtTick(){while(mtNext<ctx.currentTime+.15){const acc=S.macc&&mtBeat%S.t
 function mtStart(){audio();mtOn=true;mtBeat=0;mtNext=ctx.currentTime+.08;mtTick();mtTimer=setInterval(mtTick,25);$("mbt").classList.add("on")}
 function mtStop(){mtOn=false;clearInterval(mtTimer);$("mbt").classList.remove("on")}
 $("mbt").onclick=()=>mtOn?mtStop():mtStart();
-$("mbo").onclick=()=>{$("metro").style.top=(document.querySelector("header").getBoundingClientRect().bottom+6)+"px";$("metro").hidden=!$("metro").hidden};
+$("mbo").onclick=()=>{if(!$("metro").dataset.moved)$("metro").style.top=(document.querySelector("header").getBoundingClientRect().bottom+6)+"px";$("metro").hidden=!$("metro").hidden};
 $("mbm").onclick=()=>setBpm(S.bpm-1);$("mbp").onclick=()=>setBpm(S.bpm+1);
 $("mtap").onclick=()=>{const n=performance.now();if(mtTaps.length&&n-mtTaps[mtTaps.length-1]>2000)mtTaps=[];mtTaps.push(n);if(mtTaps.length>5)mtTaps.shift();if(mtTaps.length>1)setBpm(Math.round(60000/((mtTaps[mtTaps.length-1]-mtTaps[0])/(mtTaps.length-1))))};
 mtLbl();
@@ -615,14 +636,14 @@ function shFilter(){const q=nz($("sq1").value).split(" ").filter(Boolean),w=nz($
 function shRender(){const box=$("shl"),n=SHX.res.length,i0=Math.max(0,Math.floor(box.scrollTop/RH)-1),i1=Math.min(n,i0+Math.ceil(box.clientHeight/RH)+3);let h="";
   for(let i=i0;i<i1;i++){const e=SHX.all[SHX.res[i]];h+='<div class="shr" data-i="'+SHX.res[i]+'" style="top:'+i*RH+'px"><b>'+esc(e.n)+'</b><small>'+esc(e.a)+e.c.map(c=>'<i>'+esc(c)+'</i>').join("")+'</small></div>'}
   $("shs").style.height=n*RH+"px";$("shs").innerHTML=h}
-function shOpen(){const p=$("sheets");p.style.top=(document.querySelector("header").getBoundingClientRect().bottom+6)+"px";p.hidden=false;
+function shOpen(){const p=$("sheets");if(!p.dataset.moved)p.style.top=(document.querySelector("header").getBoundingClientRect().bottom+6)+"px";p.hidden=false;
   if(!SHX.st){SHX.st=1;$("shn").textContent="Carregando…";loadJs(SHEETS_DIR+"index.js?t="+Date.now(),()=>{SHX.st=0;$("shn").textContent="";$("shs").innerHTML='<p style="padding:10px;color:var(--mut);font-size:.85rem">Não encontrei <b>sheets/index.js</b>. Rode o <b>gerar-indice.js</b> (veja o guia) e envie a pasta <b>sheets</b> para o site.</p>'})}
   setTimeout(()=>$("sq1").focus(),30)}
 function ask(msg,cb){$("cfm").textContent=msg;$("cf").hidden=false;$("cfy").onclick=()=>{$("cf").hidden=true;cb()};$("cfn").onclick=()=>{$("cf").hidden=true}}
-function shApply(nm,ar,txt){if(!txt.trim()){toast("Essa sheet está vazia.");return}
-  const go=()=>{trStop();$("sta").value=txt;scSet();const t=nm+(ar?" — "+ar:"");$("sname").textContent=t;$("sname").title=t;$("score").hidden=false;$("score").classList.remove("min");$("sheets").hidden=true;$("sres").hidden=true;$("sst").textContent="";$("sview").scrollTop=0;toast("Sheet carregada: "+nm)};
+function shApply(nm,ar,txt,o){if(!txt.trim()){toast("Essa sheet está vazia.");return}
+  const go=()=>{trStop();$("sta").value=txt;scSet();const t=nm+(ar?" — "+ar:"");$("sname").textContent=t;$("sname").title=t;try{localStorage.setItem("pianoScoreName",t)}catch(e){}$("score").hidden=false;$("score").classList.remove("min");$("sheets").hidden=true;$("sres").hidden=true;$("sst").textContent="";$("sview").scrollTop=0;toast("Sheet carregada: "+nm);immApply(o)};
   const cur=$("sta").value.trim();if(cur&&cur!==txt.trim())ask("Já existe uma partitura na caixa. Substituir por “"+nm+"”?",go);else go()}
-window.SHEET=function(o){const sc=document.currentScript,e=(sc&&sc._e)||SHX.cur||{};o=o||{};shApply(o.nome||o.name||e.n||"",o.artista||o.artist||e.a||"",String(o.partitura||o.sheet||o.notas||""))};
+window.SHEET=function(o){const sc=document.currentScript,e=(sc&&sc._e)||SHX.cur||{};o=o||{};shApply(o.nome||o.name||e.n||"",o.artista||o.artist||e.a||"",String(o.partitura||o.sheet||o.notas||""),o)};
 function shPick(e){SHX.cur=e;const s=loadJs(SHEETS_DIR+encodeURIComponent(e.f)+".js",()=>toast("Não consegui abrir: "+e.n));s._e=e}
 $("shb").onclick=()=>{if($("sheets").hidden)shOpen();else $("sheets").hidden=true};
 $("shx").onclick=()=>{$("sheets").hidden=true};
@@ -630,6 +651,52 @@ $("shx").onclick=()=>{$("sheets").hidden=true};
 $("shc").addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b)return;const k=b.dataset.c;if(SHX.sel.has(k)){SHX.sel.delete(k);b.classList.remove("on")}else{SHX.sel.add(k);b.classList.add("on")}shFilter()});
 $("shs").addEventListener("click",ev=>{const r=ev.target.closest(".shr");if(r)shPick(SHX.all[+r.dataset.i])});
 $("shl").addEventListener("scroll",()=>{if(SHX.raf)return;SHX.raf=requestAnimationFrame(()=>{SHX.raf=0;shRender()})});
+/* ---- v2.6: soundfonts, arrastar, cliques, imersivo ---- */
+const SOUNDFONTS_DIR="soundfonts/",SF_DEFAULT="1_Giga_piano.sf2";
+var SFX={list:[],tok:0,st:0};
+window.SOUNDFONTS_INDEX=function(arr){SFX.list=(arr||[]).map(r=>({f:r[0],n:r[1]||String(r[0]).replace(/\.sf2$/i,"").replace(/_+/g," "),b:+r[2]||0}));SFX.st=2;sfFill();sfAuto()};
+async function idbGetK(k){try{const d=await idb();return await new Promise(res=>{const q=d.transaction("k").objectStore("k").get(k);q.onsuccess=()=>res(q.result||null);q.onerror=()=>res(null)})}catch(e){return null}}
+async function idbPutK(k,v){try{const d=await idb();d.transaction("k","readwrite").objectStore("k").put(v,k)}catch(e){}}
+function sfFill(){const s=$("sfsel"),cur=S.sfsel===undefined?SF_DEFAULT:S.sfsel;let o='<option value="none">Sintetizado (sem SoundFont)</option>';
+  SFX.list.forEach(e=>{o+='<option value="'+esc(e.f)+'">'+esc(e.n)+(e.b?" ("+(e.b/1048576).toFixed(0)+" MB)":"")+'</option>'});o+='<option value="import">Do meu computador</option>';
+  s.innerHTML=o;s.value=[...s.options].some(x=>x.value===cur)?cur:"none"}
+function sfSay(t){$("sfp").hidden=!t;$("sfp").textContent=t?"🎹 "+t:"";$("sfst").textContent=t||""}
+async function sfLoad(file,forceInst){const e=SFX.list.find(x=>x.f===file);if(!e)return;const tk=++SFX.tok;
+  try{sfSay("Preparando "+e.n+"…");const key="u:"+e.f+":"+e.b;let buf=await idbGetK(key);
+    if(!buf){const r=await fetch(SOUNDFONTS_DIR+encodeURIComponent(e.f));if(!r.ok)throw new Error("http "+r.status);
+      const tot=+r.headers.get("content-length")||e.b||0,rd=r.body.getReader(),ch=[];let got=0;
+      for(;;){const{done,value}=await rd.read();if(done)break;ch.push(value);got+=value.length;if(tk===SFX.tok)sfSay("Baixando "+e.n+" "+(tot?Math.round(got/tot*100)+"%":(got/1048576|0)+" MB"))}
+      const u=new Uint8Array(got);let o=0;for(const c of ch){u.set(c,o);o+=c.length}buf=u.buffer;idbPutK(key,buf)}
+    if(tk!==SFX.tok)return;sfSay("Carregando "+e.n+"…");await new Promise(r=>setTimeout(r,30));
+    const n=await loadSF2(buf,1);if(tk!==SFX.tok)return;if(!n)throw new Error("sf2 inválido");
+    S.sfsel=e.f;if(forceInst){S.inst="grand";document.querySelector("[data-k=inst]").value="grand"}save();sfFill();sfSay("");toast("SoundFont pronto: "+e.n)}
+  catch(err){if(tk===SFX.tok){sfSay("");toast("Não consegui carregar o SoundFont ("+e.n+").")}console.warn(err)}}
+function sfAuto(){const want=S.sfsel===undefined?SF_DEFAULT:S.sfsel;if(want==="none"||want==="import")return;
+  const e=SFX.list.find(x=>x.f.toLowerCase()===String(want).toLowerCase());if(!e)return;if(S.sfsel===undefined&&!S.sfauto)return;sfLoad(e.f,S.sfsel===undefined)}
+function sfInit(){if(S.sfsel==="import")idbLoad();sfFill();loadJs(SOUNDFONTS_DIR+"index.js?t="+Date.now(),()=>{SFX.st=0})}
+$("sfsel").onchange=async()=>{const v=$("sfsel").value;SFX.tok++;sfSay("");
+  if(v==="none"){S.sfsel="none";S.inst="jazz";document.querySelector("[data-k=inst]").value="jazz";save();return}
+  if(v==="import"){const d=await idbGetK("sf");if(!d){toast("Nenhum SoundFont importado ainda.");sfFill();$("si").click();return}
+    if(typeof d==="string")await loadSamp(d);else await loadSF2(d);S.sfsel="import";S.inst="grand";document.querySelector("[data-k=inst]").value="grand";save();return}
+  sfLoad(v,true)};
+function dragify(el,bar,key){let d=null;
+  try{const p=JSON.parse(localStorage.getItem(key));if(p){el.style.left=p.x+"px";el.style.top=p.y+"px";el.dataset.moved=1}}catch(e){}
+  bar.addEventListener("pointerdown",e=>{if(e.target.closest("button,input,select,label"))return;const r=el.getBoundingClientRect();d={dx:e.clientX-r.left,dy:e.clientY-r.top};bar.setPointerCapture(e.pointerId)});
+  bar.addEventListener("pointermove",e=>{if(!d)return;el.style.left=Math.max(0,Math.min(innerWidth-80,e.clientX-d.dx))+"px";el.style.top=Math.max(0,Math.min(innerHeight-40,e.clientY-d.dy))+"px";el.dataset.moved=1});
+  bar.addEventListener("pointerup",()=>{if(!d)return;d=null;try{localStorage.setItem(key,JSON.stringify({x:parseInt(el.style.left),y:parseInt(el.style.top)}))}catch(e){}})}
+dragify($("metro"),$("metro").querySelector("h3"),"pianoMetroPos");dragify($("sheets"),$("sheets").querySelector(".h"),"pianoSheetsPos");
+const CK=new Audio("click.mp3");CK.preload="auto";
+function playClick(){if(S.cmute)return;try{const a=CK.cloneNode();a.volume=Math.max(0,Math.min(1,S.cvol/100));const q=a.play();if(q&&q.catch)q.catch(()=>{})}catch(e){}}
+addEventListener("click",e=>{if(e.target.closest&&e.target.closest("button,.shr"))playClick()},true);
+var imm0=null;
+function immApply(o){if(!S.imm||!o)return;
+  setTr(+(o.transposicao??o.transpose)||0);
+  const f=o.fundo??o.background,bgsel=document.querySelector("[data-k=bgm]");
+  if(f){if(!imm0)imm0={bgm:S.bgm,bgc:S.bgc,bgImg};const hx=String(f).trim();
+    if(/^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(hx)){S.bgm="solid";S.bgc=hx.length===4?"#"+[...hx.slice(1)].map(c=>c+c).join(""):hx}
+    else{bgImg=hx;S.bgm="image"}}
+  else if(imm0){S.bgm=imm0.bgm;S.bgc=imm0.bgc;bgImg=imm0.bgImg;imm0=null}
+  bgsel.value=S.bgm;document.querySelector("[data-k=bgc]").value=S.bgc;applyBg()}
 const samp={},NN={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
 async function loadSamp(txt){
   audio();const re=/"([A-G][b#]?)(\d)":\s*"data:audio\/[a-z0-9]+;base64,([^"]+)"/g;let m,n=0;const jobs=[];
@@ -638,8 +705,8 @@ async function loadSamp(txt){
 const idb=()=>new Promise((ok,no)=>{const r=indexedDB.open("piano",1);r.onupgradeneeded=()=>r.result.createObjectStore("k");r.onsuccess=()=>ok(r.result);r.onerror=no});
 async function idbSave(t){try{const d=await idb();d.transaction("k","readwrite").objectStore("k").put(t,"sf")}catch(e){}}
 async function idbLoad(){try{const d=await idb(),q=d.transaction("k").objectStore("k").get("sf");q.onsuccess=async()=>{if(q.result){if(typeof q.result==="string")await loadSamp(q.result);else await loadSF2(q.result)}}}catch(e){}}
-$("si").onclick=()=>{const f=$("fs");f.onchange=async()=>{const file=f.files[0];f.value="";if(!file)return;toast("Carregando piano de cauda…",true);const sfm=/\.sf2$/i.test(file.name),t=sfm?await file.arrayBuffer():await file.text(),n=sfm?await loadSF2(t,1):await loadSamp(t);if(n){setK("inst","grand");toast("Piano de cauda carregado ("+n+" notas)!");idbSave(t)}else toast("Esse arquivo não parece um SoundFont (.sf2 ou .js).")};f.click()};
-build();loadStored();applyBg();idbLoad();requestAnimationFrame(loop);
+$("si").onclick=()=>{const f=$("fs");f.onchange=async()=>{const file=f.files[0];f.value="";if(!file)return;toast("Carregando piano de cauda…",true);const sfm=/\.sf2$/i.test(file.name),t=sfm?await file.arrayBuffer():await file.text(),n=sfm?await loadSF2(t,1):await loadSamp(t);if(n){setK("inst","grand");S.sfsel="import";SFX.tok++;sfFill();save();toast("Piano de cauda carregado ("+n+" notas)!");idbSave(t)}else toast("Esse arquivo não parece um SoundFont (.sf2 ou .js).")};f.click()};
+build();loadStored();applyBg();sfInit();requestAnimationFrame(loop);
 </script>
 </body>
 </html>

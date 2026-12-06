@@ -1,8 +1,8 @@
-# Gera o sheets/index.js automaticamente sempre que você enviar músicas novas
-name: Gerar índice das sheets
+# Gera sheets/index.js e soundfonts/index.js automaticamente a cada envio
+name: Gerar índices (sheets e soundfonts)
 on:
   push:
-    paths: ['sheets/**']
+    paths: ['sheets/**', 'soundfonts/**']
 permissions:
   contents: write
 jobs:
@@ -17,5 +17,6 @@ jobs:
       - run: |
           git config user.name "github-actions"
           git config user.email "actions@github.com"
-          git add sheets/index.js
-          git diff --cached --quiet || (git commit -m "Atualiza índice das sheets" && git push)
+          [ -f sheets/index.js ] && git add sheets/index.js
+          [ -f soundfonts/index.js ] && git add soundfonts/index.js
+          git diff --cached --quiet || (git commit -m "Atualiza índices" && git push)

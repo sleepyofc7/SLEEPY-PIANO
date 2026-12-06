@@ -15,7 +15,7 @@ window.addEventListener("error",function(e){if(/ResizeObserver/.test(e.message||
 window.addEventListener("unhandledrejection",function(e){var r=e.reason;show("promessa rejeitada: "+((r&&r.message)||r))});
 })();
 </script>
-<title>Piano QWERTY By Sleepy </title>
+<title>Piano QWERTY</title>
 <link rel="icon" href="app.ico">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
@@ -118,7 +118,7 @@ header>:first-child[data-tip]:hover::after{left:0;transform:none}
 <body>
 <div id="bg"></div><video id="bgv" muted loop playsinline></video><div id="sh"></div>
 <header>
-<span class="t" data-tip="Piano QWERTY By Sleepy v2.7">🎹</span>
+<span class="t" data-tip="Piano QWERTY v2.7">🎹</span>
 <label data-tip="Instrumento">🎶 <select data-k="inst"><option value="grand">SoundFont (amostras)</option><option value="jazz">Piano Jazz</option><option value="bright">Piano Brilhante</option><option value="rhodes">Piano Elétrico</option><option value="synth">Sintetizador</option></select></label>
 <label data-tip="Volume (← →)">🔊 <input type="range" data-k="vol" min="0" max="1" step=".01"></label>
 <label data-tip="Transposição (↑ ↓)">↕ <select data-k="tr" id="tr"></select></label>
@@ -711,7 +711,7 @@ const CK=new Audio("click.mp3");CK.preload="auto";
 function playClick(){if(S.cmute)return;try{const a=CK.cloneNode();a.volume=Math.max(0,Math.min(1,S.cvol/100));const q=a.play();if(q&&q.catch)q.catch(()=>{})}catch(e){}}
 addEventListener("click",e=>{if(e.target.closest&&e.target.closest("button,.shr"))playClick()},true);
 var bgVid=null;
-function vidApply(){const v=$("bgv");if(S.bgm==="video"&&bgVid){if(v.dataset.src!==bgVid){v.src=bgVid;v.dataset.src=bgVid}v.muted=true;v.style.setProperty("--blur",S.blur+"px");v.style.display="block";const q=v.play();if(q&&q.catch)q.catch(()=>{})}else{v.style.display="none";if(v.dataset.src)v.pause()}}
+function vidApply(){const v=$("bgv");if(S.bgm==="video"&&bgVid){if(v.dataset.src!==bgVid){v.src=bgVid;v.dataset.src=bgVid}v.muted=true;v.loop=true;v.onended=()=>{v.currentTime=0;const q=v.play();if(q&&q.catch)q.catch(()=>{})};v.style.setProperty("--blur",S.blur+"px");v.style.display="block";const q=v.play();if(q&&q.catch)q.catch(()=>{})}else{v.style.display="none";if(v.dataset.src)v.pause()}}
 $("bv").onclick=()=>{const f=$("fv");f.onchange=()=>{const file=f.files[0];f.value="";if(!file)return;if(bgVid&&String(bgVid).startsWith("blob:"))URL.revokeObjectURL(bgVid);bgVid=URL.createObjectURL(file);setK("bgm","video");applyBg();idbPutK("bgvideo",file);toast("Vídeo de fundo aplicado."+(file.size>1.5e8?" (arquivo grande: pode pesar)":""))};f.click()};
 async function vidRestore(){if(S.bgm!=="video"||bgVid)return;const f=await idbGetK("bgvideo");if(f instanceof Blob){bgVid=URL.createObjectURL(f);applyBg()}}
 var imm0=null;

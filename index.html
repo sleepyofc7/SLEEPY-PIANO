@@ -15,7 +15,8 @@ window.addEventListener("error",function(e){if(/ResizeObserver/.test(e.message||
 window.addEventListener("unhandledrejection",function(e){var r=e.reason;show("promessa rejeitada: "+((r&&r.message)||r))});
 })();
 </script>
-<title>Piano QWERTY</title>
+<title>Piano QWERTY By Sleepy </title>
+<link rel="icon" href="app.ico">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
 :root{--bg:#f3f1fa;--fg:#1d1633;--card:#fff;--mut:#6b6485;--ac:#7c4dff;--stage:#e9e4f8;--lane:rgba(0,0,0,.06);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -36,6 +37,7 @@ html,body{height:100%;margin:0}
 body{display:flex;flex-direction:column;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden}
 header{flex:none;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;padding:4px 12px;background:color-mix(in srgb,var(--card) 72%,transparent);backdrop-filter:blur(8px)}
 #bg{position:fixed;inset:-24px;z-index:-1;background:var(--stage);filter:blur(var(--blur,0px))}
+#bgv{position:fixed;inset:-24px;width:calc(100% + 48px);height:calc(100% + 48px);object-fit:cover;z-index:-1;display:none;filter:blur(var(--blur,0px));pointer-events:none}
 #sh{position:fixed;inset:0;z-index:-1;background:#000;opacity:var(--dim,0);pointer-events:none}
 body.hud header,body.hud #panel,body.hud #score,body.hud #metro,body.hud #sheets{display:none!important}
 #score{position:fixed;top:calc(64px + env(safe-area-inset-top,0px));left:14px;z-index:25;width:fit-content;max-width:96vw;padding:8px 10px;background:color-mix(in srgb,var(--card) 93%,transparent);backdrop-filter:blur(10px);border:1px solid var(--mut);border-radius:12px;box-shadow:0 8px 28px rgba(0,0,0,.35)}
@@ -114,9 +116,9 @@ header>:first-child[data-tip]:hover::after{left:0;transform:none}
 </style>
 </head>
 <body>
-<div id="bg"></div><div id="sh"></div>
+<div id="bg"></div><video id="bgv" muted loop playsinline></video><div id="sh"></div>
 <header>
-<span class="t" data-tip="Piano QWERTY v2.6">🎹</span>
+<span class="t" data-tip="Piano QWERTY By Sleepy v2.7">🎹</span>
 <label data-tip="Instrumento">🎶 <select data-k="inst"><option value="grand">SoundFont (amostras)</option><option value="jazz">Piano Jazz</option><option value="bright">Piano Brilhante</option><option value="rhodes">Piano Elétrico</option><option value="synth">Sintetizador</option></select></label>
 <label data-tip="Volume (← →)">🔊 <input type="range" data-k="vol" min="0" max="1" step=".01"></label>
 <label data-tip="Transposição (↑ ↓)">↕ <select data-k="tr" id="tr"></select></label>
@@ -183,9 +185,10 @@ header>:first-child[data-tip]:hover::after{left:0;transform:none}
 <label>Barra no topo <input type="range" data-k="pbt" min="0" max="10"></label>
 <label>Cor da barra <input type="color" data-k="pbc"></label>
 <h3>Fundo</h3>
-<label>Tipo <select data-k="bgm"><option value="theme">Padrão</option><option value="solid">Cor sólida</option><option value="image">Imagem</option></select></label>
+<label>Tipo <select data-k="bgm"><option value="theme">Padrão</option><option value="solid">Cor sólida</option><option value="image">Imagem</option><option value="video">Vídeo</option></select></label>
 <label>Cor <input type="color" data-k="bgc"></label>
 <button id="bi">Imagem de fundo (do PC)</button>
+<button id="bv">Vídeo de fundo (do PC)</button>
 <label>Escurecer <input type="range" data-k="dim" min="0" max="90"></label>
 <label>Desfocar <input type="range" data-k="blur" min="0" max="24"></label>
 <label><input type="checkbox" data-k="lines"> Linhas no fundo</label>
@@ -243,10 +246,12 @@ header>:first-child[data-tip]:hover::after{left:0;transform:none}
 <label>Volume <input type="range" data-k="mvol" min="0" max="100"></label>
 <label><input type="checkbox" data-k="macc"> Acentuar o 1º tempo</label>
 </aside>
-<input type="file" id="fl" accept="image/*" hidden><input type="file" id="fs" accept=".sf2,.js" hidden><input type="file" id="fm" accept=".mid,.midi" hidden><input type="file" id="fc" accept=".json,application/json" hidden>
+<input type="file" id="fl" accept="image/*" hidden><input type="file" id="fv" accept="video/*" hidden><input type="file" id="fs" accept=".sf2,.js" hidden><input type="file" id="fm" accept=".mid,.midi" hidden><input type="file" id="fc" accept=".json,application/json" hidden>
 <div id="msg"></div>
 <div id="stage"><div id="inner"><canvas id="cv"></canvas><div id="piano"></div></div></div>
 <script>
+/* ===== NOME DO SITE: troque só aqui (entre as aspas) ===== */
+const SITE_NAME="Piano QWERTY",SITE_VER="v2.7";
 const WH="1234567890qwertyuiopasdfghjklzxcvbnm",OFF=[0,2,4,5,7,9,11],BL=[0,1,3,4,5];
 const $=id=>document.getElementById(id),piano=$("piano"),cv=$("cv"),g2=cv.getContext("2d"),msg=$("msg"),sp=$("sp");
 const DEF={inst:"grand",vol:.7,sus:false,mode:"rainbow",c1:"#8b5cf6",c2:"#ff6ec7",rad:8,wid:80,spd:5,glow:14,fade:true,lab:true,tr:0,nst:"grad",part:true,bgm:"theme",bgc:"#0d0a16",dim:35,blur:0,rev:30,pre:0,gc:"#ff2a2a",gh:110,gi:70,gw:55,gr:true,gt:35,fx:"wave",dur:0,v:2,pst:"sparks",pq:5,ps:4,k88:false,a88:true,mv:true,lines:true,edge:70,van:"none",vpos:0,fall:false,imp:true,leadt:1,hint:true,bpm:100,ts:4,msnd:"click",mvol:70,macc:true,sfauto:true,cmute:false,cvol:60,imm:false,rvt:"hera",rvs:"s2",rvd:70,rvp:20,pbt:0,pbc:"#4b3a7a",nim:"head",wr:8,br:6,bw:2.3,bh:60,kg:2,wc:"#ffffff",bc:"#0a0a0e"};
@@ -428,7 +433,7 @@ function loop(){requestAnimationFrame(loop);
 /* ---- fundo, imagens e amostras ---- */
 function mk(src,cb){const i=new Image();i.onload=()=>cb(i);i.src=src}
 function applyRev(){if(wet)wet.gain.value=S.rev/100*1.4;if(rvP)rvP.delayTime.value=S.rvp/1000}
-function applyBg(){cv.style.backgroundImage=S.lines?"":"none";for(const[k,v]of Object.entries({wr:S.wr+"px",br:S.br+"px",bw:(S.bw*36/nW)+"%",bh:S.bh+"%",kg:S.kg+"px",pbt:S.pbt+"px",pbc:S.pbc,wc:S.wc,bc:S.bc}))piano.style.setProperty("--"+k,v);piano.style.setProperty("--gcol",S.gc);piano.style.setProperty("--gop",S.fx!=="none"?S.gt/100*.75:0);const bg=$("bg");bg.style.setProperty("--blur",S.blur+"px");$("sh").style.setProperty("--dim",S.dim/100);bg.style.background=S.bgm==="solid"?S.bgc:S.bgm==="image"&&bgImg?'center/cover url("'+bgImg+'")':"var(--stage)"}
+function applyBg(){cv.style.backgroundImage=S.lines?"":"none";for(const[k,v]of Object.entries({wr:S.wr+"px",br:S.br+"px",bw:(S.bw*36/nW)+"%",bh:S.bh+"%",kg:S.kg+"px",pbt:S.pbt+"px",pbc:S.pbc,wc:S.wc,bc:S.bc}))piano.style.setProperty("--"+k,v);piano.style.setProperty("--gcol",S.gc);piano.style.setProperty("--gop",S.fx!=="none"?S.gt/100*.75:0);const bg=$("bg");bg.style.setProperty("--blur",S.blur+"px");$("sh").style.setProperty("--dim",S.dim/100);vidApply();bg.style.background=S.bgm==="solid"?S.bgc:S.bgm==="image"&&bgImg?'center/cover url("'+bgImg+'")':"var(--stage)"}
 const setK=(k,v)=>{S[k]=v;document.querySelector('[data-k='+k+']').value=v;save()};
 function pick(cb,max,type){const f=$("fl");f.onchange=()=>{const file=f.files[0];f.value="";if(!file)return;const u=URL.createObjectURL(file);mk(u,i=>{const r=Math.min(1,max/Math.max(i.width,i.height)),c=document.createElement("canvas");c.width=i.width*r;c.height=i.height*r;c.getContext("2d").drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);cb(c.toDataURL(type,.85))})};f.click()}
 $("bi").onclick=()=>pick(d=>{bgImg=d;setK("bgm","image");applyBg();try{localStorage.setItem("pianoBgImg",d)}catch(e){toast("Imagem aplicada (grande demais para salvar).")}},1920,"image/jpeg");
@@ -552,7 +557,7 @@ function parseScore(s){
       
         steps.push({ms:sq?gm:[...new Set(gm)],seq:sq,need:gn});view.push({s:s.slice(i,j+1),st:steps.length-1});
       i=j+1;continue}}
-    if(c==="{"||c==="("){const cl=c==="{"?"}":")",j=s.indexOf(cl,i);if(j>0){const inn=s.slice(i+1,j);if(c==="{"||(/[a-zA-Z0-9]/.test(inn)&&!/[\[(]/.test(inn))){const gm=[],gn=new Set();for(const ch of inn){const id=noteId(ch);if(!id)continue;const mm=findM(id);if(mm!==undefined){gm.push(+mm);if(id.startsWith("S+"))gn.add(+mm)}}steps.push({ms:gm,seq:true,need:gn});view.push({s:s.slice(i,j+1),st:steps.length-1});i=j+1;continue}}}
+    if(c==="{"||c==="("){const cl=c==="{"?"}":")",j=s.indexOf(cl,i);if(j>0){const inn=s.slice(i+1,j);if(c==="{"||(/[a-zA-Z0-9]/.test(inn)&&!/[\[(]/.test(inn))){const gm=[],gn=new Set();for(const ch of inn){const id=noteId(ch);if(!id)continue;const mm=findM(id);if(mm!==undefined){gm.push(+mm);if(id.startsWith("S+"))gn.add(+mm)}}const sq2=c==="("||/\s/.test(inn.trim());steps.push({ms:sq2?gm:[...new Set(gm)],seq:sq2,need:gn});view.push({s:s.slice(i,j+1),st:steps.length-1});i=j+1;continue}}}
     if(c==="-"){view.push({s:"-"});i++;continue}
     if(!addNote(c))view.push({s:c});
     i++}
@@ -705,14 +710,18 @@ dragify($("metro"),$("metro").querySelector("h3"),"pianoMetroPos");dragify($("sh
 const CK=new Audio("click.mp3");CK.preload="auto";
 function playClick(){if(S.cmute)return;try{const a=CK.cloneNode();a.volume=Math.max(0,Math.min(1,S.cvol/100));const q=a.play();if(q&&q.catch)q.catch(()=>{})}catch(e){}}
 addEventListener("click",e=>{if(e.target.closest&&e.target.closest("button,.shr"))playClick()},true);
+var bgVid=null;
+function vidApply(){const v=$("bgv");if(S.bgm==="video"&&bgVid){if(v.dataset.src!==bgVid){v.src=bgVid;v.dataset.src=bgVid}v.muted=true;v.style.setProperty("--blur",S.blur+"px");v.style.display="block";const q=v.play();if(q&&q.catch)q.catch(()=>{})}else{v.style.display="none";if(v.dataset.src)v.pause()}}
+$("bv").onclick=()=>{const f=$("fv");f.onchange=()=>{const file=f.files[0];f.value="";if(!file)return;if(bgVid&&String(bgVid).startsWith("blob:"))URL.revokeObjectURL(bgVid);bgVid=URL.createObjectURL(file);setK("bgm","video");applyBg();idbPutK("bgvideo",file);toast("Vídeo de fundo aplicado."+(file.size>1.5e8?" (arquivo grande: pode pesar)":""))};f.click()};
+async function vidRestore(){if(S.bgm!=="video"||bgVid)return;const f=await idbGetK("bgvideo");if(f instanceof Blob){bgVid=URL.createObjectURL(f);applyBg()}}
 var imm0=null;
 function immApply(o){if(!S.imm||!o)return;
   setTr(+(o.transposicao??o.transpose)||0);
   const f=o.fundo??o.background,bgsel=document.querySelector("[data-k=bgm]");
-  if(f){if(!imm0)imm0={bgm:S.bgm,bgc:S.bgc,bgImg};const hx=String(f).trim();
+  if(f){if(!imm0)imm0={bgm:S.bgm,bgc:S.bgc,bgImg,bgVid};const hx=String(f).trim();
     if(/^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(hx)){S.bgm="solid";S.bgc=hx.length===4?"#"+[...hx.slice(1)].map(c=>c+c).join(""):hx}
-    else{bgImg=hx;S.bgm="image"}}
-  else if(imm0){S.bgm=imm0.bgm;S.bgc=imm0.bgc;bgImg=imm0.bgImg;imm0=null}
+    else if(/\.(mp4|webm|ogv|m4v|mov)(\?|#|$)/i.test(hx)){bgVid=hx;S.bgm="video"}else{bgImg=hx;S.bgm="image"}}
+  else if(imm0){S.bgm=imm0.bgm;S.bgc=imm0.bgc;bgImg=imm0.bgImg;bgVid=imm0.bgVid;imm0=null}
   bgsel.value=S.bgm;document.querySelector("[data-k=bgc]").value=S.bgc;applyBg()}
 const samp={},NN={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
 async function loadSamp(txt){
@@ -723,7 +732,7 @@ const idb=()=>new Promise((ok,no)=>{const r=indexedDB.open("piano",1);r.onupgrad
 async function idbSave(t){try{const d=await idb();d.transaction("k","readwrite").objectStore("k").put(t,"sf")}catch(e){}}
 async function idbLoad(){try{const d=await idb(),q=d.transaction("k").objectStore("k").get("sf");q.onsuccess=async()=>{if(q.result){if(typeof q.result==="string")await loadSamp(q.result);else await loadSF2(q.result)}}}catch(e){}}
 $("si").onclick=()=>{const f=$("fs");f.onchange=async()=>{const file=f.files[0];f.value="";if(!file)return;toast("Carregando piano de cauda…",true);const sfm=/\.sf2$/i.test(file.name),t=sfm?await file.arrayBuffer():await file.text(),n=sfm?await loadSF2(t,1):await loadSamp(t);if(n){setK("inst","grand");S.sfsel="import";SFX.tok++;sfFill();save();toast("Piano de cauda carregado ("+n+" notas)!");idbSave(t)}else toast("Esse arquivo não parece um SoundFont (.sf2 ou .js).")};f.click()};
-try{build()}catch(e){console.error(e)}try{loadStored()}catch(e){console.error(e)}try{applyBg()}catch(e){console.error(e)}try{sfInit()}catch(e){console.error(e)}requestAnimationFrame(loop);
+try{document.title=SITE_NAME;document.querySelector("header .t").dataset.tip=SITE_NAME+" "+SITE_VER}catch(e){}try{build()}catch(e){console.error(e)}try{loadStored()}catch(e){console.error(e)}try{applyBg()}catch(e){console.error(e)}try{vidRestore()}catch(e){console.error(e)}try{sfInit()}catch(e){console.error(e)}requestAnimationFrame(loop);
 </script>
 </body>
 </html>

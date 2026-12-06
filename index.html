@@ -2,7 +2,20 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<title>Piano QWERTY by Sleepy </title>
+<script>
+(function(){
+var KEYS=["pianoCfg","pianoBinds","pianoBgImg","pianoNoteImg","pianoScore","pianoScoreName","pianoScorePos","pianoMetroPos","pianoSheetsPos","pianoSfBusy"];
+function show(m){var d=document.getElementById("errbar");if(!d){d=document.createElement("div");d.id="errbar";d.style.cssText="position:fixed;left:0;right:0;top:0;z-index:99999;background:#b91c1c;color:#fff;padding:8px 12px;font:13px system-ui,sans-serif";document.documentElement.appendChild(d)}
+d.textContent="";var t=document.createElement("span");t.textContent="⚠ Erro no site: "+m+"  ";
+var b=document.createElement("button");b.textContent="Limpar dados salvos e recarregar";b.style.cssText="margin-left:8px;padding:3px 10px;cursor:pointer";
+b.onclick=function(){try{KEYS.forEach(function(k){localStorage.removeItem(k)});indexedDB.deleteDatabase("piano")}catch(e){}location.reload()};
+var x=document.createElement("button");x.textContent="✕";x.style.cssText="float:right;cursor:pointer";x.onclick=function(){d.remove()};
+d.appendChild(t);d.appendChild(b);d.appendChild(x)}
+window.addEventListener("error",function(e){if(/ResizeObserver/.test(e.message||""))return;show((e.message||"erro")+(e.lineno?" (linha "+e.lineno+")":""))});
+window.addEventListener("unhandledrejection",function(e){var r=e.reason;show("promessa rejeitada: "+((r&&r.message)||r))});
+})();
+</script>
+<title>Piano QWERTY</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
 :root{--bg:#f3f1fa;--fg:#1d1633;--card:#fff;--mut:#6b6485;--ac:#7c4dff;--stage:#e9e4f8;--lane:rgba(0,0,0,.06);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -122,6 +135,7 @@ header>:first-child[data-tip]:hover::after{left:0;transform:none}
 <div id="sres" hidden></div>
 </section>
 <aside id="panel" hidden>
+<button id="pv">✨ Visual cinematográfico</button>
 <h3>Reprodutor de MIDI</h3>
 <button id="mo">Abrir arquivo MIDI</button>
 <div style="display:flex;gap:6px"><button id="mp">▶ Tocar</button><button id="ms">⏹ Parar</button></div>
@@ -276,7 +290,7 @@ function audio(){
   if(ctx.state!=="running")ctx.resume();master.gain.value=S.vol*.3;applyRev();
 }
 function voice(m){
-  audio();const t=ctx.currentTime,mm=m+S.tr;if(S.inst==="grand"&&sfz){const v=sfVoice(mm,t);if(v)return v}const sb=S.inst==="grand"&&samp[mm];
+  audio();const t=ctx.currentTime,mm=m+S.tr;if(S.inst==="grand"&&sfz){try{const v=sfVoice(mm,t);if(v)return v}catch(err){console.warn(err);if(++sfFails>5){sfz=null;toast("Problema no SoundFont: usando o som sintetizado.")}}}const sb=S.inst==="grand"&&samp[mm];
   if(sb){const s=ctx.createBufferSource(),out=ctx.createGain();s.buffer=sb;out.gain.setValueAtTime(0,t);out.gain.linearRampToValueAtTime(vg(),t+.003);s.connect(out);out.connect(master);s.start(t);return{out,os:[s],rel:.35}}
   const I=INST[S.inst]||INST.jazz,f=440*Math.pow(2,(mm-69)/12);
   const out=ctx.createGain(),lp=ctx.createBiquadFilter();lp.type="lowpass";lp.frequency.value=Math.min(f*I.cut,16000);lp.Q.value=.3;
@@ -431,9 +445,9 @@ function parseSF2(buf){
 function zones(bags,gens,a,b){const{dv}=sf,z=[];for(let i=a;i<b;i++){const g={},s=dv.getUint16(bags[i],true),e=dv.getUint16(bags[i+1],true);for(let j=s;j<e;j++){const o=gens[j],op=dv.getUint16(o,true);g[op]=op===43||op===44?[dv.getUint8(o+2),dv.getUint8(o+3)]:dv.getInt16(o+2,true)}z.push(g)}return z}
 function useSF(){
   const{dv,ph,pb,pg,ins,ib,ig}=sf,p=Math.max(0,Math.min(S.pre,ph.length-2)),bg=i=>dv.getUint16(i,true);
-  const pz=zones(pb,pg,bg(ph[p]+24),bg(ph[p+1]+24)),out=[],pg0=pz[0]&&pz[0][41]===undefined?pz[0]:{};
-  for(const z of pz){if(z[41]===undefined)continue;const pk=z[43]||pg0[43]||[0,127],iz=zones(ib,ig,bg(ins[z[41]]+20),bg(ins[z[41]+1]+20)),g0=iz[0]&&iz[0][53]===undefined?iz[0]:{};
-    for(const y of iz){if(y[53]===undefined)continue;const g={...g0,...y},k=g[43]||[0,127];out.push({lo:Math.max(k[0],pk[0]),hi:Math.min(k[1],pk[1]),vr:g[44]||[0,127],g})}}
+  const ic=new Map(),pz=zones(pb,pg,bg(ph[p]+24),bg(ph[p+1]+24)),out=[],pg0=pz[0]&&pz[0][41]===undefined?pz[0]:{};
+  for(const z of pz){if(z[41]===undefined)continue;const pk=z[43]||pg0[43]||[0,127],iz=ic.get(z[41])||(ic.set(z[41],zones(ib,ig,bg(ins[z[41]]+20),bg(ins[z[41]+1]+20))),ic.get(z[41])),g0=iz[0]&&iz[0][53]===undefined?iz[0]:{};
+    for(const y of iz){if(y[53]===undefined)continue;const g={...g0,...y},k=g[43]||[0,127];const lo=Math.max(k[0],pk[0]),hi=Math.min(k[1],pk[1]);if(lo>hi)continue;out.push({lo,hi,vr:g[44]||[0,127],g})}}
   sfz=out;sfc={};return out.length}
 function sfBuf(si){
   if(sfc[si])return sfc[si];const{dv,sh,pcm}=sf,o=sh[si],s=dv.getUint32(o+20,true),e=dv.getUint32(o+24,true),rate=dv.getUint32(o+36,true)||44100,b=ctx.createBuffer(1,Math.max(e-s,2),rate),d=b.getChannelData(0);
@@ -570,7 +584,6 @@ $("sq").onclick=()=>{$("score").hidden=true};
 $("sb").onclick=()=>{$("score").hidden=!$("score").hidden};
 $("rz").onclick=()=>{for(const k of["pianoCfg","pianoBinds","pianoBgImg","pianoNoteImg","pianoScore"])try{localStorage.removeItem(k)}catch(e){}try{indexedDB.deleteDatabase("piano")}catch(e){}location.reload()};
 addEventListener("click",e=>{if(e.target.tagName==="BUTTON")e.target.blur()});
-addEventListener("error",e=>toast("Erro: "+e.message+" — se persistir, use Limpar dados salvos no painel."));
 try{$("sta").value=localStorage.getItem("pianoScore")||"";$("sname").textContent=$("sta").value.trim()?(localStorage.getItem("pianoScoreName")||""):""}catch(e){}scSet();
 (()=>{const el=$("score"),bar=el.querySelector(".sr");let d=null;
   try{const p=JSON.parse(localStorage.getItem("pianoScorePos"));if(p){el.style.left=p.x+"px";el.style.top=p.y+"px"}}catch(e){}
@@ -653,6 +666,7 @@ $("shs").addEventListener("click",ev=>{const r=ev.target.closest(".shr");if(r)sh
 $("shl").addEventListener("scroll",()=>{if(SHX.raf)return;SHX.raf=requestAnimationFrame(()=>{SHX.raf=0;shRender()})});
 /* ---- v2.6: soundfonts, arrastar, cliques, imersivo ---- */
 const SOUNDFONTS_DIR="soundfonts/",SF_DEFAULT="1_Giga_piano.sf2";
+var SAFE=/[?&](safe|semsf)(=|&|$)/.test(location.search),sfFails=0;
 var SFX={list:[],tok:0,st:0};
 window.SOUNDFONTS_INDEX=function(arr){SFX.list=(arr||[]).map(r=>({f:r[0],n:r[1]||String(r[0]).replace(/\.sf2$/i,"").replace(/_+/g," "),b:+r[2]||0}));SFX.st=2;sfFill();sfAuto()};
 async function idbGetK(k){try{const d=await idb();return await new Promise(res=>{const q=d.transaction("k").objectStore("k").get(k);q.onsuccess=()=>res(q.result||null);q.onerror=()=>res(null)})}catch(e){return null}}
@@ -664,16 +678,19 @@ function sfSay(t){$("sfp").hidden=!t;$("sfp").textContent=t?"🎹 "+t:"";$("sfst
 async function sfLoad(file,forceInst){const e=SFX.list.find(x=>x.f===file);if(!e)return;const tk=++SFX.tok;
   try{sfSay("Preparando "+e.n+"…");const key="u:"+e.f+":"+e.b;let buf=await idbGetK(key);
     if(!buf){const r=await fetch(SOUNDFONTS_DIR+encodeURIComponent(e.f));if(!r.ok)throw new Error("http "+r.status);
-      const tot=+r.headers.get("content-length")||e.b||0,rd=r.body.getReader(),ch=[];let got=0;
-      for(;;){const{done,value}=await rd.read();if(done)break;ch.push(value);got+=value.length;if(tk===SFX.tok)sfSay("Baixando "+e.n+" "+(tot?Math.round(got/tot*100)+"%":(got/1048576|0)+" MB"))}
-      const u=new Uint8Array(got);let o=0;for(const c of ch){u.set(c,o);o+=c.length}buf=u.buffer;idbPutK(key,buf)}
-    if(tk!==SFX.tok)return;sfSay("Carregando "+e.n+"…");await new Promise(r=>setTimeout(r,30));
+      const tot=+r.headers.get("content-length")||e.b||0,rd=r.body.getReader(),ch=[];let got=0,pre=tot>0?new Uint8Array(tot):null;
+      for(;;){const{done,value}=await rd.read();if(done)break;if(pre&&got+value.length<=pre.length)pre.set(value,got);else{if(pre){ch.push(pre.subarray(0,got));pre=null}ch.push(value)}got+=value.length;if(tk===SFX.tok)sfSay("Baixando "+e.n+" "+(tot?Math.round(got/tot*100)+"%":(got/1048576|0)+" MB"))}
+      let u;if(pre)u=got===pre.length?pre:pre.slice(0,got);else{u=new Uint8Array(got);let o=0;for(const c of ch){u.set(c,o);o+=c.length}}buf=u.buffer;if(got<157286400)idbPutK(key,buf)}
+    if(tk!==SFX.tok)return;sfSay("Carregando "+e.n+"…");try{localStorage.setItem("pianoSfBusy",e.f)}catch(_){}await new Promise(r=>setTimeout(r,30));
     const n=await loadSF2(buf,1);if(tk!==SFX.tok)return;if(!n)throw new Error("sf2 inválido");
     S.sfsel=e.f;if(forceInst){S.inst="grand";document.querySelector("[data-k=inst]").value="grand"}save();sfFill();sfSay("");toast("SoundFont pronto: "+e.n)}
-  catch(err){if(tk===SFX.tok){sfSay("");toast("Não consegui carregar o SoundFont ("+e.n+").")}console.warn(err)}}
-function sfAuto(){const want=S.sfsel===undefined?SF_DEFAULT:S.sfsel;if(want==="none"||want==="import")return;
+  catch(err){if(tk===SFX.tok){sfSay("");toast("Não consegui carregar o SoundFont ("+e.n+").")}console.warn(err)}finally{if(tk===SFX.tok){try{localStorage.removeItem("pianoSfBusy")}catch(_){}}}}
+function sfAuto(){if(SAFE)return;const want=S.sfsel===undefined?SF_DEFAULT:S.sfsel;if(want==="none"||want==="import")return;
   const e=SFX.list.find(x=>x.f.toLowerCase()===String(want).toLowerCase());if(!e)return;if(S.sfsel===undefined&&!S.sfauto)return;sfLoad(e.f,S.sfsel===undefined)}
-function sfInit(){if(S.sfsel==="import")idbLoad();sfFill();loadJs(SOUNDFONTS_DIR+"index.js?t="+Date.now(),()=>{SFX.st=0})}
+function sfInit(){let busy=null;try{busy=localStorage.getItem("pianoSfBusy");if(busy)localStorage.removeItem("pianoSfBusy")}catch(_){}
+  if(busy){S.sfsel="none";S.sfauto=false;save();toast("O SoundFont “"+busy+"” travou a página na última vez e foi desativado. Escolha outro em ⚙ ou use o som sintetizado.",false)}
+  if(SAFE){toast("Modo seguro: SoundFonts desativados nesta visita.");sfFill();return}
+  if(S.sfsel==="import")idbLoad();sfFill();loadJs(SOUNDFONTS_DIR+"index.js?t="+Date.now(),()=>{SFX.st=0})}
 $("sfsel").onchange=async()=>{const v=$("sfsel").value;SFX.tok++;sfSay("");
   if(v==="none"){S.sfsel="none";S.inst="jazz";document.querySelector("[data-k=inst]").value="jazz";save();return}
   if(v==="import"){const d=await idbGetK("sf");if(!d){toast("Nenhum SoundFont importado ainda.");sfFill();$("si").click();return}
@@ -706,7 +723,7 @@ const idb=()=>new Promise((ok,no)=>{const r=indexedDB.open("piano",1);r.onupgrad
 async function idbSave(t){try{const d=await idb();d.transaction("k","readwrite").objectStore("k").put(t,"sf")}catch(e){}}
 async function idbLoad(){try{const d=await idb(),q=d.transaction("k").objectStore("k").get("sf");q.onsuccess=async()=>{if(q.result){if(typeof q.result==="string")await loadSamp(q.result);else await loadSF2(q.result)}}}catch(e){}}
 $("si").onclick=()=>{const f=$("fs");f.onchange=async()=>{const file=f.files[0];f.value="";if(!file)return;toast("Carregando piano de cauda…",true);const sfm=/\.sf2$/i.test(file.name),t=sfm?await file.arrayBuffer():await file.text(),n=sfm?await loadSF2(t,1):await loadSamp(t);if(n){setK("inst","grand");S.sfsel="import";SFX.tok++;sfFill();save();toast("Piano de cauda carregado ("+n+" notas)!");idbSave(t)}else toast("Esse arquivo não parece um SoundFont (.sf2 ou .js).")};f.click()};
-build();loadStored();applyBg();sfInit();requestAnimationFrame(loop);
+try{build()}catch(e){console.error(e)}try{loadStored()}catch(e){console.error(e)}try{applyBg()}catch(e){console.error(e)}try{sfInit()}catch(e){console.error(e)}requestAnimationFrame(loop);
 </script>
 </body>
 </html>

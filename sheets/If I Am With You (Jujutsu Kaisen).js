@@ -19,7 +19,7 @@ SHEET({
   artista: "Various",   // opcional
   categorias: ["Anime", "Intermediário"],  // opcional, quantas quiser
   transposicao: 0,                      // opcional (Sheets Imersivo)
-  fundo: "fundos/If I Am With You (Jujutsu Kaisen).mp4",           // opcional (Sheets Imersivo)
+  fundo: "fundos/If I Am With You (Jujutsu Kaisen).png",           // opcional (Sheets Imersivo)
 
   // Troque o texto abaixo pela partitura de verdade (este é só um modelo da sintaxe):
   partitura: `

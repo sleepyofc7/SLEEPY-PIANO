@@ -1,9 +1,12 @@
 <!DOCTYPE html>
+<!-- Piano QWERTY — feito por Sleepy — https://github.com/sleepyofc7 — não copie nem plagie. -->
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+<meta name="author" content="Sleepy - https://github.com/sleepyofc7">
 <script>
 (function(){
+try{var c0=JSON.parse(localStorage.getItem("pianoCfg"));if(c0&&c0.theme&&c0.theme!=="auto")document.documentElement.dataset.theme=c0.theme;if(c0&&c0.ublur===false)document.documentElement.classList.add("nb")}catch(e){}
 var KEYS=["pianoCfg","pianoBinds","pianoBgImg","pianoNoteImg","pianoScore","pianoScoreName","pianoScorePos","pianoMetroPos","pianoSheetsPos","pianoSfBusy"];
 function show(m){var d=document.getElementById("errbar");if(!d){d=document.createElement("div");d.id="errbar";d.style.cssText="position:fixed;left:0;right:0;top:0;z-index:99999;background:#b91c1c;color:#fff;padding:8px 12px;font:13px system-ui,sans-serif";document.documentElement.appendChild(d)}
 d.textContent="";var t=document.createElement("span");t.textContent="⚠ Erro no site: "+m+"  ";
@@ -15,7 +18,7 @@ window.addEventListener("error",function(e){if(/ResizeObserver/.test(e.message||
 window.addEventListener("unhandledrejection",function(e){var r=e.reason;show("promessa rejeitada: "+((r&&r.message)||r))});
 })();
 </script>
-<title>Piano QWERTY</title>
+<title>Piano QWERTY By Sleepy</title>
 <link rel="icon" href="app.ico">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
@@ -113,12 +116,34 @@ header>:first-child[data-tip]:hover::after{left:0;transform:none}
 .b.p{transform:translateY(2px) scaleY(.985);background:linear-gradient(180deg,#34343e,var(--kc));box-shadow:0 0 16px var(--kc),inset 0 -4px 5px rgba(255,255,255,.2)}
 .sel{outline:3px solid #ff9800;outline-offset:-3px}
 #piano::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(to bottom,var(--gcol,#f22),transparent 80%);opacity:var(--gop,0)}
+
+:root[data-theme="midnight"]{--bg:#000;--fg:#eceaf5;--card:#0c0c12;--mut:#8b8ba3;--ac:#8b5cf6;--stage:#000;--lane:rgba(255,255,255,.04);color-scheme:dark}
+:root[data-theme="ocean"]{--bg:#07131f;--fg:#e6f2ff;--card:#0e2236;--mut:#7fa3c4;--ac:#38bdf8;--stage:#081a2b;--lane:rgba(255,255,255,.05);color-scheme:dark}
+:root[data-theme="forest"]{--bg:#08140d;--fg:#e8f5ec;--card:#10261a;--mut:#86a894;--ac:#34d399;--stage:#0a1c12;--lane:rgba(255,255,255,.05);color-scheme:dark}
+:root[data-theme="rose"]{--bg:#1a0d14;--fg:#fdeaf2;--card:#2b1421;--mut:#c08aa3;--ac:#f472b6;--stage:#20101a;--lane:rgba(255,255,255,.05);color-scheme:dark}
+:root[data-theme="sunset"]{--bg:#1c1008;--fg:#fff0e0;--card:#2e1a0e;--mut:#c9a27a;--ac:#fb923c;--stage:#24140a;--lane:rgba(255,255,255,.05);color-scheme:dark}
+:root[data-theme="dark"]{color-scheme:dark}
+header,#score,#panel,#metro,#sheets{background:color-mix(in srgb,var(--card) var(--mn,80%),transparent)!important;-webkit-backdrop-filter:var(--bf,blur(10px));backdrop-filter:var(--bf,blur(10px))}
+html.nb{--bf:none;--mn:90%}
+input[type=range],input[type=checkbox]{accent-color:var(--ac)}
+#panel{width:330px;max-height:min(78vh,680px);padding:10px;gap:8px;border-radius:14px;scrollbar-width:thin}
+#panel details.sec{border:1px solid color-mix(in srgb,var(--mut) 35%,transparent);border-radius:11px;background:color-mix(in srgb,var(--bg) 30%,transparent)}
+#panel summary{cursor:pointer;padding:9px 11px;font-weight:600;font-size:.88rem;list-style:none;display:flex;align-items:center;gap:8px;border-radius:11px}
+#panel summary:hover{background:color-mix(in srgb,var(--ac) 14%,transparent)}
+#panel summary::-webkit-details-marker{display:none}
+#panel summary::after{content:"▾";margin-left:auto;color:var(--mut);transition:transform .15s}
+#panel details[open]>summary::after{transform:rotate(180deg)}
+#panel details[open]>summary{border-bottom:1px solid color-mix(in srgb,var(--mut) 25%,transparent);border-radius:11px 11px 0 0}
+#panel .sb{display:flex;flex-direction:column;gap:9px;padding:10px 11px 11px}
+#panel .cr{text-align:center;font-size:.8rem;color:var(--mut);padding:6px 0 2px}
+#panel .cr a{color:var(--ac);text-decoration:none}
+#panel .cr a:hover{text-decoration:underline}
 </style>
 </head>
 <body>
 <div id="bg"></div><video id="bgv" muted loop playsinline></video><div id="sh"></div>
 <header>
-<span class="t" data-tip="Piano QWERTY v2.7">🎹</span>
+<span class="t" data-tip="Piano QWERTY v2.8">🎹</span>
 <label data-tip="Instrumento">🎶 <select data-k="inst"><option value="grand">SoundFont (amostras)</option><option value="jazz">Piano Jazz</option><option value="bright">Piano Brilhante</option><option value="rhodes">Piano Elétrico</option><option value="synth">Sintetizador</option></select></label>
 <label data-tip="Volume (← →)">🔊 <input type="range" data-k="vol" min="0" max="1" step=".01"></label>
 <label data-tip="Transposição (↑ ↓)">↕ <select data-k="tr" id="tr"></select></label>
@@ -137,8 +162,12 @@ header>:first-child[data-tip]:hover::after{left:0;transform:none}
 <div id="sres" hidden></div>
 </section>
 <aside id="panel" hidden>
-<button id="pv">✨ Visual cinematográfico</button>
-<h3>Reprodutor de MIDI</h3>
+<details class="sec" open><summary><span>🎨</span> Aparência</summary><div class="sb">
+<label>Tema <select data-k="theme"><option value="auto">Automático (sistema)</option><option value="dark">Escuro</option><option value="light">Claro</option><option value="midnight">Meia-noite</option><option value="ocean">Oceano</option><option value="forest">Floresta</option><option value="rose">Rosa</option><option value="sunset">Pôr do sol</option></select></label>
+<label><input type="checkbox" data-k="ublur"> Blur nos menus</label>
+<p>Desligue o blur em PCs mais fracos: os menus ficam semitransparentes e bem mais leves.</p>
+</div></details>
+<details class="sec"><summary><span>🎵</span> Reprodutor de MIDI</summary><div class="sb">
 <button id="mo">Abrir arquivo MIDI</button>
 <div style="display:flex;gap:6px"><button id="mp">▶ Tocar</button><button id="ms">⏹ Parar</button></div>
 <label>Velocidade <select id="msp"><option value="0.5">0,5×</option><option value="0.75">0,75×</option><option value="1" selected>1×</option><option value="1.5">1,5×</option><option value="2">2×</option></select></label>
@@ -146,7 +175,8 @@ header>:first-child[data-tip]:hover::after{left:0;transform:none}
 <label><input type="checkbox" data-k="fall"> Notas caem do céu (MIDI)</label>
 <label>Espera inicial (s) <input type="range" data-k="leadt" min="0" max="6" step=".5"></label>
 <p>Dica: Enter toca/pausa o MIDI.</p>
-<h3>Notas que sobem</h3>
+</div></details>
+<details class="sec" open><summary><span>✨</span> Notas que sobem</summary><div class="sb">
 <label>Cores <select data-k="mode"><option value="rainbow">Arco-íris por nota</option><option value="single">Cor única</option><option value="two">Naturais e sustenidos</option></select></label>
 <label>Cor 1 <input type="color" data-k="c1"></label>
 <label>Cor 2 (sustenidos) <input type="color" data-k="c2"></label>
@@ -165,7 +195,8 @@ header>:first-child[data-tip]:hover::after{left:0;transform:none}
 <label>Tipo <select data-k="pst"><option value="sparks">Faíscas</option><option value="stars">Estrelas</option><option value="confetti">Confete</option><option value="bubbles">Bolhas</option><option value="embers">Brasas</option><option value="trail">Rastro de faíscas</option></select></label>
 <label>Quantidade <input type="range" data-k="pq" min="1" max="10"></label>
 <label>Tamanho <input type="range" data-k="ps" min="1" max="10"></label>
-<h3>Efeito nas teclas</h3>
+</div></details>
+<details class="sec"><summary><span>💡</span> Efeito nas teclas</summary><div class="sb">
 <label>Efeito <select data-k="fx"><option value="glow">Linha Glow</option><option value="wave">Onda (chama)</option><option value="line">Linha de luz</option><option value="plasma">Plasma elétrico</option><option value="beam">Feixes de luz</option><option value="mist">Névoa</option><option value="bolt">Raios</option><option value="ring">Ondas de choque</option><option value="aurora">Aurora</option><option value="none">Nenhum</option></select></label>
 <label>Cor <input type="color" data-k="gc"></label>
 <label>Altura <input type="range" data-k="gh" min="20" max="320"></label>
@@ -174,7 +205,8 @@ header>:first-child[data-tip]:hover::after{left:0;transform:none}
 <label><input type="checkbox" data-k="gr"> Reage às notas tocadas</label>
 <label>Tinta nas teclas <input type="range" data-k="gt" min="0" max="100"></label>
 <label>Linha na borda <input type="range" data-k="edge" min="0" max="100"></label>
-<h3>Teclas do piano</h3>
+</div></details>
+<details class="sec"><summary><span>🎹</span> Teclas do piano</summary><div class="sb">
 <label>Arredondar brancas <input type="range" data-k="wr" min="0" max="30"></label>
 <label>Arredondar pretas <input type="range" data-k="br" min="0" max="20"></label>
 <label>Largura das pretas <input type="range" data-k="bw" min="1.4" max="3.4" step=".1"></label>
@@ -184,7 +216,8 @@ header>:first-child[data-tip]:hover::after{left:0;transform:none}
 <label>Cor das pretas <input type="color" data-k="bc"></label>
 <label>Barra no topo <input type="range" data-k="pbt" min="0" max="10"></label>
 <label>Cor da barra <input type="color" data-k="pbc"></label>
-<h3>Fundo</h3>
+</div></details>
+<details class="sec"><summary><span>🖼️</span> Fundo</summary><div class="sb">
 <label>Tipo <select data-k="bgm"><option value="theme">Padrão</option><option value="solid">Cor sólida</option><option value="image">Imagem</option><option value="video">Vídeo</option></select></label>
 <label>Cor <input type="color" data-k="bgc"></label>
 <button id="bi">Imagem de fundo (do PC)</button>
@@ -192,8 +225,11 @@ header>:first-child[data-tip]:hover::after{left:0;transform:none}
 <label>Escurecer <input type="range" data-k="dim" min="0" max="90"></label>
 <label>Desfocar <input type="range" data-k="blur" min="0" max="24"></label>
 <label><input type="checkbox" data-k="lines"> Linhas no fundo</label>
-<h3>Som</h3>
-<h3>Reverberação</h3>
+</div></details>
+<details class="sec"><summary><span>🔊</span> Som</summary><div class="sb">
+
+</div></details>
+<details class="sec"><summary><span>🌊</span> Reverberação</summary><div class="sb">
 <label>Tipo <select data-k="rvt"><option value="apollo">Apollo</option><option value="hera">Hera</option><option value="athena">Athena</option><option value="poseidon">Poseidon</option><option value="zeus">Zeus</option><option value="artemis">Artemis</option><option value="aphrodite">Aphrodite</option></select></label>
 <div class="pre" id="rvpre"><button data-rv="studio">Estúdio</button><button data-rv="chamber">Câmara</button><button data-rv="concert">Concerto</button><button data-rv="cathedral">Catedral</button><button data-rv="dream">Paisagem onírica</button><button data-rv="plate">Placa brilhante</button></div>
 <label>Quantidade <input type="range" data-k="rev" min="0" max="100"></label>
@@ -208,13 +244,16 @@ header>:first-child[data-tip]:hover::after{left:0;transform:none}
 <label>Duração máx. das notas <select data-k="dur"><option value="4">4 s</option><option value="8">8 s</option><option value="12">12 s</option><option value="0">Sem limite</option></select></label>
 <p>SoundFont pesado? Use uma duração menor: notas longas gastam muito processador.</p>
 <p>Som real: importe um SoundFont (.sf2) ou um .js do MIDI.js. Fica salvo no navegador.</p>
-<h3>Sheets</h3>
+</div></details>
+<details class="sec"><summary><span>📚</span> Sheets</summary><div class="sb">
 <label><input type="checkbox" data-k="imm"> Sheets Imersivo</label>
 <p>Ao escolher uma música, muda o fundo e a transposição se a sheet pedir.</p>
-<h3>Cliques</h3>
+</div></details>
+<details class="sec"><summary><span>🖱️</span> Cliques</summary><div class="sb">
 <label><input type="checkbox" data-k="cmute"> Mutar sons de clique</label>
 <label>Volume do clique <input type="range" data-k="cvol" min="0" max="100"></label>
-<h3>Teclado</h3>
+</div></details>
+<details class="sec"><summary><span>⌨️</span> Teclado</summary><div class="sb">
 <label><input type="checkbox" data-k="k88"> 88 teclas (notas Ctrl)</label>
 <label><input type="checkbox" data-k="a88"> 88 automático com MIDI</label>
 <label><input type="checkbox" data-k="mv"> Volume pela força (MIDI)</label>
@@ -226,6 +265,8 @@ header>:first-child[data-tip]:hover::after{left:0;transform:none}
 <button id="ce">Exportar config</button>
 <button id="ci">Importar config</button>
 <p>Remapear: clique numa tecla do piano e aperte a tecla do computador que deve tocá-la (Backspace limpa).</p>
+</div></details>
+<div class="cr">Feito por <b>Sleepy</b> · <a href="https://github.com/sleepyofc7" target="_blank" rel="noopener">github.com/sleepyofc7</a><br><small>Projeto autoral — não copie nem plagie.</small></div>
 </aside>
 <aside id="sheets" hidden>
 <div class="h"><b>📚 Sheets</b><span id="shn" style="font-size:.78rem;color:var(--mut)"></span><button id="shx" title="Fechar">✕</button></div>
@@ -250,11 +291,12 @@ header>:first-child[data-tip]:hover::after{left:0;transform:none}
 <div id="msg"></div>
 <div id="stage"><div id="inner"><canvas id="cv"></canvas><div id="piano"></div></div></div>
 <script>
+/* © Sleepy — https://github.com/sleepyofc7 — não copie nem plagie */
 /* ===== NOME DO SITE: troque só aqui (entre as aspas) ===== */
-const SITE_NAME="Piano QWERTY",SITE_VER="v2.7";
+const SITE_NAME="Piano QWERTY",SITE_VER="v2.8";
 const WH="1234567890qwertyuiopasdfghjklzxcvbnm",OFF=[0,2,4,5,7,9,11],BL=[0,1,3,4,5];
 const $=id=>document.getElementById(id),piano=$("piano"),cv=$("cv"),g2=cv.getContext("2d"),msg=$("msg"),sp=$("sp");
-const DEF={inst:"grand",vol:.7,sus:false,mode:"rainbow",c1:"#8b5cf6",c2:"#ff6ec7",rad:8,wid:80,spd:5,glow:14,fade:true,lab:true,tr:0,nst:"grad",part:true,bgm:"theme",bgc:"#0d0a16",dim:35,blur:0,rev:30,pre:0,gc:"#ff2a2a",gh:110,gi:70,gw:55,gr:true,gt:35,fx:"wave",dur:0,v:2,pst:"sparks",pq:5,ps:4,k88:false,a88:true,mv:true,lines:true,edge:70,van:"none",vpos:0,fall:false,imp:true,leadt:1,hint:true,bpm:100,ts:4,msnd:"click",mvol:70,macc:true,sfauto:true,cmute:false,cvol:60,imm:false,rvt:"hera",rvs:"s2",rvd:70,rvp:20,pbt:0,pbc:"#4b3a7a",nim:"head",wr:8,br:6,bw:2.3,bh:60,kg:2,wc:"#ffffff",bc:"#0a0a0e"};
+const DEF={inst:"grand",vol:.7,sus:false,mode:"rainbow",c1:"#8b5cf6",c2:"#ff6ec7",rad:8,wid:80,spd:5,glow:14,fade:true,lab:true,tr:0,nst:"grad",part:true,bgm:"theme",bgc:"#0d0a16",dim:35,blur:0,rev:30,pre:0,gc:"#ff2a2a",gh:110,gi:70,gw:55,gr:true,gt:35,fx:"wave",dur:0,v:2,pst:"sparks",pq:5,ps:4,k88:false,a88:true,mv:true,lines:true,edge:70,van:"none",vpos:0,fall:false,imp:true,leadt:1,hint:true,bpm:100,ts:4,msnd:"click",mvol:70,macc:true,sfauto:true,cmute:false,cvol:60,imm:false,theme:"auto",ublur:true,rvt:"hera",rvs:"s2",rvd:70,rvp:20,pbt:0,pbc:"#4b3a7a",nim:"head",wr:8,br:6,bw:2.3,bh:60,kg:2,wc:"#ffffff",bc:"#0a0a0e"};
 let bgImg=null,noteImg=null;
 let S={...DEF},binds={},custom=false,sel=null,spaceHeld=false;
 try{const sv=JSON.parse(localStorage.getItem("pianoCfg"));Object.assign(S,sv);if(sv&&!sv.v)S.dur=0}catch(e){}
@@ -433,7 +475,7 @@ function loop(){requestAnimationFrame(loop);
 /* ---- fundo, imagens e amostras ---- */
 function mk(src,cb){const i=new Image();i.onload=()=>cb(i);i.src=src}
 function applyRev(){if(wet)wet.gain.value=S.rev/100*1.4;if(rvP)rvP.delayTime.value=S.rvp/1000}
-function applyBg(){cv.style.backgroundImage=S.lines?"":"none";for(const[k,v]of Object.entries({wr:S.wr+"px",br:S.br+"px",bw:(S.bw*36/nW)+"%",bh:S.bh+"%",kg:S.kg+"px",pbt:S.pbt+"px",pbc:S.pbc,wc:S.wc,bc:S.bc}))piano.style.setProperty("--"+k,v);piano.style.setProperty("--gcol",S.gc);piano.style.setProperty("--gop",S.fx!=="none"?S.gt/100*.75:0);const bg=$("bg");bg.style.setProperty("--blur",S.blur+"px");$("sh").style.setProperty("--dim",S.dim/100);vidApply();bg.style.background=S.bgm==="solid"?S.bgc:S.bgm==="image"&&bgImg?'center/cover url("'+bgImg+'")':"var(--stage)"}
+function applyBg(){applyTheme();cv.style.backgroundImage=S.lines?"":"none";for(const[k,v]of Object.entries({wr:S.wr+"px",br:S.br+"px",bw:(S.bw*36/nW)+"%",bh:S.bh+"%",kg:S.kg+"px",pbt:S.pbt+"px",pbc:S.pbc,wc:S.wc,bc:S.bc}))piano.style.setProperty("--"+k,v);piano.style.setProperty("--gcol",S.gc);piano.style.setProperty("--gop",S.fx!=="none"?S.gt/100*.75:0);const bg=$("bg");bg.style.setProperty("--blur",S.blur+"px");$("sh").style.setProperty("--dim",S.dim/100);vidApply();bg.style.background=S.bgm==="solid"?S.bgc:S.bgm==="image"&&bgImg?'center/cover url("'+bgImg+'")':"var(--stage)"}
 const setK=(k,v)=>{S[k]=v;document.querySelector('[data-k='+k+']').value=v;save()};
 function pick(cb,max,type){const f=$("fl");f.onchange=()=>{const file=f.files[0];f.value="";if(!file)return;const u=URL.createObjectURL(file);mk(u,i=>{const r=Math.min(1,max/Math.max(i.width,i.height)),c=document.createElement("canvas");c.width=i.width*r;c.height=i.height*r;c.getContext("2d").drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);cb(c.toDataURL(type,.85))})};f.click()}
 $("bi").onclick=()=>pick(d=>{bgImg=d;setK("bgm","image");applyBg();try{localStorage.setItem("pianoBgImg",d)}catch(e){toast("Imagem aplicada (grande demais para salvar).")}},1920,"image/jpeg");
@@ -529,7 +571,6 @@ function build(){
 }
 function trail(b,n,burst){const sz=S.ps,H=cv.clientHeight,cx=b.x+b.w/2,cnt=burst?n*2:n;for(let i=0;i<cnt;i++){const a=-Math.PI/2+(Math.random()-.5)*(burst?2.2:.9),sp=burst?3+Math.random()*7:1+Math.random()*2.5;parts.push({x:cx+(Math.random()-.5)*b.w,y:H,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,l:1,dl:.007+Math.random()*.01,c:"#fff",h:"#fff",s:sz,r:0,vr:0,k:"dot",g:.04,fr:.965})}
   if(burst||Math.random()<.3)for(let i=0;i<(burst?10:2);i++)parts.push({x:cx+(Math.random()-.5)*b.w*1.6,y:H-Math.random()*30,vx:(Math.random()-.5)*.7,vy:-.15-Math.random()*.6,l:1,dl:.005+Math.random()*.006,c:"#fff",h:"#fff",s:.5,r:0,vr:0,k:"dot",g:0,fr:.99})}
-$("pv").onclick=()=>{Object.assign(S,{fx:"mist",gc:"#ffffff",gi:85,gh:120,gw:60,edge:100,gt:0,nst:"volt",pst:"trail",part:true,pq:5,ps:4,bgm:"solid",bgc:"#000000",dim:0,blur:0,lines:false,glow:18,fade:false,rad:14,wid:70});save();document.querySelectorAll("[data-k]").forEach(el=>{const k=el.dataset.k;if(el.type==="checkbox")el.checked=S[k];else el.value=S[k]});applyBg();rgAll();toast("Visual cinematográfico aplicado.")};
 function vanish(b,vy){const t=S.van;if(t==="none")return;const cx=b.x+b.w/2,n=6+S.pq*2+(t==="fireworks"?14:0),now=performance.now();
   if(t==="ring")fxs.push({k:"r",x:cx,y:vy,c:b.col,t0:now});
   else if(t==="flash")fxs.push({k:"f",x:cx,y:vy,c:b.col,t0:now});
@@ -714,7 +755,8 @@ var bgVid=null;
 function vidApply(){const v=$("bgv");if(S.bgm==="video"&&bgVid){if(v.dataset.src!==bgVid){v.src=bgVid;v.dataset.src=bgVid}v.muted=true;v.loop=true;v.onended=()=>{v.currentTime=0;const q=v.play();if(q&&q.catch)q.catch(()=>{})};v.style.setProperty("--blur",S.blur+"px");v.style.display="block";const q=v.play();if(q&&q.catch)q.catch(()=>{})}else{v.style.display="none";if(v.dataset.src)v.pause()}}
 $("bv").onclick=()=>{const f=$("fv");f.onchange=()=>{const file=f.files[0];f.value="";if(!file)return;if(bgVid&&String(bgVid).startsWith("blob:"))URL.revokeObjectURL(bgVid);bgVid=URL.createObjectURL(file);setK("bgm","video");applyBg();idbPutK("bgvideo",file);toast("Vídeo de fundo aplicado."+(file.size>1.5e8?" (arquivo grande: pode pesar)":""))};f.click()};
 async function vidRestore(){if(S.bgm!=="video"||bgVid)return;const f=await idbGetK("bgvideo");if(f instanceof Blob){bgVid=URL.createObjectURL(f);applyBg()}}
-var imm0=null;
+function applyTheme(){const r=document.documentElement;if(S.theme&&S.theme!=="auto")r.dataset.theme=S.theme;else r.removeAttribute("data-theme");r.classList.toggle("nb",!S.ublur)}
+var imm0=null,imm1=null;
 function immApply(o){if(!S.imm||!o)return;
   setTr(+(o.transposicao??o.transpose)||0);
   const f=o.fundo??o.background,bgsel=document.querySelector("[data-k=bgm]");
@@ -722,6 +764,10 @@ function immApply(o){if(!S.imm||!o)return;
     if(/^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(hx)){S.bgm="solid";S.bgc=hx.length===4?"#"+[...hx.slice(1)].map(c=>c+c).join(""):hx}
     else if(/\.(mp4|webm|ogv|m4v|mov)(\?|#|$)/i.test(hx)){bgVid=hx;S.bgm="video"}else{bgImg=hx;S.bgm="image"}}
   else if(imm0){S.bgm=imm0.bgm;S.bgc=imm0.bgc;bgImg=imm0.bgImg;bgVid=imm0.bgVid;imm0=null}
+  const cc=String(o.cor??o.color??"").trim();
+  if(/^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(cc)){if(!imm1)imm1={mode:S.mode,c1:S.c1};S.mode="single";S.c1=cc.length===4?"#"+[...cc.slice(1)].map(c=>c+c).join(""):cc}
+  else if(imm1){S.mode=imm1.mode;S.c1=imm1.c1;imm1=null}
+  document.querySelector("[data-k=mode]").value=S.mode;document.querySelector("[data-k=c1]").value=S.c1;
   bgsel.value=S.bgm;document.querySelector("[data-k=bgc]").value=S.bgc;applyBg()}
 const samp={},NN={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
 async function loadSamp(txt){

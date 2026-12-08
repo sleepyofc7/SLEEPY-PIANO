@@ -12,13 +12,15 @@
      "Sheets Imersivo" estiver ligada nas configurações do site:
         transposicao: -2           -> muda a transposição ao abrir a música
         fundo: "fundos/unravel.jpg" -> troca o fundo (caminho de uma imagem
-                                       do seu site, ou uma cor: "#101030")
+                                       do seu site, uma cor "#102030", ou um VÍDEO .mp4/.webm)
+     cor: "#ff6ec7"             -> muda a cor das notas que voam
    ============================================================ */
 SHEET({
   nome: "Title Theme (The Legend of Zelda)",                         // opcional (se omitir, usa o nome do arquivo)
   artista: "Koji Kondo",   // opcional
   categorias: ["Jogos", "Intermediário"],  // opcional, quantas quiser
   transposicao: 0,                      // opcional (Sheets Imersivo)
+  cor: "#00920c",                       // opcional: cor das notas que voam (Sheets Imersivo)
   fundo: "fundos/Title Theme (The Legend of Zelda).jpg",           // opcional (Sheets Imersivo)
 
   // Troque o texto abaixo pela partitura de verdade (este é só um modelo da sintaxe):

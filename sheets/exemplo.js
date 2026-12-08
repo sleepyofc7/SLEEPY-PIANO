@@ -12,14 +12,16 @@
      "Sheets Imersivo" estiver ligada nas configurações do site:
         transposicao: -2           -> muda a transposição ao abrir a música
         fundo: "fundos/unravel.jpg" -> troca o fundo (caminho de uma imagem
-                                       do seu site, ou uma cor: "#101030")
+                                       do seu site, uma cor "#102030", ou um VÍDEO .mp4/.webm)
+     cor: "#ff6ec7"             -> muda a cor das notas que voam
    ============================================================ */
 SHEET({
   nome: "Unravel",                         // opcional (se omitir, usa o nome do arquivo)
   artista: "TK from Ling Tosite Sigure",   // opcional
   categorias: ["Anime", "Intermediário"],  // opcional, quantas quiser
   // transposicao: -2,                      // opcional (Sheets Imersivo)
-  // fundo: "fundos/unravel.jpg",           // opcional (Sheets Imersivo)
+  // cor: "#ff6ec7",                       // opcional: cor das notas que voam (Sheets Imersivo)
+  // fundo: "fundos/unravel.jpg",           // opcional: imagem, vídeo (.mp4/.webm) ou cor
 
   // Troque o texto abaixo pela partitura de verdade (este é só um modelo da sintaxe):
   partitura: `

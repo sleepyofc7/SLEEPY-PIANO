@@ -1,3 +1,4 @@
+PIANO QWERTY (v2.8)
 Piano virtual que roda direto no navegador e é tocado com o teclado do computador, no estilo Virtual Piano.
 É um site estático (HTML, CSS e JavaScript em um único arquivo): não precisa instalar nada e funciona no GitHub Pages.
 Tem visual pensado para gravar vídeos, partituras com modo treino, player de MIDI, biblioteca de músicas (Sheets), SoundFonts, metrônomo e muita personalização.
@@ -44,7 +45,8 @@ SHEETS (📚) - BIBLIOTECA DE MÚSICAS
 - Filtros por categoria: Anime, Clássica, Jogos, Fácil, Intermediário, Especialista (e qualquer outra que você criar). Cada música pode ter várias.
 - A lista só desenha o que está visível, então aguenta milhares de músicas sem travar.
 - Ao escolher uma música, ela abre na partitura (pergunta antes de substituir o que já estiver lá).
-- Sheets Imersivo (⚙ > Sheets): ao escolher a música, também muda o fundo e a transposição se a sheet pedir.
+- Sheets Imersivo (⚙ > Sheets): ao escolher a música, também muda o fundo, a transposição e a cor das notas se a sheet pedir (campos fundo, transposicao e cor).
+- 
 
 PARTITURA E TREINO (🎼)
 
@@ -74,6 +76,7 @@ VISUAL (⚙ Personalizar)
 - Notas que sobem: sólido, gradiente, neon, imagem do seu PC, vidro, contorno, laser, segmentado, cometa e elétrico. Cor, largura, velocidade, brilho e desvanecer.
 - Partículas (faíscas, estrelas, confete, bolhas, brasas, rastro de faíscas), efeito quando a nota some (e em que altura) e brilho no impacto.
 - Teclas do piano: arredondamento, tamanho das pretas, espaço, cores e barra no topo.
+- Aparência: temas do site (automático, escuro, claro, meia-noite, oceano, floresta, rosa, pôr do sol) e opção "Blur nos menus" (desligue em PCs fracos: os menus ficam semitransparentes e leves).
 - Fundo: padrão, cor sólida, IMAGEM ou VÍDEO do seu PC, com ESCURECER e DESFOCAR (funcionam também com vídeo). O vídeo roda sem som e pode pesar em computadores fracos.
 - 🎬 Modo vídeo: esconde todos os painéis e deixa só o piano e as notas, ideal para gravar.
 - Os controles de arrastar mostram a porcentagem e têm botões - e + para ajuste fino.
@@ -85,3 +88,7 @@ CONFIGURAÇÕES
 - Exportar config / Importar config: salva e carrega um arquivo .json com opções, teclas e imagens (o vídeo de fundo não vai junto).
 - "Limpar dados salvos" restaura tudo. Se o site der erro, aparece uma faixa vermelha com o motivo e o mesmo botão de limpar.
 - Modo seguro: abra o site com ?safe=1 no endereço para não baixar SoundFonts automaticamente.
+
+Para trocar o nome mostrado do site, edite SITE_NAME no começo do script do index.html.
+
+Créditos: feito por Sleepy - https://github.com/sleepyofc7 (projeto autoral, não copie nem plagie).

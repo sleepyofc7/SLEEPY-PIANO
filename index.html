@@ -143,7 +143,7 @@ input[type=range],input[type=checkbox]{accent-color:var(--ac)}
 <body>
 <div id="bg"></div><video id="bgv" muted loop playsinline></video><div id="sh"></div>
 <header>
-<span class="t" data-tip="Piano QWERTY v2.8">🎹</span>
+<span class="t" data-tip="Piano QWERTY v2.9">🎹</span>
 <label data-tip="Instrumento">🎶 <select data-k="inst"><option value="grand">SoundFont (amostras)</option><option value="jazz">Piano Jazz</option><option value="bright">Piano Brilhante</option><option value="rhodes">Piano Elétrico</option><option value="synth">Sintetizador</option></select></label>
 <label data-tip="Volume (← →)">🔊 <input type="range" data-k="vol" min="0" max="1" step=".01"></label>
 <label data-tip="Transposição (↑ ↓)">↕ <select data-k="tr" id="tr"></select></label>
@@ -192,9 +192,15 @@ input[type=range],input[type=checkbox]{accent-color:var(--ac)}
 <button id="ni">Imagem das notas (do PC)</button>
 <label>Imagem <select data-k="nim"><option value="head">Só na ponta (uma vez)</option><option value="stretch">Esticada na nota</option><option value="cover">Cobrir sem distorcer</option><option value="tile">Repetir</option></select></label>
 <label><input type="checkbox" data-k="part"> Partículas</label>
-<label>Tipo <select data-k="pst"><option value="sparks">Faíscas</option><option value="stars">Estrelas</option><option value="confetti">Confete</option><option value="bubbles">Bolhas</option><option value="embers">Brasas</option><option value="trail">Rastro de faíscas</option></select></label>
-<label>Quantidade <input type="range" data-k="pq" min="1" max="10"></label>
+<label>Tipo <select data-k="pst"><option value="sparks">Faíscas</option><option value="stars">Estrelas</option><option value="confetti">Confete</option><option value="bubbles">Bolhas</option><option value="embers">Brasas</option><option value="trail">Rastro de faíscas</option><option value="flame">Chama</option><option value="smoke">Fumaça</option><option value="aura">Aura</option><option value="elec">Eletricidade</option><option value="petal">Pétalas</option></select></label>
+<label>Qtd. ao sumir <input type="range" data-k="pq" min="1" max="10"></label>
 <label>Tamanho <input type="range" data-k="ps" min="1" max="10"></label>
+<label>Tempo de vida (s) <input type="range" data-k="plife" min="0.2" max="6" step="0.1"></label>
+<label>Enquanto segura (por seg.) <input type="range" data-k="prate" min="0" max="120"></label>
+<label>Ao pressionar (explosão) <input type="range" data-k="pburst" min="0" max="80"></label>
+<label>Ao soltar (explosão) <input type="range" data-k="prel" min="0" max="80"></label>
+<label>Velocidade <input type="range" data-k="psp" min="1" max="10"></label>
+<label>Direção <select data-k="pdir"><option value="up">Subir</option><option value="out">Espalhar</option></select></label>
 </div></details>
 <details class="sec"><summary><span>💡</span> Efeito nas teclas</summary><div class="sb">
 <label>Efeito <select data-k="fx"><option value="glow">Linha Glow</option><option value="wave">Onda (chama)</option><option value="line">Linha de luz</option><option value="plasma">Plasma elétrico</option><option value="beam">Feixes de luz</option><option value="mist">Névoa</option><option value="bolt">Raios</option><option value="ring">Ondas de choque</option><option value="aurora">Aurora</option><option value="none">Nenhum</option></select></label>
@@ -227,15 +233,6 @@ input[type=range],input[type=checkbox]{accent-color:var(--ac)}
 <label><input type="checkbox" data-k="lines"> Linhas no fundo</label>
 </div></details>
 <details class="sec"><summary><span>🔊</span> Som</summary><div class="sb">
-
-</div></details>
-<details class="sec"><summary><span>🌊</span> Reverberação</summary><div class="sb">
-<label>Tipo <select data-k="rvt"><option value="apollo">Apollo</option><option value="hera">Hera</option><option value="athena">Athena</option><option value="poseidon">Poseidon</option><option value="zeus">Zeus</option><option value="artemis">Artemis</option><option value="aphrodite">Aphrodite</option></select></label>
-<div class="pre" id="rvpre"><button data-rv="studio">Estúdio</button><button data-rv="chamber">Câmara</button><button data-rv="concert">Concerto</button><button data-rv="cathedral">Catedral</button><button data-rv="dream">Paisagem onírica</button><button data-rv="plate">Placa brilhante</button></div>
-<label>Quantidade <input type="range" data-k="rev" min="0" max="100"></label>
-<label>Espaço <select data-k="rvs"><option value="cab">Cabine</option><option value="sala">Sala</option><option value="s1">Salão 1</option><option value="s2">Salão 2</option><option value="cat">Catedral</option><option value="arena">Arena</option></select></label>
-<label>Decaimento <input type="range" data-k="rvd" min="0" max="100"></label>
-<label>Pré-atraso (ms) <input type="range" data-k="rvp" min="0" max="200"></label>
 <label>SoundFont <select id="sfsel"></select></label>
 <div id="sfst" style="font-size:.75rem;color:var(--mut)"></div>
 <label><input type="checkbox" data-k="sfauto"> Baixar o padrão automaticamente</label>
@@ -244,6 +241,14 @@ input[type=range],input[type=checkbox]{accent-color:var(--ac)}
 <label>Duração máx. das notas <select data-k="dur"><option value="4">4 s</option><option value="8">8 s</option><option value="12">12 s</option><option value="0">Sem limite</option></select></label>
 <p>SoundFont pesado? Use uma duração menor: notas longas gastam muito processador.</p>
 <p>Som real: importe um SoundFont (.sf2) ou um .js do MIDI.js. Fica salvo no navegador.</p>
+</div></details>
+<details class="sec"><summary><span>🌊</span> Reverberação</summary><div class="sb">
+<label>Tipo <select data-k="rvt"><option value="apollo">Apollo</option><option value="hera">Hera</option><option value="athena">Athena</option><option value="poseidon">Poseidon</option><option value="zeus">Zeus</option><option value="artemis">Artemis</option><option value="aphrodite">Aphrodite</option></select></label>
+<div class="pre" id="rvpre"><button data-rv="studio">Estúdio</button><button data-rv="chamber">Câmara</button><button data-rv="concert">Concerto</button><button data-rv="cathedral">Catedral</button><button data-rv="dream">Paisagem onírica</button><button data-rv="plate">Placa brilhante</button></div>
+<label>Quantidade <input type="range" data-k="rev" min="0" max="100"></label>
+<label>Espaço <select data-k="rvs"><option value="cab">Cabine</option><option value="sala">Sala</option><option value="s1">Salão 1</option><option value="s2">Salão 2</option><option value="cat">Catedral</option><option value="arena">Arena</option></select></label>
+<label>Decaimento <input type="range" data-k="rvd" min="0" max="100"></label>
+<label>Pré-atraso (ms) <input type="range" data-k="rvp" min="0" max="200"></label>
 </div></details>
 <details class="sec"><summary><span>📚</span> Sheets</summary><div class="sb">
 <label><input type="checkbox" data-k="imm"> Sheets Imersivo</label>
@@ -293,10 +298,10 @@ input[type=range],input[type=checkbox]{accent-color:var(--ac)}
 <script>
 /* © Sleepy — https://github.com/sleepyofc7 — não copie nem plagie */
 /* ===== NOME DO SITE: troque só aqui (entre as aspas) ===== */
-const SITE_NAME="Piano QWERTY",SITE_VER="v2.8";
+const SITE_NAME="Piano QWERTY",SITE_VER="v2.9";
 const WH="1234567890qwertyuiopasdfghjklzxcvbnm",OFF=[0,2,4,5,7,9,11],BL=[0,1,3,4,5];
 const $=id=>document.getElementById(id),piano=$("piano"),cv=$("cv"),g2=cv.getContext("2d"),msg=$("msg"),sp=$("sp");
-const DEF={inst:"grand",vol:.7,sus:false,mode:"rainbow",c1:"#8b5cf6",c2:"#ff6ec7",rad:8,wid:80,spd:5,glow:14,fade:true,lab:true,tr:0,nst:"grad",part:true,bgm:"theme",bgc:"#0d0a16",dim:35,blur:0,rev:30,pre:0,gc:"#ff2a2a",gh:110,gi:70,gw:55,gr:true,gt:35,fx:"wave",dur:0,v:2,pst:"sparks",pq:5,ps:4,k88:false,a88:true,mv:true,lines:true,edge:70,van:"none",vpos:0,fall:false,imp:true,leadt:1,hint:true,bpm:100,ts:4,msnd:"click",mvol:70,macc:true,sfauto:true,cmute:false,cvol:60,imm:false,theme:"auto",ublur:true,rvt:"hera",rvs:"s2",rvd:70,rvp:20,pbt:0,pbc:"#4b3a7a",nim:"head",wr:8,br:6,bw:2.3,bh:60,kg:2,wc:"#ffffff",bc:"#0a0a0e"};
+const DEF={inst:"grand",vol:.7,sus:false,mode:"rainbow",c1:"#8b5cf6",c2:"#ff6ec7",rad:8,wid:80,spd:5,glow:14,fade:true,lab:true,tr:0,nst:"grad",part:true,bgm:"theme",bgc:"#0d0a16",dim:35,blur:0,rev:30,pre:0,gc:"#ff2a2a",gh:110,gi:70,gw:55,gr:true,gt:35,fx:"wave",dur:0,v:2,pst:"sparks",pq:5,ps:4,k88:false,a88:true,mv:true,lines:true,edge:70,van:"none",vpos:0,fall:false,imp:true,leadt:1,hint:true,bpm:100,ts:4,msnd:"click",mvol:70,macc:true,sfauto:true,cmute:false,cvol:60,imm:false,theme:"auto",ublur:true,plife:1.2,prate:18,pburst:25,prel:0,psp:5,pdir:"up",rvt:"hera",rvs:"s2",rvd:70,rvp:20,pbt:0,pbc:"#4b3a7a",nim:"head",wr:8,br:6,bw:2.3,bh:60,kg:2,wc:"#ffffff",bc:"#0a0a0e"};
 let bgImg=null,noteImg=null;
 let S={...DEF},binds={},custom=false,sel=null,spaceHeld=false;
 try{const sv=JSON.parse(localStorage.getItem("pianoCfg"));Object.assign(S,sv);if(sv&&!sv.v)S.dur=0}catch(e){}
@@ -367,11 +372,11 @@ function down(m,vi){VI=vi||100;
   a.v.os[0].onended=()=>{pend.delete(a);const i=live.indexOf(a);if(i>=0)live.splice(i,1)};for(let i=live.length-1;i>=0;i--)if(live[i].m===m){pend.delete(live[i]);stop(live[i].v);live.splice(i,1)}
   live.push(a);while(live.length>1&&live.reduce((s,x)=>s+x.v.os.length,0)>(S.inst==="grand"?80:240)){const o=live.shift();pend.delete(o);stop(o.v)}
   if(S.fx==="bolt")bolt(a.bar);else if(S.fx==="ring")fxs.push({k:"r",x:a.bar.x+a.bar.w/2,c:col,t0:performance.now()});
-  if(S.part)emit(a.bar,S.pq*5,true);
+  if(S.part&&S.pburst)emit(a.bar,S.pburst,true);
   if(!NB)bars.push(a.bar);return a;
 }
 function up(a){
-  if(!a)return;keys[a.m].el.classList.remove("p");a.bar.t1=performance.now();
+  if(!a)return;keys[a.m].el.classList.remove("p");a.bar.t1=performance.now();if(S.part&&S.prel)emit(a.bar,S.prel,true);
   if(eff())pend.add(a);else stop(a.v);
 }
 /* ---- teclado ---- */
@@ -454,7 +459,7 @@ function loop(){requestAnimationFrame(loop);
       else{g2.globalAlpha=al*.6;g2.fillStyle=b.col;g2.fillRect(x,y,w,h);g2.globalAlpha=al;g2.drawImage(noteImg,x,y,w,Math.min(w,h))}
       g2.restore()}
     else{g2.fill();if(S.nst==="grad"){g2.shadowBlur=0;const gr=g2.createLinearGradient(0,y,0,y+h);gr.addColorStop(0,"rgba(255,255,255,.75)");gr.addColorStop(.6,"rgba(255,255,255,0)");g2.fillStyle=gr;g2.fill()}}
-    if(S.part&&!b.t1&&!b.fall&&Math.random()<S.pq*.06)emit(b,1,false);
+    if(S.part&&S.prate&&(b.fall?(TS>=b.ts&&TS<b.te):!b.t1)){const np=S.prate/60,kk=Math.floor(np)+(Math.random()<np%1?1:0);if(kk)emit(b,kk,false)}
     if(S.imp&&(b.fall?(TS>=b.ts&&TS<b.te):!b.t1)){const cx=b.x+b.w/2,gr=g2.createRadialGradient(cx,H,0,cx,H,34+b.w);gr.addColorStop(0,"rgba(255,255,255,.9)");gr.addColorStop(.3,rgba(b.col,.55));gr.addColorStop(1,rgba(b.col,0));g2.globalCompositeOperation="lighter";g2.globalAlpha=.9*(.5+.5*b.vel);g2.shadowBlur=0;g2.fillStyle=gr;g2.fillRect(cx-60-b.w,H-70,120+2*b.w,70);g2.globalCompositeOperation="source-over"}
   }
   for(let i=fxs.length-1;i>=0;i--){const f=fxs[i],a=(now-f.t0)/(f.k==="b"?260:700);if(a>=1){fxs.splice(i,1);continue}g2.globalAlpha=1-a;
@@ -465,6 +470,9 @@ function loop(){requestAnimationFrame(loop);
   g2.globalAlpha=1;g2.shadowBlur=0;
   for(let i=parts.length-1;i>=0;i--){const p=parts[i];p.vy+=p.g;p.vx*=p.fr;p.vy*=p.fr;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;p.l-=p.dl;if(p.l<=0||p.y>H+30){parts.splice(i,1);continue}g2.globalAlpha=Math.min(1,p.l*1.6);const pc=p.k==="confetti"?p.h:p.k==="embers"?"hsl("+(12+p.l*34)+",100%,"+(45+p.l*20)+"%)":p.c;g2.fillStyle=pc;g2.strokeStyle=pc;g2.shadowColor=pc;g2.shadowBlur=p.k==="confetti"?0:10;g2.beginPath();
     if(p.k==="stars"){for(let j=0;j<8;j++){const an=j*.7854+p.r,rd=j%2?p.s*.8:p.s*2.6;g2.lineTo(p.x+Math.cos(an)*rd,p.y+Math.sin(an)*rd)}g2.closePath();g2.fill()}
+    else if(p.k==="flame"||p.k==="aura"||p.k==="smoke"){const fl=p.k==="flame",au=p.k==="aura",R=fl?p.s*(.8+p.l*2.2)*1.6:au?p.s*(3+(1-p.l)*7):p.s*(2+(1-p.l)*6),hue=14+p.l*38,c0=fl?"hsla("+hue+",100%,60%,"+(.6*p.l)+")":au?rgba(p.c,.4*p.l):"rgba(190,190,200,"+(.22*p.l)+")",c1=fl?"hsla("+hue+",100%,50%,0)":au?rgba(p.c,0):"rgba(190,190,200,0)",gr=g2.createRadialGradient(p.x,p.y,0,p.x,p.y,R);gr.addColorStop(0,c0);gr.addColorStop(1,c1);g2.shadowBlur=0;if(!(p.k==="smoke"))g2.globalCompositeOperation="lighter";g2.fillStyle=gr;g2.beginPath();g2.arc(p.x,p.y,R,0,6.3);g2.fill();g2.globalCompositeOperation="source-over"}
+    else if(p.k==="elec"){g2.strokeStyle=pc;g2.lineWidth=1.5;g2.shadowBlur=12;g2.beginPath();let ex=p.x,ey=p.y;const EL=p.s*7;g2.moveTo(ex,ey);for(let j=0;j<4;j++){ex+=(Math.random()-.5)*EL;ey-=Math.random()*EL*.8;g2.lineTo(ex,ey)}g2.stroke()}
+    else if(p.k==="petal"){g2.save();g2.translate(p.x,p.y);g2.rotate(p.r);g2.fillStyle=p.c;g2.shadowBlur=6;g2.beginPath();g2.ellipse(0,0,p.s*1.8,p.s*.9,0,0,6.3);g2.fill();g2.restore()}
     else if(p.k==="dot"){g2.arc(p.x,p.y,Math.max(.9,p.s*.35),0,6.3);g2.fill()}
     else if(p.k==="streak"){const L=80+p.s*6,dx=.707,ex=p.x-L*dx,ey=p.y+L*dx,hw=p.s*.7,g=g2.createLinearGradient(p.x,p.y,ex,ey);g.addColorStop(0,"rgba(255,255,255,.55)");g.addColorStop(1,"rgba(255,255,255,0)");g2.shadowBlur=14;g2.fillStyle=g;g2.beginPath();g2.moveTo(p.x+hw*dx,p.y+hw*dx);g2.lineTo(p.x-hw*dx,p.y-hw*dx);g2.lineTo(ex,ey);g2.closePath();g2.fill();g2.beginPath();g2.arc(p.x,p.y,hw*1.1,0,6.3);g2.fillStyle="#fff";g2.fill()}
     else if(p.k==="bubbles"){g2.arc(p.x,p.y,p.s*2.5,0,6.3);g2.lineWidth=1.5;g2.stroke()}
@@ -549,7 +557,7 @@ setInterval(()=>{if(!mplay)return;mpos=(performance.now()-mt0)*spd()/1000;
   if(mi>=mid.length&&!Object.keys(act).length){mStop();mpos=0;mi=0;fallReset()}},10);
 var rc={},cc=null;function rgba(c,a){let n=rc[c];if(n===undefined){cc=cc||document.createElement("canvas").getContext("2d");cc.fillStyle=c;n=rc[c]=parseInt(cc.fillStyle.slice(1),16)}return"rgba("+(n>>16)+","+(n>>8&255)+","+(n&255)+","+a+")"}
 var nW=36,VI=100;const vg=()=>Math.min(1.4,Math.pow(VI/100,1.4));
-function emit(b,n,burst){if(parts.length>700)return;if(S.pst==="trail"){trail(b,n,burst);return}const st=S.pst,sz=S.ps;for(let i=0;i<n;i++){const a=Math.PI*(1+Math.random()),sp=2+Math.random()*5;parts.push({x:b.x+Math.random()*b.w,y:cv.clientHeight,vx:burst?Math.cos(a)*sp:(Math.random()-.5)*.8,vy:burst?Math.sin(a)*sp:-.6-Math.random()*2,l:1,dl:.011+Math.random()*.014,c:b.col,h:"hsl("+(Math.random()*360|0)+",90%,60%)",s:(.6+Math.random())*sz,r:Math.random()*6.3,vr:(Math.random()-.5)*.3,k:st,fr:1,g:st==="confetti"?.12:st==="embers"?-.02:st==="bubbles"?-.03:burst?.06:0})}}
+function emitOld(b,n,burst){if(parts.length>700)return;if(S.pst==="trail"){trail(b,n,burst);return}const st=S.pst,sz=S.ps;for(let i=0;i<n;i++){const a=Math.PI*(1+Math.random()),sp=2+Math.random()*5;parts.push({x:b.x+Math.random()*b.w,y:cv.clientHeight,vx:burst?Math.cos(a)*sp:(Math.random()-.5)*.8,vy:burst?Math.sin(a)*sp:-.6-Math.random()*2,l:1,dl:.011+Math.random()*.014,c:b.col,h:"hsl("+(Math.random()*360|0)+",90%,60%)",s:(.6+Math.random())*sz,r:Math.random()*6.3,vr:(Math.random()-.5)*.3,k:st,fr:1,g:st==="confetti"?.12:st==="embers"?-.02:st==="bubbles"?-.03:burst?.06:0})}}
 function build(){
   const lo=S.k88?21:36,hi=S.k88?108:96,wh=[],BK=[1,3,6,8,10];
   for(const m in keys)delete keys[m];for(const m in defaults)delete defaults[m];
@@ -769,6 +777,17 @@ function immApply(o){if(!S.imm||!o)return;
   else if(imm1){S.mode=imm1.mode;S.c1=imm1.c1;imm1=null}
   document.querySelector("[data-k=mode]").value=S.mode;document.querySelector("[data-k=c1]").value=S.c1;
   bgsel.value=S.bgm;document.querySelector("[data-k=bgc]").value=S.bgc;applyBg()}
+function emit(b,n,burst){if(parts.length>1200)return;const st=S.pst,L=Math.max(.15,+S.plife||1.2),sp0=(+S.psp||5)/5;
+  if(st==="trail"){const n0=parts.length;trail(b,n,burst);for(let i=n0;i<parts.length;i++)parts[i].dl*=1.2/L;return}
+  const H=cv.clientHeight,out=S.pdir==="out",fl=st==="flame",sm=st==="smoke",el=st==="elec";
+  for(let i=0;i<n;i++){const a=out?Math.random()*6.283:Math.PI*(1+Math.random()),sp=(2+Math.random()*5)*sp0;
+    let vx=burst?Math.cos(a)*sp:(Math.random()-.5)*.8*sp0,vy=burst?Math.sin(a)*sp:(-.6-Math.random()*2)*sp0;
+    if(!burst&&out){vx=Math.cos(a)*sp*.5;vy=Math.sin(a)*sp*.5}
+    if(fl){vy=-(1.2+Math.random()*2.4)*sp0;vx=(Math.random()-.5)*.9*sp0}
+    if(sm){vy=-(.4+Math.random()*.9)*sp0;vx=(Math.random()-.5)*.6}
+    if(el){vx=0;vy=0}
+    const life=el?Math.min(L,.35):L;
+    parts.push({x:b.x+Math.random()*b.w,y:H,vx,vy,l:1,dl:(1/(60*life))*(.75+Math.random()*.5),c:b.col,h:"hsl("+(Math.random()*360|0)+",90%,60%)",s:(.6+Math.random())*S.ps,r:Math.random()*6.3,vr:(Math.random()-.5)*.3,k:st,fr:1,g:st==="confetti"?.12:st==="embers"?-.02:st==="bubbles"?-.03:st==="petal"?.04:fl?-.03:sm?-.01:burst?.06:0})}}
 const samp={},NN={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
 async function loadSamp(txt){
   audio();const re=/"([A-G][b#]?)(\d)":\s*"data:audio\/[a-z0-9]+;base64,([^"]+)"/g;let m,n=0;const jobs=[];

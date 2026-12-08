@@ -1,4 +1,4 @@
-PIANO QWERTY (v2.8)
+PIANO QWERTY (v2.9)
 Piano virtual que roda direto no navegador e é tocado com o teclado do computador, no estilo Virtual Piano.
 É um site estático (HTML, CSS e JavaScript em um único arquivo): não precisa instalar nada e funciona no GitHub Pages.
 Tem visual pensado para gravar vídeos, partituras com modo treino, player de MIDI, biblioteca de músicas (Sheets), SoundFonts, metrônomo e muita personalização.
